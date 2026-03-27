@@ -12,11 +12,7 @@ jobs:
 
     env:
       SNOWFLAKE_AUTHENTICATOR: SNOWFLAKE_JWT
-      SNOWFLAKE_CONNECTIONS_ADMIN_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
-      SNOWFLAKE_CONNECTIONS_ADMIN_USER: ${{ secrets.SNOWFLAKE_ADMIN_USER }}
-      SNOWFLAKE_CONNECTIONS_ADMIN_PRIVATE_KEY_RAW: ${{ secrets.SNOWFLAKE_ADMIN_PRIVITE_KEY_RAW }}
-      SNOWFLAKE_CONNECTIONS_ADMIN_ROLE: ${{ secrets.SNOWFLAKE_ADMIN_ROLE }}
-      SNOWFLAKE_CONNECTIONS_ADMIN_WAREHOUSE: ${{ secrets.SNOWFLAKE_ADMIN_WAREHOUSE }}
+      SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
     
     steps:
       - name: Check out repository
@@ -28,6 +24,11 @@ jobs:
           default-config-file-path: "config.toml"
 
       - name: Check Snowflake CLI Connection
+        env:
+          SNOWFLAKE_USER: ${{ secrets.SNOWFLAKE_ADMIN_USER }}
+          SNOWFLAKE_PRIVATE_KEY_RAW: ${{ secrets.SNOWFLAKE_ADMIN_PRIVITE_KEY_RAW }}
+          SNOWFLAKE_ROLE: ${{ secrets.SNOWFLAKE_ADMIN_ROLE }}
+          SNOWFLAKE_WAREHOUSE: ${{ secrets.SNOWFLAKE_ADMIN_WAREHOUSE }}
         run: |
           snow --version
           snow connection test -x
