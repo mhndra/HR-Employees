@@ -1,0 +1,31 @@
+name: HR Employees CI
+
+on:
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  ci-run:
+    runs-on: ubuntu-latest
+    environment: dev
+
+    env:
+      SNOWFLAKE_AUTHENTICATOR: SNOWFLAKE_JWT
+      SNOWFLAKE_CONNECTIONS_ADMIN_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
+      SNOWFLAKE_CONNECTIONS_ADMIN_USER: ${{ secrets.SNOWFLAKE_ADMIN_USER }}
+      SNOWFLAKE_CONNECTIONS_ADMIN_PRIVATE_KEY_RAW: ${{ secrets.SNOWFLAKE_ADMIN_PRIVITE_KEY_RAW }}
+      SNOWFLAKE_CONNECTIONS_ADMIN_ROLE: ${{ secrets.SNOWFLAKE_ADMIN_ROLE }}
+      SNOWFLAKE_CONNECTIONS_ADMIN_WAREHOUSE: ${{ secrets.SNOWFLAKE_ADMIN_WAREHOUSE }}
+    
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install Snowflake CLI
+        uses: snowflakedb/snowflake-cli-action@v2.0
+
+      - name: Check Snowflake CLI Connection
+        run: |
+          snow --version
+          snow connection test --connection admin
