@@ -30,4 +30,4 @@ jobs:
       - name: Check Snowflake CLI Connection
         run: |
           snow --version
-          snow connection test
+          snow connection test -x
