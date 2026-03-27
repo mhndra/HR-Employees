@@ -24,8 +24,6 @@ jobs:
 
       - name: Install Snowflake CLI
         uses: snowflakedb/snowflake-cli-action@v2.0
-        with:
-          default-config-file-path: "config.toml"
 
       - name: Check Snowflake CLI Connection
         run: |
