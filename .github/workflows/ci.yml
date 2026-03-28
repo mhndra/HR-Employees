@@ -16,7 +16,7 @@ jobs:
       SNOWFLAKE_CONNECTIONS_ADMIN_USER: ${{ secrets.SNOWFLAKE_ADMIN_USER }}
       SNOWFLAKE_CONNECTIONS_ADMIN_PRIVATE_KEY_RAW: ${{ secrets.SNOWFLAKE_ADMIN_PRIVATE_KEY_RAW }}
       SNOWFLAKE_CONNECTIONS_DE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
-      SNOWFLAKE_CONNECTIONS_DE_USER: ${{ secrets.SNOWFLAKE_DE_USER }}
+      SNOWFLAKE_CONNECTIONS_DE_USER: ${{ vars.SNOWFLAKE_DE_USER }}
       SNOWFLAKE_CONNECTIONS_DE_PRIVATE_KEY_RAW: ${{ secrets.SNOWFLAKE_DE_PRIVATE_KEY_RAW }}
     
     steps:
@@ -36,13 +36,13 @@ jobs:
         run: |
           snow sql --filename ./snowflake/admin/account_objects.sql \
             --connection admin \
-            --variable "user=${{ secrets.SNOWFLAKE_DE_USER }}"
+            --variable "user=${{ vars.SNOWFLAKE_DE_USER }}"
       
       - name: Setup Snowflake Role-Based Access Control
         run: |
           snow sql --filename ./snowflake/admin/rbac.sql \
             --connection admin \
-            --variable "user=${{ secrets.SNOWFLAKE_DE_USER }}" \
+            --variable "user=${{ vars.SNOWFLAKE_DE_USER }}" \
             --variable "default_password=${{ secrets.SNOWFLAKE_DE_DEFAULT_PASSWORD }}"
       
       - name: Setup Snowflake Schema Objects
