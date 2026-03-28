@@ -39,11 +39,11 @@ CREATE DATABASE IF NOT EXISTS hr_employees;
 
 /* Create schemas */
 
--- Schema for specific user's development environment: dbt_<% ctx.env.user %>
-CREATE SCHEMA IF NOT EXISTS hr_employees.dbt_<% ctx.env.user %>;
+-- Schema for specific user's development environment: dbt_<% user %>
+CREATE SCHEMA IF NOT EXISTS hr_employees.dbt_<% user %>;
 
--- Schema for specific user's development environment in marts layer: dbt_<% ctx.env.user %>_marts
-CREATE SCHEMA IF NOT EXISTS hr_employees.dbt_<% ctx.env.user %>_marts;
+-- Schema for specific user's development environment in marts layer: dbt_<% user %>_marts
+CREATE SCHEMA IF NOT EXISTS hr_employees.dbt_<% user %>_marts;
 
 -- Schema for production environment: prod
 CREATE SCHEMA IF NOT EXISTS hr_employees.prod;
@@ -61,5 +61,5 @@ CREATE SCHEMA IF NOT EXISTS hr_employees.telemetry;
 CREATE EVENT TABLE IF NOT EXISTS hr_employees.telemetry.events;
 
 -- Set event table on database objects
-ALTER DATABASE hr_employees SET EVENT_TABLE = hr_employees.telemetry.events;
-ALTER DATABASE hr_employees SET LOG_LEVEL = DEBUG;
+ALTER DATABASE IF EXISTS hr_employees SET EVENT_TABLE = hr_employees.telemetry.events;
+ALTER DATABASE IF EXISTS hr_employees SET LOG_LEVEL = DEBUG;

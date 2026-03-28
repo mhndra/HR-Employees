@@ -1,3 +1,5 @@
 .venv/
 .env
-rsa*
+rsa/
+target/
+logs/

@@ -1,1 +1,3 @@
 ipykernel
+dbt-snowflake
+snowpark-extensions
