@@ -1,3 +1,5 @@
 default_connection_name = "admin"
 
 [connections.admin]
+
+[connections.de]

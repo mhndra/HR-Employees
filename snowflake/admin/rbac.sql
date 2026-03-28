@@ -17,9 +17,9 @@ CREATE OR ALTER ROLE hre_analyst
 
 -- User for analyst: powerbi31
 CREATE USER IF NOT EXISTS powerbi31
-    COMMENT = 'HR Employees user for analyst';
+    TYPE = SERVICE;
 ALTER USER IF EXISTS powerbi31 SET RSA_PUBLIC_KEY = '';
-ALTER USER IF EXISTS powerbi31 SET TYPE = SERVICE;
+ALTER USER IF EXISTS powerbi31 SET  COMMENT = 'HR Employees user for analyst';
 ALTER USER IF EXISTS powerbi31 SET DEFAULT_ROLE = hre_analyst;
 ALTER USER IF EXISTS powerbi SET DEFAULT_WAREHOUSE = hre_analyst_wh;
 
@@ -60,14 +60,14 @@ GRANT ALL PRIVILEGES ON SCHEMA hr_employees.prod TO ROLE hre_de;
 GRANT ALL PRIVILEGES ON SCHEMA hr_employees.prod_marts TO ROLE hre_de;
 GRANT ALL PRIVILEGES ON SCHEMA hr_employees.telemetry TO ROLE hre_de;
 
+-- On all event tables
+GRANT ALL PRIVILEGES ON ALL EVENT TABLES IN SCHEMA hr_employees.telemetry TO ROLE hre_de;
+
 -- On future stages
 GRANT ALL PRIVILEGES ON FUTURE STAGES IN SCHEMA hr_employees.public TO ROLE hre_de;
 
 -- On future file formats
 GRANT ALL PRIVILEGES ON FUTURE FILE FORMATS IN SCHEMA hr_employees.public TO ROLE hre_de;
-
--- On future pipes
-GRANT ALL PRIVILEGES ON FUTURE PIPES IN SCHEMA hr_employees.public TO ROLE hre_de;
 
 -- On future views
 GRANT ALL PRIVILEGES ON FUTURE VIEWS IN SCHEMA hr_employees.dbt_<% user %> TO ROLE hre_de;
