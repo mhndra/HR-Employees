@@ -1,0 +1,61 @@
+version: 2
+
+sources:
+  - name: raw
+    database: hr_employees
+    schema: public
+    tables:
+      - name: employees
+        columns:
+          - name: employee_id
+          - name: first_name
+          - name: last_name
+          - name: gender
+          - name: age
+          - name: business_travel
+          - name: department
+          - name: distance_from_home_km
+          - name: state
+          - name: ethnicity
+          - name: education
+          - name: education_field
+          - name: job_role
+          - name: marital_status
+          - name: salary
+          - name: stock_option_level
+          - name: overtime
+          - name: hire_date
+          - name: attrition
+          - name: years_at_company
+          - name: years_in_most_recent_role
+          - name: years_since_last_promotion
+          - name: years_with_current_manager
+      
+      - name: education_levels
+        columns:
+          - name: education_level_id
+          - name: education_level_name
+      
+      - name: performance_ratings
+        columns:
+          - name: performance_id
+          - name: employee_id
+          - name: review_date
+          - name: environment_satisfaction
+          - name: job_satisfaction
+          - name: relationship_satisfaction
+          - name: training_opportunities_within_year
+          - name: training_opportunities_taken
+          - name: work_life_balance_satisfaction
+          - name: self_rating
+          - name: manager_rating
+      
+      - name: rating_levels
+        columns:
+          - name: rating_level_id
+          - name: rating_level_name
+      
+      - name: satisfaction_levels
+        columns:
+          - name: satisfaction_level_id
+          - name: satisfaction_level_name
