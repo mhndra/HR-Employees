@@ -6,7 +6,7 @@ WITH source AS (
 
     SELECT
         education_level_id::NUMBER(1, 0) AS education_level_id,
-        education_level_name::VARCHAR(25) AS education_level_name
+        TRIM(education_level_name)::VARCHAR(25) AS education_level_name
     FROM
         source
 

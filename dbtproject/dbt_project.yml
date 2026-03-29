@@ -34,6 +34,15 @@ models:
     # Config indicated by + and applies to all files under models/example/
     staging:
       +materialized: view
+    intermediate:
+      +materialized: table
+      +transient: true
+    marts:
+      +schema: marts
+      +materialized: table
+      +transient: false
+      +post-hook:
+        - "ALTER TABLE {{ this }} SET DATA_RETENTION_TIME_IN_DAYS = 60"
 
 query-comment:
   comment: "This was run by dbt"

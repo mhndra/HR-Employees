@@ -1,0 +1,279 @@
+version: 2
+
+models:
+  - name: stg_employees
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - first_name
+            - last_name
+    columns:
+      - name: employee_key
+        data_tests:
+          - not_null
+          - unique
+      
+      - name: first_name
+        data_tests:
+          - not_null
+      
+      - name: last_name
+        data_tests:
+          - not_null
+      
+      - name: gender
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ["Female", "Male", "Non-Binary", "Prefer Not To Say"]
+      
+      - name: age
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 0
+              inclusive: false
+      
+      - name: business_travel
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ["Some Travel", "No Travel ", "Frequent Traveller"]
+      
+      - name: department
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ["Human Resources", "Technology", "Sales"]
+
+      - name: distance_from_home_km
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 0
+              inclusive: false
+
+      - name: state
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ["CA", "IL", "NY"]
+
+      - name: ethnicity
+        data_tests:
+          - not_null
+          - accepted_values:
+              values:
+                - American Indian or Alaska Native
+                - Other
+                - White
+                - Black or African American
+                - Mixed or multiple ethnic groups
+                - Native Hawaiian
+                - Asian or Asian American
+      
+      - name: education_level_id
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 0
+              inclusive: false
+      
+      - name: education_field
+        data_tests:
+          - not_null
+          - accepted_values:
+              values:
+                - Marketing
+                - Technical Degree
+                - Other
+                - Business Studies
+                - Human Resources
+                - Computer Science
+                - Information Systems
+                - Economics
+      
+      - name: job_role
+        data_tests:
+          - not_null
+          - accepted_values:
+              values:
+                - Senior Software Engineer
+                - Data Scientist
+                - Sales Representative
+                - Sales Executive
+                - Engineering Manager
+                - Analytics Manager
+                - Machine Learning Engineer
+                - Software Engineer
+                - HR Executive
+                - Recruiter
+                - HR Manager
+                - HR Business Partner
+                - Manager
+      
+      - name: marital_status
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ["Single", "Married", "Divorced"]
+ 
+      - name: is_overtime
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: [0, 1]
+
+      - name: hire_date
+        data_tests:
+          - not_null
+      
+      - name: is_attrition
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: [0, 1]
+      
+      - name: years_at_company
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 0
+      
+      - name: years_in_most_recent_role
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 0
+      
+      - name: years_since_last_promotion
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 0
+      
+      - name: years_with_current_manager
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 0
+
+
+  - name: stg_education_levels
+    columns:
+      - name: education_level_id
+        data_tests:
+          - not_null
+          - unique
+      
+      - name: education_level_name
+        data_tests:
+          - not_null
+          - unique
+          - accepted_values:
+              values: ["High School", "Doctorate", "Bachelors", "No Formal Qualifications", "Masters"]
+  
+
+  - name: stg_performance_ratings
+    columns:
+      - name: performance_key
+        data_tests:
+          - not_null
+          - unique
+
+      - name: employee_key
+        data_tests:
+          - not_null
+
+      - name: review_date
+        data_tests:
+          - not_null
+
+      - name: environment_satisfaction_level
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 0
+              inclusive: false
+
+      - name: job_satisfaction_level
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 0
+              inclusive: false
+      
+      - name: relationship_satisfaction_level
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 0
+              inclusive: false
+       
+      - name: training_opportunities_within_year
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 0
+      
+      - name: training_opportunities_taken
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 0
+      
+      - name: work_life_balance_satisfaction_level
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 0
+              inclusive: false
+      
+      - name: self_rating_level
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 0
+              inclusive: false
+
+      - name: manager_rating_level
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 0
+              inclusive: false
+
+
+  - name: stg_rating_levels
+    columns:
+      - name: rating_level_key
+        data_tests:
+          - not_null
+          - unique
+      
+      - name: rating_level_name
+        data_tests:
+          - not_null
+          - unique
+          - accepted_values:
+              values:
+                - Unacceptable
+                - Above and Beyond
+                - Meets Expectation
+                - Needs Improvement
+                - Exceeds Expectation 
+
+
+  - name: stg_satisfaction_levels
+    columns:
+      - name: satisfaction_level_key
+        data_tests:
+          - not_null
+          - unique
+      
+      - name: satisfaction_level_name
+        data_tests:
+          - not_null
+          - unique
+          - accepted_values:
+              values: ["Neutral", "Very Satisfied", "Dissatisfied", "Satisfied ", "Very Dissatisfied"]
