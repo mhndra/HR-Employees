@@ -103,7 +103,7 @@ Lama karyawan bekerja di perusahaan dalam satuan tahun.
 {% enddocs %}
 
 {% docs years_in_most_recent_role %}
-Lama karyawan bekerja dalam posisi pekerjaan terakhir dalam satuan tahun.
+Lama karyawan bekerja pada posisi pekerjaan terakhir dalam satuan tahun.
 {% enddocs %}
 
 {% docs years_since_last_promotion %}
@@ -127,11 +127,11 @@ Hasil casting tipe data dan renaming kolom pada tabel performance_ratings.
 {% enddocs %}
 
 {% docs performance_key %}
-Natural key dari data penilaian performa karyawan.
+Natural key dari data penilaian karyawan.
 {% enddocs %}
 
 {% docs review_date %}
-Tanggal penilaian performa karyawan ditinjau kembali.
+Tanggal penilaian karyawan ditinjau kembali.
 {% enddocs %}
 
 {% docs environment_satisfaction_level %}
@@ -179,7 +179,7 @@ Nama pengkategorian tingkat penilaian performa karyawan.
 {% enddocs %}
 
 {% docs stg_satisfaction_levels %}
-Hasil casting tipe data dan renaming kolom pada tabel.
+Hasil casting tipe data dan renaming kolom pada tabel satisfaction_levels.
 {% enddocs %}
 
 {% docs satisfaction_level_key %}
@@ -188,4 +188,12 @@ Natural key dari data tingkat penilaian kepuasan karyawan.
 
 {% docs satisfaction_level_name %}
 Nama pengkategorian tingkat penilaian kepuasan karyawan.
+{% enddocs %}
+
+{% docs int_employees_enriched %}
+Hasil enriching data terkait nama jenjang pendidikan terakhir karyawan dalam tabel int_employees_enriched.
+{% enddocs %}
+
+{% docs int_performance_ratings_enriched %}
+Hasil enriching data terkait lama karyawan bekerja dan status karyawan keluar dalam tabel int_performance_ratings_enriched.
 {% enddocs %}
