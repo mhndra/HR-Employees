@@ -2,6 +2,7 @@ version: 2
 
 models:
   - name: stg_employees
+    description: "{{ doc('stg_employees') }}"
     data_tests:
       - dbt_utils.unique_combination_of_columns:
           combination_of_columns:
@@ -9,25 +10,30 @@ models:
             - last_name
     columns:
       - name: employee_key
+        description: "{{ doc('employee_key') }}"
         data_tests:
           - not_null
           - unique
       
       - name: first_name
+        description: "{{ doc('first_name') }}"
         data_tests:
           - not_null
       
       - name: last_name
+        description: "{{ doc('last_name') }}"
         data_tests:
           - not_null
       
       - name: gender
+        description: "{{ doc('gender') }}"
         data_tests:
           - not_null
           - accepted_values:
               values: ["Female", "Male", "Non-Binary", "Prefer Not To Say"]
       
       - name: age
+        description: "{{ doc('age') }}"
         data_tests:
           - not_null
           - dbt_utils.accepted_range:
@@ -35,18 +41,21 @@ models:
               inclusive: false
       
       - name: business_travel
+        description: "{{ doc('business_travel') }}"
         data_tests:
           - not_null
           - accepted_values:
               values: ["Some Travel", "No Travel ", "Frequent Traveller"]
       
       - name: department
+        description: "{{ doc('department') }}"
         data_tests:
           - not_null
           - accepted_values:
               values: ["Human Resources", "Technology", "Sales"]
 
       - name: distance_from_home_km
+        description: "{{ doc('distance_from_home_km') }}"
         data_tests:
           - not_null
           - dbt_utils.accepted_range:
@@ -54,12 +63,14 @@ models:
               inclusive: false
 
       - name: state
+        description: "{{ doc('state') }}"
         data_tests:
           - not_null
           - accepted_values:
               values: ["CA", "IL", "NY"]
 
       - name: ethnicity
+        description: "{{ doc('ethnicity') }}"
         data_tests:
           - not_null
           - accepted_values:
@@ -73,6 +84,7 @@ models:
                 - Asian or Asian American
       
       - name: education_level_id
+        description: "{{ doc('education_level_id') }}"
         data_tests:
           - not_null
           - dbt_utils.accepted_range:
@@ -80,6 +92,7 @@ models:
               inclusive: false
       
       - name: education_field
+        description: "{{ doc('education_field') }}"
         data_tests:
           - not_null
           - accepted_values:
@@ -94,6 +107,7 @@ models:
                 - Economics
       
       - name: job_role
+        description: "{{ doc('job_role') }}"
         data_tests:
           - not_null
           - accepted_values:
@@ -113,46 +127,68 @@ models:
                 - Manager
       
       - name: marital_status
+        description: "{{ doc('marital_status') }}"
         data_tests:
           - not_null
           - accepted_values:
               values: ["Single", "Married", "Divorced"]
  
+      - name: salary
+        description: "{{ doc('salary') }}"
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 0
+      
+      - name: stock_option_level
+        description: "{{ doc('stock_option_level') }}"
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 0
+      
       - name: is_overtime
+        description: "{{ doc('is_overtime') }}"
         data_tests:
           - not_null
           - accepted_values:
               values: [0, 1]
 
       - name: hire_date
+        description: "{{ doc('hire_date') }}"
         data_tests:
           - not_null
       
       - name: is_attrition
+        description: "{{ doc('is_attrition') }}"
         data_tests:
           - not_null
           - accepted_values:
               values: [0, 1]
       
       - name: years_at_company
+        description: "{{ doc('years_at_company') }}"
         data_tests:
           - not_null
           - dbt_utils.accepted_range:
               min_value: 0
       
       - name: years_in_most_recent_role
+        description: "{{ doc('years_in_most_recent_role') }}"
         data_tests:
           - not_null
           - dbt_utils.accepted_range:
               min_value: 0
       
       - name: years_since_last_promotion
+        description: "{{ doc('years_since_last_promotion') }}"
         data_tests:
           - not_null
           - dbt_utils.accepted_range:
               min_value: 0
       
       - name: years_with_current_manager
+        description: "{{ doc('years_with_current_manager') }}"
         data_tests:
           - not_null
           - dbt_utils.accepted_range:
@@ -160,13 +196,16 @@ models:
 
 
   - name: stg_education_levels
+    description: "{{ doc('stg_education_levels') }}"
     columns:
       - name: education_level_id
+        description: "{{ doc('education_level_id') }}"
         data_tests:
           - not_null
           - unique
       
       - name: education_level_name
+        description: "{{ doc('education_level_name') }}"
         data_tests:
           - not_null
           - unique
@@ -175,21 +214,26 @@ models:
   
 
   - name: stg_performance_ratings
+    description: "{{ doc('stg_performance_ratings') }}"
     columns:
       - name: performance_key
+        description: "{{ doc('performance_key') }}"
         data_tests:
           - not_null
           - unique
 
       - name: employee_key
+        description: "{{ doc('employee_key') }}"
         data_tests:
           - not_null
 
       - name: review_date
+        description: "{{ doc('review_date') }}"
         data_tests:
           - not_null
 
       - name: environment_satisfaction_level
+        description: "{{ doc('environment_satisfaction_level') }}"
         data_tests:
           - not_null
           - dbt_utils.accepted_range:
@@ -197,6 +241,7 @@ models:
               inclusive: false
 
       - name: job_satisfaction_level
+        description: "{{ doc('job_satisfaction_level') }}"
         data_tests:
           - not_null
           - dbt_utils.accepted_range:
@@ -204,6 +249,7 @@ models:
               inclusive: false
       
       - name: relationship_satisfaction_level
+        description: "{{ doc('relationship_satisfaction_level') }}"
         data_tests:
           - not_null
           - dbt_utils.accepted_range:
@@ -211,18 +257,21 @@ models:
               inclusive: false
        
       - name: training_opportunities_within_year
+        description: "{{ doc('training_opportunities_within_year') }}"
         data_tests:
           - not_null
           - dbt_utils.accepted_range:
               min_value: 0
       
       - name: training_opportunities_taken
+        description: "{{ doc('training_opportunities_taken') }}"
         data_tests:
           - not_null
           - dbt_utils.accepted_range:
               min_value: 0
       
       - name: work_life_balance_satisfaction_level
+        description: "{{ doc('work_life_balance_satisfaction_level') }}"
         data_tests:
           - not_null
           - dbt_utils.accepted_range:
@@ -230,6 +279,7 @@ models:
               inclusive: false
       
       - name: self_rating_level
+        description: "{{ doc('self_rating_level') }}"
         data_tests:
           - not_null
           - dbt_utils.accepted_range:
@@ -237,6 +287,7 @@ models:
               inclusive: false
 
       - name: manager_rating_level
+        description: "{{ doc('manager_rating_level') }}"
         data_tests:
           - not_null
           - dbt_utils.accepted_range:
@@ -245,13 +296,16 @@ models:
 
 
   - name: stg_rating_levels
+    description: "{{ doc('stg_rating_levels') }}"
     columns:
       - name: rating_level_key
+        description: "{{ doc('rating_level_key') }}"
         data_tests:
           - not_null
           - unique
       
       - name: rating_level_name
+        description: "{{ doc('rating_level_name') }}"
         data_tests:
           - not_null
           - unique
@@ -265,13 +319,16 @@ models:
 
 
   - name: stg_satisfaction_levels
+    description: "{{ doc('stg_satisfaction_levels') }}"
     columns:
       - name: satisfaction_level_key
+        description: "{{ doc('satisfaction_level_key') }}"
         data_tests:
           - not_null
           - unique
       
       - name: satisfaction_level_name
+        description: "{{ doc('satisfaction_level_name') }}"
         data_tests:
           - not_null
           - unique
