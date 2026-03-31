@@ -1,0 +1,255 @@
+version: 2
+
+models:
+  - name: dim_employees
+    description: "{{ doc('dim_employees') }}"
+    columns:
+      - name: employee_key
+        description: "{{ doc('employee_key') }}"
+        data_tests:
+          - not_null
+          - unique
+      
+      - name: first_name
+        description: "{{ doc('first_name') }}"
+        data_tests:
+          - not_null
+      
+      - name: last_name
+        description: "{{ doc('last_name') }}"
+        data_tests:
+          - not_null
+      
+      - name: gender
+        description: "{{ doc('gender') }}"
+        data_tests:
+          - not_null
+      
+      - name: ethnicity
+        description: "{{ doc('ethnicity') }}"
+        data_tests:
+          - not_null
+      
+      - name: marital_status
+        description: "{{ doc('marital_status') }}"
+        data_tests:
+          - not_null
+      
+      - name: age
+        description: "{{ doc('age') }}"
+        data_tests:
+          - not_null
+      
+      - name: state
+        description: "{{ doc('state') }}"
+        data_tests:
+          - not_null
+      
+      - name: education_level
+        description: "{{ doc('education_level_name') }}"
+        data_tests:
+          - not_null
+      
+      - name: education_field
+        description: "{{ doc('education_field') }}"
+        data_tests:
+          - not_null
+      
+      - name: job_role
+        description: "{{ doc('job_role') }}"
+        data_tests:
+          - not_null
+      
+      - name: stock_option_level
+        description: "{{ doc('stock_option_level') }}"
+        data_tests:
+          - not_null
+      
+      - name: department
+        description: "{{ doc('department') }}"
+        data_tests:
+          - not_null
+      
+      - name: business_travel
+        description: "{{ doc('business_travel') }}"
+        data_tests:
+          - not_null
+      
+      - name: hire_date
+        description: "{{ doc('hire_date') }}"
+        data_tests:
+          - not_null
+      
+      - name: distance_from_home_km
+        description: "{{ doc('distance_from_home_km') }}"
+        data_tests:
+          - not_null
+      
+      - name: salary
+        description: "{{ doc('salary') }}"
+        data_tests:
+          - not_null
+      
+      - name: is_overtime
+        description: "{{ doc('is_overtime') }}"
+        data_tests:
+          - not_null
+
+  
+  - name: dim_rating_levels
+    description: "{{ doc('dim_rating_levels') }}"
+    columns:
+      - name: rating_level_key
+        description: "{{ doc('rating_level_key') }}"
+        data_tests:
+          - not_null
+          - unique
+      
+      - name: rating_level_name
+        description: "{{ doc('rating_level_name') }}"
+        data_tests:
+          - not_null
+
+  
+  - name: dim_satisfaction_levels
+    description: "{{ doc('dim_satisfaction_levels') }}"
+    columns:
+      - name: satisfaction_level_key
+        description: "{{ doc('satisfaction_level_key') }}"
+        data_tests:
+          - not_null
+          - unique
+      
+      - name: satisfaction_level_name
+        description: "{{ doc('satisfaction_level_name') }}"
+        data_tests:
+          - not_null
+
+  
+  - name: fct_employee_performances
+    description: "{{ doc('fct_employee_performances') }}"
+    columns:
+      - name: performance_key
+        description: "{{ doc('performance_key') }}"
+        data_tests:
+          - not_null
+          - unique
+
+      - name: employee_key
+        description: "{{ doc('employee_key') }}"
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_employees')
+              field: employee_key
+
+      - name: review_date
+        description: "{{ doc('review_date') }}"
+        data_tests:
+          - not_null
+
+      - name: years_at_company
+        description: "{{ doc('years_at_company') }}"
+        data_tests:
+          - not_null
+
+      - name: years_in_most_recent_role
+        description: "{{ doc('years_in_most_recent_role') }}"
+        data_tests:
+          - not_null
+
+      - name: years_since_last_promotion
+        description: "{{ doc('years_since_last_promotion') }}"
+        data_tests:
+          - not_null
+
+      - name: years_with_current_manager
+        description: "{{ doc('years_with_current_manager') }}"
+        data_tests:
+          - not_null
+
+      - name: training_opportunities_within_year
+        description: "{{ doc('training_opportunities_within_year') }}"
+        data_tests:
+          - not_null
+
+      - name: training_opportunities_taken
+        description: "{{ doc('training_opportunities_taken') }}"
+        data_tests:
+          - not_null
+
+      - name: self_rating_level
+        description: "{{ doc('self_rating_level') }}"
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_rating_levels')
+              field: rating_level_key
+
+      - name: manager_rating_level
+        description: "{{ doc('manager_rating_level') }}"
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_rating_levels')
+              field: rating_level_key
+
+      - name: is_attrition
+        description: "{{ doc('is_attrition') }}"
+        data_tests:
+          - not_null
+  
+
+  - name: fct_employee_satisfactions
+    description: "{{ doc('fct_employee_satisfactions') }}"
+    columns:
+      - name: satisfaction_key
+        description: "{{ doc('performance_key') }}"
+        data_tests:
+          - not_null
+          - unique
+
+      - name: employee_key
+        description: "{{ doc('employee_key') }}"
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_employees')
+              field: employee_key
+
+      - name: review_date
+        description: "{{ doc('review_date') }}"
+        data_tests:
+          - not_null
+
+      - name: environment_satisfaction_level
+        description: "{{ doc('environment_satisfaction_level') }}"
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_satisfaction_levels')
+              field: satisfaction_level_key
+
+      - name: job_satisfaction_level
+        description: "{{ doc('job_satisfaction_level') }}"
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_satisfaction_levels')
+              field: satisfaction_level_key
+
+      - name: relationship_satisfaction_level
+        description: "{{ doc('relationship_satisfaction_level') }}"
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_satisfaction_levels')
+              field: satisfaction_level_key
+
+      - name: work_life_balance_satisfaction_level
+        description: "{{ doc('work_life_balance_satisfaction_level') }}"
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_satisfaction_levels')
+              field: satisfaction_level_key

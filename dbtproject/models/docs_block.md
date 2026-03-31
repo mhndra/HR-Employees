@@ -83,7 +83,7 @@ Gaji karyawan terakhir.
 {% enddocs %}
 
 {% docs stock_option_level %}
-Tingkat pengkategorian opsi saham yang dimiliki karyawan..
+Pengkategorian tingkat opsi saham yang dimiliki karyawan.
 {% enddocs %}
 
 {% docs is_overtime %}
@@ -196,4 +196,24 @@ Hasil enriching data terkait nama jenjang pendidikan terakhir karyawan dalam tab
 
 {% docs int_performance_ratings_enriched %}
 Hasil enriching data terkait lama karyawan bekerja dan status karyawan keluar dalam tabel int_performance_ratings_enriched.
+{% enddocs %}
+
+{% docs dim_employees %}
+Hasil mengkategorikan data karyawan.
+{% enddocs %}
+
+{% docs dim_rating_levels %}
+Hasil mengkategorikan data tingkat penilaian performa karyawan.
+{% enddocs %}
+
+{% docs dim_satisfaction_levels %}
+Hasil mengkategorikan data tingkat penilaian kepuasan karyawan.
+{% enddocs %}
+
+{% docs fct_employee_performances %}
+Hasil merinci data penilaian performa karyawan.
+{% enddocs %}
+
+{% docs fct_employee_satisfactions %}
+Hasil merinci data penilaian kepuasan karyawan.
 {% enddocs %}
