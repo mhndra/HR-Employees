@@ -226,6 +226,9 @@ models:
         description: "{{ doc('employee_key') }}"
         data_tests:
           - not_null
+          - relationships:
+              to: ref('stg_employees')
+              field: employee_key
 
       - name: review_date
         description: "{{ doc('review_date') }}"
@@ -236,6 +239,9 @@ models:
         description: "{{ doc('environment_satisfaction_level') }}"
         data_tests:
           - not_null
+          - relationships:
+              to: ref('stg_satisfaction_levels')
+              field: satisfaction_level_key
           - dbt_utils.accepted_range:
               min_value: 0
               inclusive: false
@@ -244,6 +250,9 @@ models:
         description: "{{ doc('job_satisfaction_level') }}"
         data_tests:
           - not_null
+          - relationships:
+              to: ref('stg_satisfaction_levels')
+              field: satisfaction_level_key
           - dbt_utils.accepted_range:
               min_value: 0
               inclusive: false
@@ -252,6 +261,9 @@ models:
         description: "{{ doc('relationship_satisfaction_level') }}"
         data_tests:
           - not_null
+          - relationships:
+              to: ref('stg_satisfaction_levels')
+              field: satisfaction_level_key
           - dbt_utils.accepted_range:
               min_value: 0
               inclusive: false
@@ -274,6 +286,9 @@ models:
         description: "{{ doc('work_life_balance_satisfaction_level') }}"
         data_tests:
           - not_null
+          - relationships:
+              to: ref('stg_satisfaction_levels')
+              field: satisfaction_level_key
           - dbt_utils.accepted_range:
               min_value: 0
               inclusive: false
@@ -282,6 +297,9 @@ models:
         description: "{{ doc('self_rating_level') }}"
         data_tests:
           - not_null
+          - relationships:
+              to: ref('stg_rating_levels')
+              field: rating_level_key
           - dbt_utils.accepted_range:
               min_value: 0
               inclusive: false
@@ -290,6 +308,9 @@ models:
         description: "{{ doc('manager_rating_level') }}"
         data_tests:
           - not_null
+          - relationships:
+              to: ref('stg_rating_levels')
+              field: rating_level_key
           - dbt_utils.accepted_range:
               min_value: 0
               inclusive: false
