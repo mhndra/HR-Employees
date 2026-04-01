@@ -43,7 +43,7 @@ jobs:
           snow sql --filename ./snowflake/admin/rbac.sql \
             --connection admin \
             --variable "user=${{ vars.SNOWFLAKE_DE_USER }}" \
-            --variable "default_password=${{ secrets.SNOWFLAKE_DE_DEFAULT_PASSWORD }}"
+            --variable "default_password=${{ secrets.SNOWFLAKE_DE_DEFAULT_PASSWORD }}" \
             --variable "rsa=${{ secrets.SNOWFLAKE_RSA_PUBLIC_PROGRAMMATIC_ACCESS_USER }}"
       
       - name: Setup Snowflake Schema Objects
