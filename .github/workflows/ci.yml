@@ -50,3 +50,13 @@ jobs:
         run: |
           snow sql --filename ./snowflake/de/schema_objects.sql \
             --connection de
+
+      - name: Deploy dbt Project
+        run: |
+          snow dbt deploy dbtproject --source ./dbtproject/ \
+            --force \
+            --connection de
+      
+      - name: Execute dbt build Command on Snowflake dbt Project in Development Environment
+        run: |
+          snow dbt execute --connection de dbtproject build --target dev
