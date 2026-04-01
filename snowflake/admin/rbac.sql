@@ -18,12 +18,12 @@ CREATE OR ALTER ROLE hre_analyst
 -- User for analyst: powerbi31
 CREATE USER IF NOT EXISTS powerbi31
     TYPE = SERVICE;
-ALTER USER IF EXISTS powerbi31 SET RSA_PUBLIC_KEY = '';
+ALTER USER IF EXISTS powerbi31 SET RSA_PUBLIC_KEY = '<% rsa %>';
 ALTER USER IF EXISTS powerbi31 SET  COMMENT = 'HR Employees user for analyst';
 ALTER USER IF EXISTS powerbi31 SET DEFAULT_ROLE = hre_analyst;
 ALTER USER IF EXISTS powerbi SET DEFAULT_WAREHOUSE = hre_analyst_wh;
 
--- User for specific user: <% user %>
+-- User for specific data engineer: <% user %>
 CREATE USER IF NOT EXISTS <% user %>
     PASSWORD = <% default_password %>
     MUST_CHANGE_PASSWORD = TRUE

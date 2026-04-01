@@ -44,6 +44,7 @@ jobs:
             --connection admin \
             --variable "user=${{ vars.SNOWFLAKE_DE_USER }}" \
             --variable "default_password=${{ secrets.SNOWFLAKE_DE_DEFAULT_PASSWORD }}"
+            --variable "rsa=${{ secrets.SNOWFLAKE_RSA_PUBLIC_PROGRAMMATIC_ACCESS_USER }}"
       
       - name: Setup Snowflake Schema Objects
         run: |
