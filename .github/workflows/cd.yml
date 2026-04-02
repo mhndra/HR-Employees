@@ -1,0 +1,38 @@
+name: HR Employees CD
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  cd-run:
+    runs-on: ubuntu-latest
+    environment: prod
+
+    env:
+      SNOWFLAKE_USER: ${{ vars.SNOWFLAKE_DE_USER }}
+      SNOWFLAKE_PRIVATE_KEY_RAW: ${{ secrets.SNOWFLAKE_DE_PRIVATE_KEY_RAW }}
+      SNOWFLAKE_WAREHOUSE: ${{ vars.SNOWFLAKE_DE_WAREHOUSE }}
+      SNOWFLAKE_DATABASE: ${{ vars.SNOWFLAKE_DE_DATABASE }}
+      SNOWFLAKE_SCHEMA: ${{ vars.SNOWFLAKE_DE_SCHEMA }}
+    
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install Snowflake CLI
+        uses: snowflakedb/snowflake-cli-action@v2.0
+
+      - name: Check Snowflake CLI Connection
+        run: |
+          snow --version
+          snow connection test -x
+      
+      - name: Deploy dbt Project in ${{ vars.SNOWFLAKE_DE_DATABASE }}.${{ vars.SNOWFLAKE_DE_SCHEMA }}
+        run:
+          snow dbt deploy dbtproject --source ./dbtproject/ -x --force
+      
+      - name: Execute dbt build Command on Snowflake dbt Project in ${{ vars.SNOWFLAKE_DE_DATABASE }}.${{ vars.SNOWFLAKE_DE_SCHEMA }}
+        run:
+          snow dbt execute -x dbtproject build --target prod

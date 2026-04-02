@@ -18,6 +18,8 @@ jobs:
       SNOWFLAKE_CONNECTIONS_DE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
       SNOWFLAKE_CONNECTIONS_DE_USER: ${{ vars.SNOWFLAKE_DE_USER }}
       SNOWFLAKE_CONNECTIONS_DE_PRIVATE_KEY_RAW: ${{ secrets.SNOWFLAKE_DE_PRIVATE_KEY_RAW }}
+      SNOWFLAKE_CONNECTIONS_DE_WAREHOUSE: ${{ vars.SNOWFLAKE_DE_WAREHOUSE }}
+      SNOWFLAKE_CONNECTIONS_DE_DATABASE: ${{ vars.SNOWFLAKE_DE_DATABASE }}
     
     steps:
       - name: Check out repository
@@ -43,9 +45,21 @@ jobs:
           snow sql --filename ./snowflake/admin/rbac.sql \
             --connection admin \
             --variable "user=${{ vars.SNOWFLAKE_DE_USER }}" \
-            --variable "default_password=${{ secrets.SNOWFLAKE_DE_DEFAULT_PASSWORD }}"
+            --variable "default_password=${{ secrets.SNOWFLAKE_DE_DEFAULT_PASSWORD }}" \
+            --variable "rsa=${{ secrets.SNOWFLAKE_RSA_PUBLIC_PROGRAMMATIC_ACCESS_USER }}"
       
       - name: Setup Snowflake Schema Objects
         run: |
           snow sql --filename ./snowflake/de/schema_objects.sql \
             --connection de
+
+      - name: Deploy dbt Project in ${{ vars.SNOWFLAKE_DE_DATABASE }}.dbt_${{ vars.SNOWFLAKE_DE_USER }}
+        run: |
+          snow dbt deploy dbtproject --source ./dbtproject/ \
+            --force \
+            --connection de \
+            --schema dbt_${{ vars.SNOWFLAKE_DE_USER }}
+      
+      - name: Execute dbt build Command on Snowflake dbt Project in ${{ vars.SNOWFLAKE_DE_DATABASE }}.dbt_${{ vars.SNOWFLAKE_DE_USER }}
+        run:
+          snow dbt execute --connection de --schema dbt_${{ vars.SNOWFLAKE_DE_USER }} dbtproject build --target dev
