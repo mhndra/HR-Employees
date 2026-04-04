@@ -35,6 +35,7 @@ jobs:
         uses: hashicorp/setup-terraform@v3
       
       - name: Setup Terraform Init
+        working-directory: terraform/
         run: 
           terraform init
 
