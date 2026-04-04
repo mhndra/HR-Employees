@@ -20,7 +20,7 @@ jobs:
       SNOWFLAKE_SCHEMA: ${{ vars.SNOWFLAKE_DE_SCHEMA }}
     
     steps:
-      - name: Check out repository
+      - name: Checkout Repository
         uses: actions/checkout@v4
 
       - name: Install Snowflake CLI
