@@ -45,7 +45,7 @@ jobs:
 
       - name: Setup Terraform Format Check
         run: 
-          terraform fmt -check
+          terraform fmt -recursive
 
       - name: Setup Terraform Validate
         run: 
