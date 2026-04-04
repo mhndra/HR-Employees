@@ -1,5 +1,7 @@
 resource "aws_s3_bucket" "raw_data_bucket" {
-    bucket  = "${var.project_name}-raw-data"
+    bucket      = "${var.project_name}-raw-data"
+    for_each    = var.folders
+    key         = "${each.value}/"
     tags    = {
         Project     = var.project_name
         ManagedBy   = "terraform"
