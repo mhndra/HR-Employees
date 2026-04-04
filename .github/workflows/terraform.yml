@@ -17,8 +17,9 @@ jobs:
     
     steps:
       - name: Actor Check
-        run:
+        run: |
           echo "PR conducted by ${{ github.actor }}"
+          ls -la
       
       - name: Checkout Respository
         uses: actions/checkout@v4
