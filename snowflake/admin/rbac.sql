@@ -98,3 +98,6 @@ GRANT USAGE ON SCHEMA hr_employees.prod_marts TO ROLE hre_analyst;
 
 -- On future tables
 GRANT SELECT ON FUTURE TABLES IN SCHEMA hr_employees.prod_marts TO ROLE hre_analyst;
+
+-- On future semantic views
+GRANT SELECT ON FUTURE SEMANTIC VIEWS IN SCHEMA hr_employees.prod_marts TO ROLE hre_analyst;

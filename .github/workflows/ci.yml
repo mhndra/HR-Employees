@@ -22,7 +22,7 @@ jobs:
       SNOWFLAKE_CONNECTIONS_DE_DATABASE: ${{ vars.SNOWFLAKE_DE_DATABASE }}
     
     steps:
-      - name: Check out repository
+      - name: Checkout Repository
         uses: actions/checkout@v4
 
       - name: Install Snowflake CLI
