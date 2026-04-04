@@ -14,6 +14,9 @@ jobs:
   terraform:
     runs-on: ubuntu-latest
     environment: dev
+    defaults:
+      run:
+        working-directory: terraform/
     
     steps:
       - name: Checkout Respository
@@ -33,9 +36,10 @@ jobs:
       
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.7.0"
       
       - name: Setup Terraform Init
-        working-directory: terraform/
         run: 
           terraform init
 
