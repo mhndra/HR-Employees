@@ -1,0 +1,50 @@
+resource "aws_iam_policy" "s3_access_policy" {
+    name        = "${var.project_name}-s3-policy"
+    description = "Akses read ke HR Employees raw data bucket"
+    policy      = jsonencode({
+        "Version": "2012-10-17",
+        "Statement": [
+            {
+                "Sid": "Statement1",
+                "Effect": "Allow",
+                "Action": [
+                    "s3:ListBucket",
+                    "s3:GetBucketLocation",
+                    "s3:GetObject",
+                    "s3:GetObjectVersion"
+                ],
+                "Resource": "arn:aws:s3:::hr-employees-raw-data/*"
+            }
+        ]
+    })
+}
+
+resource "aws_iam_role" "snow_external_stage_role" {
+    name                = "${var.project_name}-snow-role"
+    assume_role_policy  = jsonencode({
+        "Version": "2012-10-17",
+        "Statement": [
+            {
+                "Sid": "Statement1",
+                "Effect": "Allow",
+                "Principal": {
+                    "AWS": "*"
+                },
+                "Action": [
+                    "sts:AssumeRole"
+                ],
+                "Condition": {
+                    "StringEquals": {
+                        "sts:ExternalId": "0000"
+                    }
+                }
+            }
+        ]
+    })
+}
+
+resource "aws_iam_role_policy_attachment" "snow_s3" {
+    role        = aws_iam_role.snow_external_stage_role.name
+    policy_arn  = aws_iam_policy.s3_access_policy.arn
+}
+        
