@@ -1,9 +1,15 @@
 resource "aws_s3_bucket" "raw_data_bucket" {
-    bucket  = "${var.project_name}-raw-data"
+    bucket      = "${var.project_name}-raw-data"
     tags    = {
         Project     = var.project_name
         ManagedBy   = "terraform"
     }
+}
+
+resource "aws_s3_object" "multi_folders" {
+    bucket      = aws_s3_bucket.raw_data_bucket.id
+    for_each    = var.folders
+    key         = "${each.value}/"
 }
 
 resource "aws_s3_bucket_public_access_block" "public_access_block" {
