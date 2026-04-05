@@ -50,5 +50,4 @@ resource "aws_s3_bucket_notification" "hr_raw_data_notification" {
             filter_suffix   = ".csv"
         }
     }
-    depends_on  = [aws_sqs_queue_policy.snowpipe_sqs_policy]
 }

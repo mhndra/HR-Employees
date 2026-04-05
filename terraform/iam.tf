@@ -54,27 +54,3 @@ resource "aws_iam_role_policy_attachment" "snow_s3" {
     role        = aws_iam_role.snow_external_stage_role.name
     policy_arn  = aws_iam_policy.s3_access_policy.arn
 }
-
-# Add after getting Snowpipe SQS ARNs from Snowpipe created
-resource "aws_sqs_queue_policy" "snowpipe_sqs_policy" {
-    queue_url   = "https://sqs.${data.aws_region.current.name}.amazonaws.com/${data.aws_caller_identity.current.account_id}/${var.snowpipe_sqs_arn}"
-    policy = jsonencode({
-        Version = "2012-10-17"
-        Statement = [
-            {
-                Sid    = "AllowS3SendMessage"
-                Effect = "Allow"
-                Principal = {
-                    Service = "s3.amazonaws.com"
-                }
-                Action   = "sqs:SendMessage"
-                Resource = var.snowpipe_sqs_arn
-                Condition = {
-                    ArnLike = {
-                        "aws:SourceArn" = aws_s3_bucket.raw_data_bucket.arn
-                    }
-                }
-            }
-        ]
-    })
-}
