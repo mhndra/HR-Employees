@@ -35,3 +35,20 @@ resource "aws_s3_bucket_server_side_encryption_configuration" "encrypt" {
         }
     }
 }
+
+# Add after getting Snowpipe SQS ARNs from Snowpipe created
+resource "aws_s3_bucket_notification" "hr_raw_data_notification" {
+    bucket      = aws_s3_bucket.raw_data_bucket.id
+    # Iterate block generation
+    dynamic "queue" {
+        for_each    = var.folders
+        content {
+            id              = "notify-${queue.key}"
+            queue_arn       = var.snowpipe_sqs_arn
+            events          = ["s3:ObjectCreated:*"]
+            filter_prefix   = "${queue.key}/"
+            filter_suffix   = ".csv"
+        }
+    }
+    depends_on  = [aws_sqs_queue_policy.snowpipe_sqs_policy]
+}
