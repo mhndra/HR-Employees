@@ -26,6 +26,6 @@ variable "folders" {
 
 variable "snowpipe_sqs_arn" {
     description = "Snowpipe SQS ARN by AWS region"
-    type        = map(string)
+    type        = string
     sensitive   = true
 }
