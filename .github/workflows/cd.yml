@@ -2,8 +2,9 @@ name: HR Employees CD
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
+    paths:
+      - 'snowflake/**'
 
 jobs:
   cd-run:

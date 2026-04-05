@@ -2,8 +2,9 @@ name: HR Employees CI
 
 on:
   pull_request:
-    branches:
-      - main
+    branches: [main]
+    paths:
+      - 'snowflake/**'
 
 jobs:
   ci-run:
