@@ -1,0 +1,58 @@
+name: Terraform CI
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'terraform/**'
+
+jobs:
+  terraform-ci-run:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: terraform/
+    environment: terraform
+
+    env:
+      TF_VAR_storage_aws_iam_user_arn: ${{ secrets.STORAGE_AWS_IAM_USER_ARN }}
+      TF_VAR_storage_aws_external_id: ${{ secrets.STORAGE_AWS_EXTERNAL_ID }}
+      TF_VAR_project_name: ${{ vars.PROJECT_NAME }}
+      TF_VAR_aws_region: ${{ secrets.AWS_REGION }}
+      TF_VAR_snowpipe_sqs_arn: ${{ secrets.SNOWPIPE_AWS_SQS_ARN }}
+    
+    steps:
+      - name: Checkout Respository
+        uses: actions/checkout@v4
+      
+      - name: Actor Check
+        run:
+          echo "PR conducted by ${{ github.actor }}"
+      
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ secrets.AWS_REGION }}
+      
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.7.0"
+      
+      - name: Terraform Init
+        run: 
+          terraform init
+
+      - name: Terraform Format Check
+        run: 
+          terraform fmt -recursive
+
+      - name: Terraform Validate
+        run: 
+          terraform validate
+      
+      - name: Terraform Plan
+        run:
+          terraform plan

@@ -1,17 +1,13 @@
-name: Terraform CI/CD
+name: Terraform CD
 
 on:
-  pull_request:
-    branches: [main]
-    paths:
-      - 'terraform/**'
   push:
     branches: [main]
     paths:
       - 'terraform/**'
 
 jobs:
-  terraform:
+  terraform-cd-run:
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -45,24 +41,10 @@ jobs:
         with:
           terraform_version: "1.7.0"
       
-      - name: Setup Terraform Init
+      - name: Terraform Init
         run: 
           terraform init
 
-      - name: Setup Terraform Format Check
-        run: 
-          terraform fmt -recursive
-
-      - name: Setup Terraform Validate
-        run: 
-          terraform validate
-      
-      - name: Setup Terraform Plan
-        run:
-          terraform plan -out=tfplan
-      
       - name: Terraform Apply
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        run:  |
-          echo "Push conducted by ${{ github.actor }}"
-          terraform apply -auto-approve tfplan
+        run:
+          terraform apply -auto-approve
