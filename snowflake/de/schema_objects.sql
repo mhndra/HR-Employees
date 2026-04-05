@@ -29,6 +29,7 @@ CREATE OR ALTER STAGE hr_employees.public.hr_dataset
 CREATE OR ALTER STAGE hr_employees.public.hr_employees_raw_data
     URL                 = 's3://hr-employees-raw-data/'
     STORAGE_INTEGRATION = hr_employees_raw_storage
+    FILE_FORMAT = (FORMAT_NAME = hr_employees.public.csv_header_dq)
     DIRECTORY = ( 
         ENABLE = TRUE
         AUTO_REFRESH = TRUE

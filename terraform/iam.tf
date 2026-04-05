@@ -10,7 +10,7 @@ resource "aws_iam_policy" "s3_access_policy" {
                     "s3:ListBucket",
                     "s3:GetBucketLocation"
                 ],
-                "Resource": "arn:aws:s3:::hr-employees-raw-data"
+                "Resource": aws_s3_bucket.raw_data_bucket.arn
             },
             {
                 "Effect": "Allow",
@@ -19,7 +19,7 @@ resource "aws_iam_policy" "s3_access_policy" {
                     "s3:PutObject",
                     "s3:DeleteObject"
                 ],
-                "Resource": "arn:aws:s3:::hr-employees-raw-data/*"
+                "Resource": "${aws_s3_bucket.raw_data_bucket.arn}/*"
             }
         ]
     })
