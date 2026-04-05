@@ -28,14 +28,14 @@ resource "aws_iam_role" "snow_external_stage_role" {
                 "Sid": "Statement1",
                 "Effect": "Allow",
                 "Principal": {
-                    "AWS": "$(var.storage_aws_iam_user_arn)"
+                    "AWS": "${var.storage_aws_iam_user_arn}"
                 },
                 "Action": [
                     "sts:AssumeRole"
                 ],
                 "Condition": {
                     "StringEquals": {
-                        "sts:ExternalId": "$(var.storage_aws_external_id)"
+                        "sts:ExternalId": "${var.storage_aws_external_id}"
                     }
                 }
             }
