@@ -13,6 +13,7 @@ CREATE OR ALTER ROLE hre_de
 CREATE OR ALTER ROLE hre_analyst
     COMMENT = 'HR Employees role for analyst';
 
+
 /* Create users */
 
 -- User for analyst: powerbi31
@@ -83,6 +84,9 @@ GRANT ALL PRIVILEGES ON FUTURE TABLES IN SCHEMA hr_employees.prod_marts TO ROLE 
 -- On future dbt projects
 GRANT ALL PRIVILEGES ON FUTURE DBT PROJECTS IN SCHEMA hr_employees.dbt_<% user %> TO ROLE hre_de;
 GRANT ALL PRIVILEGES ON FUTURE DBT PROJECTS IN SCHEMA hr_employees.prod TO ROLE hre_de;
+
+-- On integration
+GRANT USAGE ON INTEGRATION hr_employees_raw_storage TO ROLE hre_de;
 
 
 /* Grant privileges on objects to role hre_analyt */

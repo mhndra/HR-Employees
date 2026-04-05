@@ -63,3 +63,16 @@ CREATE EVENT TABLE IF NOT EXISTS hr_employees.telemetry.events;
 -- Set event table on database objects
 ALTER DATABASE IF EXISTS hr_employees SET EVENT_TABLE = hr_employees.telemetry.events;
 ALTER DATABASE IF EXISTS hr_employees SET LOG_LEVEL = DEBUG;
+
+
+/* Create a storage integration */
+USE ROLE accountadmin;
+
+-- Storage integration between AWS S3 and Snowflake
+CREATE STORAGE INTEGRATION IF NOT EXISTS hr_employees_raw_storage
+    TYPE                        = EXTERNAL_STAGE
+    ENABLED                     = TRUE
+    STORAGE_PROVIDER            = 'S3'
+    STORAGE_AWS_ROLE_ARN        = '<% role_arn %>'
+    COMMENT                     = 'HR Employees raw data integrate with AWS S3';
+ALTER STORAGE INTEGRATION hr_employees_raw_storage SET STORAGE_ALLOWED_LOCATIONS = ('s3://hr-employees-raw-data/*');

@@ -54,8 +54,10 @@ jobs:
       - name: Setup Terraform Plan
         run: |
           terraform plan \
+            -out=tfplan \
             -var="project_name=hr-employees" \
-            -out=tfplan
+            -var="storage_aws_iam_user_arn=${{ secrets.STORAGE_AWS_IAM_USER_ARN }}" \
+            -var="storage_aws_external_id=${{ secrets.STORAGE_AWS_EXTERNAL_ID }}"
       
       - name: Terraform Apply
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'

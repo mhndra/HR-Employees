@@ -25,6 +25,9 @@ CREATE OR ALTER STAGE hr_employees.public.hr_dataset
     )
     COMMENT = 'HR Employees raw data';
 
+-- External stage for raw data: hr_employees_raw_data
+-- CREATE OR ALTER STAGE hr_employees.public.hr_employees_raw_data
+
 
 /* Create tables */
 
