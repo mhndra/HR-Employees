@@ -3,11 +3,21 @@ variable "aws_region" {
 }
 
 variable "project_name" {
-    description = "Nama project, dipakai sebagai prefix nama bucket"
+    description = "Project name for prefix bucket"
     type        = string
 }
 
 variable "folders" {
     type    = set(string)
     default = ["employees", "education_levels", "performance_ratings", "rating_levels", "satisfaction_levels"]
+}
+
+variable "storage_aws_iam_user_arn" {
+    description = "Snowflake Storage Integration IAM User ARN"
+    type        = string
+}
+
+variable "storage_aws_external_id" {
+    description = "Snowflake Storage Integration External ID"
+    type        = string
 }
