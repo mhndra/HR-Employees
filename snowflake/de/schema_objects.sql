@@ -15,16 +15,6 @@ CREATE OR ALTER FILE FORMAT hr_employees.public.csv_header_dq
 
 /* Create a stage */
 
--- Internal stage for raw data: hr_dataset
-CREATE OR ALTER STAGE hr_employees.public.hr_dataset
-    ENCRYPTION = (TYPE = 'SNOWFLAKE_SSE')
-    FILE_FORMAT = (FORMAT_NAME = hr_employees.public.csv_header_dq)
-    DIRECTORY = ( 
-        ENABLE = TRUE
-        AUTO_REFRESH = TRUE
-    )
-    COMMENT = 'HR Employees raw data';
-
 -- External stage for raw data: hr_employees_raw_data
 CREATE OR ALTER STAGE hr_employees.public.hr_employees_raw_data
     URL                 = 's3://hr-employees-raw-data/'
@@ -145,26 +135,3 @@ AS
     COPY INTO hr_employees.public.satisfaction_levels
     FROM @hr_employees.public.hr_employees_raw_data/satisfaction_levels/
 FILE_FORMAT = (FORMAT_NAME = hr_employees.public.csv_header_dq);
-
-
-/* Load raw data to table respectively */
-
--- To employees table
-COPY INTO hr_employees.public.employees
-FROM @hr_employees.public.hr_dataset/Employee.csv;
-
--- To education_levels table
-COPY INTO hr_employees.public.education_levels
-FROM @hr_employees.public.hr_dataset/EducationLevel.csv;
-
--- To performance_ratings table
-COPY INTO hr_employees.public.performance_ratings
-FROM @hr_employees.public.hr_dataset/PerformanceRating.csv;
-
--- To rating_levels table
-COPY INTO hr_employees.public.rating_levels
-FROM @hr_employees.public.hr_dataset/RatingLevel.csv;
-
--- To satisfaction_levels table
-COPY INTO hr_employees.public.satisfaction_levels
-FROM @hr_employees.public.hr_dataset/SatisfiedLevel.csv;
