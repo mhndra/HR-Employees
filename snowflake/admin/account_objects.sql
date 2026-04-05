@@ -74,5 +74,6 @@ CREATE STORAGE INTEGRATION IF NOT EXISTS hr_employees_raw_storage
     ENABLED                     = TRUE
     STORAGE_PROVIDER            = 'S3'
     STORAGE_AWS_ROLE_ARN        = '<% role_arn %>'
+    STORAGE_ALLOWED_LOCATIONS   = ('s3://hr-employees-raw-data/')
     COMMENT                     = 'HR Employees raw data integrate with AWS S3';
-ALTER STORAGE INTEGRATION hr_employees_raw_storage SET STORAGE_ALLOWED_LOCATIONS = ('s3://hr-employees-raw-data/*');
+ALTER STORAGE INTEGRATION hr_employees_raw_storage SET STORAGE_ALLOWED_LOCATIONS = ('s3://hr-employees-raw-data/');

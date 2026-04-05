@@ -1,5 +1,6 @@
 variable "aws_region" {
-    default = "us-west-2"
+    description = "AWS region"
+    type        = string
 }
 
 variable "project_name" {
@@ -7,17 +8,24 @@ variable "project_name" {
     type        = string
 }
 
-variable "folders" {
-    type    = set(string)
-    default = ["employees", "education_levels", "performance_ratings", "rating_levels", "satisfaction_levels"]
-}
-
 variable "storage_aws_iam_user_arn" {
-    description = "Snowflake Storage Integration IAM User ARN"
+    description = "Snowflake storage integration IAM user ARN"
     type        = string
 }
 
 variable "storage_aws_external_id" {
-    description = "Snowflake Storage Integration External ID"
+    description = "Snowflake storage integration external ID"
     type        = string
+}
+
+variable "folders" {
+    description = "Set of folder names in bucket"
+    type        = set(string)
+    default     = ["employees", "education_levels", "performance_ratings", "rating_levels", "satisfaction_levels"]
+}
+
+variable "snowpipe_sqs_arn" {
+    description = "Snowpipe SQS ARN by AWS region"
+    type        = string
+    sensitive   = true
 }

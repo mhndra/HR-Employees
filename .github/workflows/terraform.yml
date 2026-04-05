@@ -13,10 +13,17 @@ on:
 jobs:
   terraform:
     runs-on: ubuntu-latest
-    environment: dev
     defaults:
       run:
         working-directory: terraform/
+    environment: terraform
+
+    env:
+      TF_VAR_storage_aws_iam_user_arn: ${{ secrets.STORAGE_AWS_IAM_USER_ARN }}
+      TF_VAR_storage_aws_external_id: ${{ secrets.STORAGE_AWS_EXTERNAL_ID }}
+      TF_VAR_project_name: ${{ vars.PROJECT_NAME }}
+      TF_VAR_aws_region: ${{ secrets.AWS_REGION }}
+      TF_VAR_snowpipe_sqs_arn: ${{ secrets.SNOWPIPE_AWS_SQS_ARN }}
     
     steps:
       - name: Checkout Respository
@@ -25,14 +32,13 @@ jobs:
       - name: Actor Check
         run: |
           echo "PR conducted by ${{ github.actor }}"
-          ls -la
       
       - name: Configure AWS Credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
           aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
           aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          aws-region: ${{ vars.AWS_REGION }}
+          aws-region: ${{ secrets.AWS_REGION }}
       
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@v3
@@ -52,12 +58,8 @@ jobs:
           terraform validate
       
       - name: Setup Terraform Plan
-        run: |
-          terraform plan \
-            -out=tfplan \
-            -var="project_name=hr-employees" \
-            -var="storage_aws_iam_user_arn=${{ secrets.STORAGE_AWS_IAM_USER_ARN }}" \
-            -var="storage_aws_external_id=${{ secrets.STORAGE_AWS_EXTERNAL_ID }}"
+        run:
+          terraform plan -out=tfplan
       
       - name: Terraform Apply
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'

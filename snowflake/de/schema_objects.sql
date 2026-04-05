@@ -26,7 +26,14 @@ CREATE OR ALTER STAGE hr_employees.public.hr_dataset
     COMMENT = 'HR Employees raw data';
 
 -- External stage for raw data: hr_employees_raw_data
--- CREATE OR ALTER STAGE hr_employees.public.hr_employees_raw_data
+CREATE OR ALTER STAGE hr_employees.public.hr_employees_raw_data
+    URL                 = 's3://hr-employees-raw-data/'
+    STORAGE_INTEGRATION = hr_employees_raw_storage
+    DIRECTORY = ( 
+        ENABLE = TRUE
+        AUTO_REFRESH = TRUE
+    )
+    COMMENT = 'HR Employees raw data in AWS S3';
 
 
 /* Create tables */
@@ -95,6 +102,49 @@ CREATE TABLE IF NOT EXISTS hr_employees.public.satisfaction_levels (
     satisfaction_level_name STRING
 );
 ALTER TABLE IF EXISTS hr_employees.public.satisfaction_levels SET DATA_RETENTION_TIME_IN_DAYS = 60;
+
+
+/* Create pipes */
+
+-- Pipe for employees folder: pipe_employees
+CREATE PIPE IF NOT EXISTS hr_employees.public.pipe_employees
+    AUTO_INGEST = TRUE
+AS
+    COPY INTO hr_employees.public.employees
+    FROM @hr_employees.public.hr_employees_raw_data/employees/
+FILE_FORMAT = (FORMAT_NAME = hr_employees.public.csv_header_dq);
+
+-- Pipe for employees folder: pipe_education_levels
+CREATE PIPE IF NOT EXISTS hr_employees.public.pipe_education_levels
+    AUTO_INGEST = TRUE
+AS
+    COPY INTO hr_employees.public.education_levels
+    FROM @hr_employees.public.hr_employees_raw_data/education_levels/
+FILE_FORMAT = (FORMAT_NAME = hr_employees.public.csv_header_dq);
+
+-- Pipe for employees folder: pipe_performance_ratings
+CREATE PIPE IF NOT EXISTS hr_employees.public.pipe_performance_ratings
+    AUTO_INGEST = TRUE
+AS
+    COPY INTO hr_employees.public.performance_ratings
+    FROM @hr_employees.public.hr_employees_raw_data/performance_ratings/
+FILE_FORMAT = (FORMAT_NAME = hr_employees.public.csv_header_dq);
+
+-- Pipe for employees folder: pipe_rating_levels
+CREATE PIPE IF NOT EXISTS hr_employees.public.pipe_rating_levels
+    AUTO_INGEST = TRUE
+AS
+    COPY INTO hr_employees.public.rating_levels
+    FROM @hr_employees.public.hr_employees_raw_data/rating_levels/
+FILE_FORMAT = (FORMAT_NAME = hr_employees.public.csv_header_dq);
+
+-- Pipe for employees folder: pipe_satisfaction_levels
+CREATE PIPE IF NOT EXISTS hr_employees.public.pipe_satisfaction_levels
+    AUTO_INGEST = TRUE
+AS
+    COPY INTO hr_employees.public.satisfaction_levels
+    FROM @hr_employees.public.hr_employees_raw_data/satisfaction_levels/
+FILE_FORMAT = (FORMAT_NAME = hr_employees.public.csv_header_dq);
 
 
 /* Load raw data to table respectively */
