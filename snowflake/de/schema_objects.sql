@@ -26,7 +26,14 @@ CREATE OR ALTER STAGE hr_employees.public.hr_dataset
     COMMENT = 'HR Employees raw data';
 
 -- External stage for raw data: hr_employees_raw_data
--- CREATE OR ALTER STAGE hr_employees.public.hr_employees_raw_data
+CREATE OR ALTER STAGE hr_employees.public.hr_employees_raw_data
+    URL                 = 's3://hr-employees-raw-data/'
+    STORAGE_INTEGRATION = hr_employees_raw_storage
+    DIRECTORY = ( 
+        ENABLE = TRUE
+        AUTO_REFRESH = TRUE
+    )
+    COMMENT = 'HR Employees raw data in AWS S3';
 
 
 /* Create tables */

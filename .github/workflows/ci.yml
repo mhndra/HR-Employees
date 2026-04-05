@@ -38,7 +38,7 @@ jobs:
         run: |
           snow sql --filename ./snowflake/admin/account_objects.sql \
             --connection admin \
-            --variable "user=${{ vars.SNOWFLAKE_DE_USER }}"
+            --variable "user=${{ vars.SNOWFLAKE_DE_USER }}" \
             --variable "role_arn=${{ secrets.AWS_ROLE_ARN }}"
       
       - name: Setup Snowflake Role-Based Access Control
