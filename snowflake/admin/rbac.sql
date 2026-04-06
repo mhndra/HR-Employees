@@ -86,6 +86,7 @@ GRANT ALL PRIVILEGES ON FUTURE DBT PROJECTS IN SCHEMA hr_employees.dbt_<% user %
 GRANT ALL PRIVILEGES ON FUTURE DBT PROJECTS IN SCHEMA hr_employees.prod TO ROLE hre_de;
 
 -- On integration
+-- Add after creating the storage integration
 GRANT USAGE ON INTEGRATION hr_employees_raw_storage TO ROLE hre_de;
 
 

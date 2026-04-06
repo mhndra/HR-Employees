@@ -50,8 +50,8 @@ Pengkategorian frekuensi perjalanan dinas karyawan.
 Departemen karyawan bekerja.
 {% enddocs %}
 
-{% docs distance_from_home_km %}
-Jarak rumah karyawan ke tempat kerja dalam satuan kilometer.
+{% docs distance_from_home_km_by_employee %}
+Jarak rumah setiap karyawan ke tempat kerja dalam satuan kilometer.
 {% enddocs %}
 
 {% docs state %}
@@ -78,8 +78,8 @@ Posisi pekerjaan karyawan.
 Status pernikahan karyawan.
 {% enddocs %}
 
-{% docs salary %}
-Gaji karyawan terakhir.
+{% docs salary_by_employee %}
+Gaji terakhir setiap karyawan.
 {% enddocs %}
 
 {% docs stock_option_level %}
@@ -98,20 +98,20 @@ Tanggal karyawan direkrut oleh perusahaan.
 Apakah karyawan keluar (1 → Ya, 0 → Tidak).
 {% enddocs %}
 
-{% docs years_at_company %}
-Lama karyawan bekerja di perusahaan dalam satuan tahun.
+{% docs years_at_company_by_employee %}
+Lama setiap karyawan bekerja di perusahaan dalam satuan tahun.
 {% enddocs %}
 
-{% docs years_in_most_recent_role %}
-Lama karyawan bekerja pada posisi pekerjaan terakhir dalam satuan tahun.
+{% docs years_in_most_recent_role_by_employee %}
+Lama setiap karyawan bekerja pada posisi pekerjaan terakhir dalam satuan tahun.
 {% enddocs %}
 
-{% docs years_since_last_promotion %}
-Lama karyawan bekerja sejak promosi terakhir dalam satuan tahun.
+{% docs years_since_last_promotion_by_employee %}
+Lama setiap karyawan bekerja sejak promosi terakhir dalam satuan tahun.
 {% enddocs %}
 
-{% docs years_with_current_manager %}
-Lama karyawan bekerja dengan manajer terakhir dalam satuan tahun.
+{% docs years_with_current_manager_by_employee %}
+Lama setiap karyawan bekerja dengan manajer terakhir dalam satuan tahun.
 {% enddocs %}
 
 {% docs stg_education_levels %}
@@ -192,10 +192,6 @@ Nama pengkategorian tingkat penilaian kepuasan karyawan.
 
 {% docs int_employees_enriched %}
 Hasil enriching data terkait nama jenjang pendidikan terakhir karyawan dalam tabel int_employees_enriched.
-{% enddocs %}
-
-{% docs int_performance_ratings_enriched %}
-Hasil enriching data terkait lama karyawan bekerja dan status karyawan keluar dalam tabel int_performance_ratings_enriched.
 {% enddocs %}
 
 {% docs dim_employees %}

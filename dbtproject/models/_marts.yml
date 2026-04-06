@@ -80,18 +80,43 @@ models:
         data_tests:
           - not_null
       
-      - name: distance_from_home_km
-        description: "{{ doc('distance_from_home_km') }}"
+      - name: distance_from_home_km_by_employee
+        description: "{{ doc('distance_from_home_km_by_employee') }}"
         data_tests:
           - not_null
       
-      - name: salary
-        description: "{{ doc('salary') }}"
+      - name: salary_by_employee
+        description: "{{ doc('salary_by_employee') }}"
+        data_tests:
+          - not_null
+      
+      - name: years_at_company_by_employee
+        description: "{{ doc('years_at_company_by_employee') }}"
+        data_tests:
+          - not_null
+      
+      - name: years_in_most_recent_role_by_employee
+        description: "{{ doc('years_in_most_recent_role_by_employee') }}"
+        data_tests:
+          - not_null
+      
+      - name: years_since_last_promotion_by_employee
+        description: "{{ doc('years_since_last_promotion_by_employee') }}"
+        data_tests:
+          - not_null
+      
+      - name: years_with_current_manager_by_employee
+        description: "{{ doc('years_with_current_manager_by_employee') }}"
         data_tests:
           - not_null
       
       - name: is_overtime
         description: "{{ doc('is_overtime') }}"
+        data_tests:
+          - not_null
+      
+      - name: is_attrition
+        description: "{{ doc('is_attrition') }}"
         data_tests:
           - not_null
 
@@ -148,26 +173,6 @@ models:
         data_tests:
           - not_null
 
-      - name: years_at_company
-        description: "{{ doc('years_at_company') }}"
-        data_tests:
-          - not_null
-
-      - name: years_in_most_recent_role
-        description: "{{ doc('years_in_most_recent_role') }}"
-        data_tests:
-          - not_null
-
-      - name: years_since_last_promotion
-        description: "{{ doc('years_since_last_promotion') }}"
-        data_tests:
-          - not_null
-
-      - name: years_with_current_manager
-        description: "{{ doc('years_with_current_manager') }}"
-        data_tests:
-          - not_null
-
       - name: training_opportunities_within_year
         description: "{{ doc('training_opportunities_within_year') }}"
         data_tests:
@@ -193,11 +198,6 @@ models:
           - relationships:
               to: ref('dim_rating_levels')
               field: rating_level_key
-
-      - name: is_attrition
-        description: "{{ doc('is_attrition') }}"
-        data_tests:
-          - not_null
   
 
   - name: fct_employee_satisfactions

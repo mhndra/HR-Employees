@@ -21,4 +21,16 @@ WITH source AS (
 
 )
 
-SELECT * FROM renamed
+SELECT
+    performance_key,
+    employee_key,
+    review_date,
+    environment_satisfaction_level,
+    job_satisfaction_level,
+    relationship_satisfaction_level,
+    training_opportunities_within_year,
+    training_opportunities_taken,
+    work_life_balance_satisfaction_level,
+    self_rating_level,
+    manager_rating_level
+FROM renamed

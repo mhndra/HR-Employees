@@ -49,83 +49,28 @@ models:
         description: "{{ doc('business_travel') }}"
       
       - name: hire_date
-        description: "{{ doc('salary') }}"
+        description: "{{ doc('hire_date') }}"
       
-      - name: distance_from_home_km
-        description: "{{ doc('distance_from_home_km') }}"
+      - name: distance_from_home_km_by_employee
+        description: "{{ doc('distance_from_home_km_by_employee') }}"
       
-      - name: salary
-        description: "{{ doc('salary') }}"
+      - name: salary_by_employee
+        description: "{{ doc('salary_by_employee') }}"
+      
+      - name: years_at_company_by_employee
+        description: "{{ doc('years_at_company_by_employee') }}"
+      
+      - name: years_in_most_recent_role_by_employee
+        description: "{{ doc('years_in_most_recent_role_by_employee') }}"
+      
+      - name: years_since_last_promotion_by_employee
+        description: "{{ doc('years_since_last_promotion_by_employee') }}"
+      
+      - name: years_with_current_manager_by_employee
+        description: "{{ doc('years_with_current_manager_by_employee') }}"
       
       - name: is_overtime
         description: "{{ doc('is_overtime') }}"
-
-  
-  - name: int_performance_ratings_enriched
-    description: "{{ doc('int_performance_ratings_enriched') }}"
-    columns:
-      - name: performance_key
-        description: "{{ doc('performance_key') }}"
-      
-      - name: employee_key
-        description: "{{ doc('employee_key') }}"
-      
-      - name: review_date
-        description: "{{ doc('review_date') }}"
-      
-      - name: years_at_company
-        description: "{{ doc('years_at_company') }}"
-        data_tests:
-          - not_null
-          - dbt_utils.accepted_range:
-              min_value: 0
-      
-      - name: years_in_most_recent_role
-        description: "{{ doc('years_in_most_recent_role') }}"
-        data_tests:
-          - not_null
-          - dbt_utils.accepted_range:
-              min_value: 0
-
-      - name: years_since_last_promotion
-        description: "{{ doc('years_since_last_promotion') }}"
-        data_tests:
-          - not_null
-          - dbt_utils.accepted_range:
-              min_value: 0
-      
-      - name: years_with_current_manager
-        description: "{{ doc('years_with_current_manager') }}"
-        data_tests:
-          - not_null
-          - dbt_utils.accepted_range:
-              min_value: 0
-      
-      - name: training_opportunities_within_year
-        description: "{{ doc('training_opportunities_within_year') }}"
-      
-      - name: training_opportunities_taken
-        description: "{{ doc('training_opportunities_taken') }}"
-      
-      - name: self_rating_level
-        description: "{{ doc('self_rating_level') }}"
-      
-      - name: manager_rating_level
-        description: "{{ doc('manager_rating_level') }}"
-      
-      - name: environment_satisfaction_level
-        description: "{{ doc('environment_satisfaction_level') }}"
-      
-      - name: job_satisfaction_level
-        description: "{{ doc('job_satisfaction_level') }}"
-      
-      - name: relationship_satisfaction_level
-        description: "{{ doc('relationship_satisfaction_level') }}"
-      
-      - name: work_life_balance_satisfaction_level
-        description: "{{ doc('work_life_balance_satisfaction_level') }}"
       
       - name: is_attrition
         description: "{{ doc('is_attrition') }}"
-        data_tests:
-          - not_null

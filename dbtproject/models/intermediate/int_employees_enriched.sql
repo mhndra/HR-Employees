@@ -16,17 +16,22 @@ WITH employees AS (
         emp.age,
         emp.business_travel,
         emp.department,
-        emp.distance_from_home_km,
+        emp.distance_from_home_km_by_employee,
         emp.state,
         emp.ethnicity,
         edu.education_level_name AS education_level,
         emp.education_field,
         emp.job_role,
         emp.marital_status,
-        emp.salary,
+        emp.salary_by_employee,
         emp.stock_option_level,
         emp.is_overtime,
-        emp.hire_date
+        emp.hire_date,
+        emp.is_attrition,
+        emp.years_at_company_by_employee,
+        emp.years_in_most_recent_role_by_employee,
+        emp.years_since_last_promotion_by_employee,
+        emp.years_with_current_manager_by_employee
     FROM
         employees AS emp
     JOIN
@@ -52,8 +57,13 @@ SELECT
     department,
     business_travel,
     hire_date,
-    distance_from_home_km,
-    salary,
-    is_overtime
+    distance_from_home_km_by_employee,
+    salary_by_employee,
+    years_at_company_by_employee,
+    years_in_most_recent_role_by_employee,
+    years_since_last_promotion_by_employee,
+    years_with_current_manager_by_employee,
+    is_overtime,
+    is_attrition
 FROM 
     education_enriched

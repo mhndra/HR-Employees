@@ -9,7 +9,7 @@ WITH satisfactions AS (
         relationship_satisfaction_level,
         work_life_balance_satisfaction_level
     FROM
-        {{ ref('int_performance_ratings_enriched') }}
+        {{ ref('stg_performance_ratings') }}
 
 )
 
