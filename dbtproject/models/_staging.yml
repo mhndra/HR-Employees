@@ -54,8 +54,8 @@ models:
           - accepted_values:
               values: ["Human Resources", "Technology", "Sales"]
 
-      - name: distance_from_home_km
-        description: "{{ doc('distance_from_home_km') }}"
+      - name: distance_from_home_km_by_employee
+        description: "{{ doc('distance_from_home_km_by_employee') }}"
         data_tests:
           - not_null
           - dbt_utils.accepted_range:
@@ -133,8 +133,8 @@ models:
           - accepted_values:
               values: ["Single", "Married", "Divorced"]
  
-      - name: salary
-        description: "{{ doc('salary') }}"
+      - name: salary_by_employee
+        description: "{{ doc('salary_by_employee') }}"
         data_tests:
           - not_null
           - dbt_utils.accepted_range:
@@ -166,29 +166,29 @@ models:
           - accepted_values:
               values: [0, 1]
       
-      - name: years_at_company
-        description: "{{ doc('years_at_company') }}"
+      - name: years_at_company_by_employee
+        description: "{{ doc('years_at_company_by_employee') }}"
         data_tests:
           - not_null
           - dbt_utils.accepted_range:
               min_value: 0
       
-      - name: years_in_most_recent_role
-        description: "{{ doc('years_in_most_recent_role') }}"
+      - name: years_in_most_recent_role_by_employee
+        description: "{{ doc('years_in_most_recent_role_by_employee') }}"
         data_tests:
           - not_null
           - dbt_utils.accepted_range:
               min_value: 0
       
-      - name: years_since_last_promotion
-        description: "{{ doc('years_since_last_promotion') }}"
+      - name: years_since_last_promotion_by_employee
+        description: "{{ doc('years_since_last_promotion_by_employee') }}"
         data_tests:
           - not_null
           - dbt_utils.accepted_range:
               min_value: 0
       
-      - name: years_with_current_manager
-        description: "{{ doc('years_with_current_manager') }}"
+      - name: years_with_current_manager_by_employee
+        description: "{{ doc('years_with_current_manager_by_employee') }}"
         data_tests:
           - not_null
           - dbt_utils.accepted_range:

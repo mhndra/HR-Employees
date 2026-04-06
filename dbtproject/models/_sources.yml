@@ -23,7 +23,7 @@ sources:
           - name: department
             description: "{{ doc('department') }}"
           - name: distance_from_home_km
-            description: "{{ doc('distance_from_home_km') }}"
+            description: "{{ doc('distance_from_home_km_by_employee') }}"
           - name: state
             description: "{{ doc('state') }}"
           - name: ethnicity
@@ -37,7 +37,7 @@ sources:
           - name: marital_status
             description: "{{ doc('marital_status') }}"
           - name: salary
-            description: "{{ doc('salary') }}"
+            description: "{{ doc('salary_by_employee') }}"
           - name: stock_option_level
             description: "{{ doc('stock_option_level') }}"
           - name: overtime
@@ -47,13 +47,13 @@ sources:
           - name: attrition
             description: "{{ doc('is_attrition') }}"
           - name: years_at_company
-            description: "{{ doc('years_at_company') }}"
+            description: "{{ doc('years_at_company_by_employee') }}"
           - name: years_in_most_recent_role
-            description: "{{ doc('years_in_most_recent_role') }}"
+            description: "{{ doc('years_in_most_recent_role_by_employee') }}"
           - name: years_since_last_promotion
-            description: "{{ doc('years_since_last_promotion') }}"
+            description: "{{ doc('years_since_last_promotion_by_employee') }}"
           - name: years_with_current_manager
-            description: "{{ doc('years_with_current_manager') }}"
+            description: "{{ doc('years_with_current_manager_by_employee') }}"
       
       - name: education_levels
         description: "{{ doc('education_levels') }}"
