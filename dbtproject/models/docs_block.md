@@ -206,7 +206,7 @@ Hasil mengkategorikan data tingkat penilaian performa karyawan.
 Hasil mengkategorikan data tingkat penilaian kepuasan karyawan.
 {% enddocs %}
 
-{% docs fct_employee_performances %}
+{% docs fct_employee_ratings %}
 Hasil merinci data penilaian performa karyawan.
 {% enddocs %}
 
