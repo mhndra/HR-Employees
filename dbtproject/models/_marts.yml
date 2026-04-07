@@ -151,10 +151,10 @@ models:
           - not_null
 
   
-  - name: fct_employee_performances
-    description: "{{ doc('fct_employee_performances') }}"
+  - name: fct_employee_ratings
+    description: "{{ doc('fct_employee_ratings') }}"
     columns:
-      - name: performance_key
+      - name: rating_key
         description: "{{ doc('performance_key') }}"
         data_tests:
           - not_null
