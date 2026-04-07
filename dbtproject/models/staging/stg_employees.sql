@@ -21,17 +21,9 @@ WITH source AS (
         marital_status::VARCHAR(10) AS marital_status,
         salary::NUMBER(6, 0) AS salary_by_employee,
         stock_option_level::NUMBER(1, 0) AS stock_option_level,
-        CASE
-            WHEN overtime = 'Yes' THEN 1
-            WHEN overtime = 'No' THEN 0
-            ELSE -1
-        END::NUMBER(1, 0) AS is_overtime,
+        overtime AS is_overtime,
         hire_date::DATE AS hire_date,
-        CASE
-            WHEN attrition = 'Yes' THEN 1
-            WHEN attrition = 'No' THEN 0
-            ELSE -1
-        END::NUMBER(1, 0) AS is_attrition,
+        attrition AS is_attrition,
         years_at_company::NUMBER(2, 0) AS years_at_company_by_employee,
         years_in_most_recent_role::NUMBER(2, 0) AS years_in_most_recent_role_by_employee,
         years_since_last_promotion::NUMBER(2, 0) AS years_since_last_promotion_by_employee,

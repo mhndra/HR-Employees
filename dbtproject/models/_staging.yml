@@ -152,7 +152,7 @@ models:
         data_tests:
           - not_null
           - accepted_values:
-              values: [0, 1]
+              values: ["Yes", "No"]
 
       - name: hire_date
         description: "{{ doc('hire_date') }}"
@@ -164,7 +164,7 @@ models:
         data_tests:
           - not_null
           - accepted_values:
-              values: [0, 1]
+              values: ["Yes", "No"]
       
       - name: years_at_company_by_employee
         description: "{{ doc('years_at_company_by_employee') }}"

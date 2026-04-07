@@ -87,7 +87,7 @@ Pengkategorian tingkat opsi saham yang dimiliki karyawan.
 {% enddocs %}
 
 {% docs is_overtime %}
-Apakah karyawan lembur (1 → Ya, 0 → Tidak).
+Karyawan lembur atau tidak.
 {% enddocs %}
 
 {% docs hire_date %}
@@ -95,7 +95,7 @@ Tanggal karyawan direkrut oleh perusahaan.
 {% enddocs %}
 
 {% docs is_attrition %}
-Apakah karyawan keluar (1 → Ya, 0 → Tidak).
+Karyawan keluar atau tidak.
 {% enddocs %}
 
 {% docs years_at_company_by_employee %}
