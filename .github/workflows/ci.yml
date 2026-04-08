@@ -22,7 +22,6 @@ jobs:
       SNOWFLAKE_CONNECTIONS_DE_PRIVATE_KEY_RAW: ${{ secrets.SNOWFLAKE_DE_PRIVATE_KEY_RAW }}
       SNOWFLAKE_CONNECTIONS_DE_WAREHOUSE: ${{ vars.SNOWFLAKE_DE_WAREHOUSE }}
       SNOWFLAKE_CONNECTIONS_DE_DATABASE: ${{ vars.SNOWFLAKE_DE_DATABASE }}
-      DBT_DE_SCHEMA: dbt_${{ github.actor }}
     
     steps:
       - name: Checkout Repository
@@ -56,6 +55,9 @@ jobs:
         run: |
           snow sql --filename ./snowflake/de/schema_objects.sql \
             --connection de
+      
+      - name: Set schema
+        run: echo "DBT_DE_SCHEMA=dbt_${{ github.actor }}" >> $GITHUB_ENV
 
       - name: Deploy dbt Project in ${{ vars.SNOWFLAKE_DE_DATABASE }}.dbt_${{ vars.SNOWFLAKE_DE_USER }}
         run: |
