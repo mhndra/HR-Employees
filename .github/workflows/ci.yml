@@ -22,6 +22,7 @@ jobs:
       SNOWFLAKE_CONNECTIONS_DE_PRIVATE_KEY_RAW: ${{ secrets.SNOWFLAKE_DE_PRIVATE_KEY_RAW }}
       SNOWFLAKE_CONNECTIONS_DE_WAREHOUSE: ${{ vars.SNOWFLAKE_DE_WAREHOUSE }}
       SNOWFLAKE_CONNECTIONS_DE_DATABASE: ${{ vars.SNOWFLAKE_DE_DATABASE }}
+      SNOWFLAKE_CONNECTIONS_DE_SCHEMA: dbt_${{ github.actor }}
     
     steps:
       - name: Checkout Repository
@@ -63,8 +64,7 @@ jobs:
           snow dbt deploy dbtproject --source ./dbtproject/ \
             --force \
             --connection de
-            # --schema dbt_${{ vars.SNOWFLAKE_DE_USER }}
       
       - name: Execute dbt build Command on Snowflake dbt Project in ${{ vars.SNOWFLAKE_DE_DATABASE }}.dbt_${{ vars.SNOWFLAKE_DE_USER }}
         run:
-          snow dbt execute --connection de --schema dbt_${{ vars.SNOWFLAKE_DE_USER }} dbtproject build --target dev
+          snow dbt execute --connection de dbtproject build --target dev
