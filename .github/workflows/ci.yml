@@ -62,8 +62,8 @@ jobs:
         run: |
           snow dbt deploy dbtproject --source ./dbtproject/ \
             --force \
-            --connection de \
-            --schema dbt_${{ vars.SNOWFLAKE_DE_USER }}
+            --connection de
+            # --schema dbt_${{ vars.SNOWFLAKE_DE_USER }}
       
       - name: Execute dbt build Command on Snowflake dbt Project in ${{ vars.SNOWFLAKE_DE_DATABASE }}.dbt_${{ vars.SNOWFLAKE_DE_USER }}
         run:
