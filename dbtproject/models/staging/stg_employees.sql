@@ -10,7 +10,7 @@ WITH source AS (
         last_name::VARCHAR(30) AS last_name,
         gender::VARCHAR(20) AS gender,
         age::NUMBER(2, 0) AS age,
-        business_travel::VARCHAR(20) AS business_travel,
+        TRIM(business_travel)::VARCHAR(20) AS business_travel,
         department::VARCHAR(20) AS department,
         distance_from_home_km::NUMBER(3, 0) AS distance_from_home_km_by_employee,
         state::VARCHAR(5) AS state,
