@@ -6,7 +6,7 @@ hr_employees:
       role: hre_de
       warehouse: hre_de_wh
       database: hr_employees
-      schema: "{{ env_var('DBT_DE_SCHEMA') }}"
+      schema: "{{ target.schema }}"
     prod:
       type: snowflake
       role: hre_de
