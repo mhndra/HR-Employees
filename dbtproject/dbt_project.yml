@@ -39,10 +39,17 @@ models:
       +transient: true
     marts:
       +schema: marts
-      +materialized: table
-      +transient: false
-      +post-hook:
-        - "ALTER TABLE {{ this }} SET DATA_RETENTION_TIME_IN_DAYS = 60"
+      dimension:
+        +materialized: table
+        +transient: false
+        +post-hook:
+          - "ALTER TABLE {{ this }} SET DATA_RETENTION_TIME_IN_DAYS = 60"
+      fact:
+        +materialized: incremental
+        +transient: false
+        +post-hook:
+          - "ALTER TABLE {{ this }} SET DATA_RETENTION_TIME_IN_DAYS = 60"
+        +incremental_strategy: merge
 
 query-comment:
   comment: "This was run by dbt"

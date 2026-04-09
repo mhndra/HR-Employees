@@ -165,7 +165,7 @@ models:
         data_tests:
           - not_null
           - relationships:
-              to: ref('dim_employees')
+              to: ref('dim_employees_snapshot')
               field: employee_key
 
       - name: review_date
@@ -214,7 +214,7 @@ models:
         data_tests:
           - not_null
           - relationships:
-              to: ref('dim_employees')
+              to: ref('dim_employees_snapshot')
               field: employee_key
 
       - name: review_date

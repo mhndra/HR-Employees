@@ -213,3 +213,19 @@ Hasil merinci data penilaian performa karyawan.
 {% docs fct_employee_satisfactions %}
 Hasil merinci data penilaian kepuasan karyawan.
 {% enddocs %}
+
+{% docs dbt_scd_id %}
+Surrogate key untuk SCD Type 2 tabel dim_employees.
+{% enddocs %}
+
+{% docs dbt_updated_at %}
+Timestamp pembaruan snapshot data, berformat timezone UTC.
+{% enddocs %}
+
+{% docs dbt_valid_from %}
+Timestamp mulai snapshot data, berformat timezone UTC. 
+{% enddocs %}
+
+{% docs dbt_valid_to %}
+Timestamp kadaluwarsa snapshot data, berformat timezone UTC. 
+{% enddocs %}
