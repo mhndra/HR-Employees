@@ -58,8 +58,6 @@ jobs:
             --connection de
 
       - name: Deploy dbt Project in ${{ vars.SNOWFLAKE_DE_DATABASE }}.dbt_${{ github.actor }}
-        env:
-          DBT_DE_SCHEMA: dbt_${{ github.actor }}
         run: |
           snow dbt deploy dbtproject --source ./dbtproject/ \
             --force \

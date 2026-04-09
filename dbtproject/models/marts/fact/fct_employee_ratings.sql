@@ -1,4 +1,10 @@
-WITH performances AS (
+{{
+    config(
+        unique_key = 'rating_key'
+    )
+}}
+
+WITH incremental AS (
 
     SELECT
         performance_key AS rating_key,
@@ -10,6 +16,10 @@ WITH performances AS (
         manager_rating_level
     FROM
         {{ ref('stg_performance_ratings') }}
+    
+    {% if is_incremental %}
+    WHERE review_date > (SELECT MAX(review_date) FROM {{ this }})
+    {% endif %}
 
 )
 
@@ -22,4 +32,4 @@ SELECT
     self_rating_level,
     manager_rating_level
 FROM 
-    performances
+    incremental
