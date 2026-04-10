@@ -3,7 +3,7 @@
 ## 01 Problem Statement
 Sepanjang tahun 2012 hingga 2022 perusahaan bernama Atlas Labs telah memiliki karyawan dengan total 1470 karyawan dan 237 karyawan diantaranya sudah tidak bekerja di perusahaan ini. Hal ini memberikan attrition rate perusahaan menjadi 16,1%. Besarnya persentase attrition rate membuat perusahaan teknologi ini ingin memantau metrik human resources terkait penilaian karyawan. Selain itu, perusahaan ingin memahami faktor-faktor yang menyebabkan besarnya persentase attrition rate perusahaan.
 
-Maka dari itu, tim analis bersama departemen human resources diminta membuat dashboard untuk memantau penilaian karyawan dan menganalisis penyebab besarnya persentase attrition rate perusahaan. Adanya pemantauan metrik karyawan ini, departemen human resources dapat melakukan pengukuran penilaian performa dan kepuasan karyawan, serta mengetahui penyebab besarnya attrition rate dalam rangka mencapai tujuan untuk menurunkan attrition rate sepanjang tahun-tahun berikutnya.
+Maka dari itu, tim analis bersama departemen Human Resources diminta membuat dashboard untuk memantau penilaian karyawan dan menganalisis penyebab besarnya persentase attrition rate perusahaan. Adanya pemantauan metrik karyawan ini, departemen human resources dapat melakukan pengukuran penilaian performa dan kepuasan karyawan, serta mengetahui penyebab besarnya attrition rate dalam rangka mencapai tujuan untuk menurunkan attrition rate sepanjang tahun-tahun berikutnya.
 
 ## 02 Collecting Data
 Agar mencapai tujuan tersebut, maka tindakan selanjutnya adalah pengumpulan data. Pengumpulan data mempertimbangkan data apa saja yang akan digunakan untuk mengukur penilaian performa dan kepuasan karyawan, serta mengetahui faktor-faktor besarnya attrition rate perusahaan. Data tersebut terdiri dari data diri karyawan, data pekerjaan karyawan, serta data penilaian performa dan kepuasan karyawan. Kumpulan data ini telah dimiliki oleh perusahaan. Oleh karena itu, semua pengumpulan data yang dilakukan bersumber dari perusahaan.
@@ -123,7 +123,11 @@ Halaman ini menganalisis secara umum perkembangan jumlah karyawan sepanjang tahu
 
 ![alt text](notebooks/images/overview.png)
 
-Halaman ini tidak memiliki filter yang diterapkan. Adapun metrik berupa card maupun chart untuk menvisualisasikan analisis yang dapat dilakukan di halaman ini, yaitu:
+Halaman ini tidak memiliki filter yang diterapkan. Namun, terdapat chart dengan menggunakan metode drill down dapat melakukan filtering berdasarkan drill down Department → Job Role. Filter yang dimaksud adalah sebagai berikut:
+- Filter dan/atau Chart:
+    - Total Active Employees by Department and Job Role → jumlah karyawan yang masih aktif setiap departemen maupun setiap posisi pekerjaan dalam sebuah departemen tersebut dengan metode drill down Department → Job Role.
+
+Adapun metrik berupa card maupun chart untuk menvisualisasikan analisis yang dapat dilakukan di halaman ini, yaitu:
 - Card:
     - Total Employees → jumlah karyawan.
     - % Attrition Rate → persentase attrition rate.
@@ -132,7 +136,6 @@ Halaman ini tidak memiliki filter yang diterapkan. Adapun metrik berupa card mau
 - Chart:
     - Employee Hiring Trends → perkembangan jumlah karyawan yang masih aktif maupun tidak aktif dengan metode drill down Year → Quarter → Month → Date.
     - Total Active Employees by Department → jumlah karyawan yang masih aktif setiap departemen.
-    - Total Active Employees by Department and Job Role → jumlah karyawan yang masih aktif setiap departemen maupun setiap posisi pekerjaan dengan metode drill down Department → Job Role.
 
 ### 03-2 Halaman 2 - Demographics
 Halaman ini menganalisis seputar demografi karyawan, seperti umur, jenis kelamin, status pernikahan, dan etnis selama tahun 2012 hingga 2022. Metrik yang diukur berupa jumlah karyawan dan rata-rata gaji karyawan. Selain itu, terdapat analisis korelasi antara kedua metrik tersebut berdasarkan etnis.
@@ -175,7 +178,57 @@ Halaman ini tidak terdapat filter yang diterapkan. Visualisasi data untuk analis
 - Chart:
     - % Attrition Rate by Department → persentase attrition rate setiap departemen.
     - % Attrition Rate by Job Role → persentase attrition rate setiap posisi pekerjaan.
-    - % Attrition Rate by Overtime Requirement → persentase attrition rate terhadap kebutuan pekerjaan dilakukan overtime atau tidak.
+    - % Attrition Rate by Overtime Requirement → persentase attrition rate terhadap kebutuhan pekerjaan dilakukan overtime atau tidak.
+    - % Attrition Rate by Tenure → persentase attrition rate berdasarkan lama karyawan bekerja dalam satuan tahun.
     - % Attrition Rate by Year → perkembangan persentase attrition rate dengan metode drill down Year → Quarter → Month → Date.
 - Plot:
     - % Attrition Rate and Total Employees by Travel Frequency → korelasi persentase attrition rate dengan jumlah karyawan berdasarkan frekuensi perjalanan dinas.
+
+## 04 Analyzing Data
+### 04-1 Descriptive Analytics
+![alt text](notebooks/images/overview_card.png)
+
+Berdasarkan pemantauan dashboard halaman 1, menunjukkan bahwa sepanjang tahun 2012 hingga 2022 perusahaan telah memiliki total karyawan berjumlah 1470 karyawan. Secara rinci, jumlah karyawan aktif sebanyak 1233 karyawan dengan paling banyak berada di departemen Technology. Namun, perlu diperhatikan bahwa tidak sedikit jumlah karyawan yang sudah tidak aktif di perusahaan, yaitu sebanyak 237 karyawan yang tidak aktif. Hal ini perlu disadari bahwa banyaknya karyawan yang tidak aktif selama tahun 2012 hingga 2022 menyebabkan besarnya persentase attrition rate 16,1%.
+
+Hasil dahsboard melakukan filtering dengan drill down Sales Department →
+![alt text](notebooks/images/overview_sales.png)
+
+Hasil dahsboard melakukan filtering dengan drill down Human Resources Department →
+![alt text](notebooks/images/overview_human_resources.png)
+
+Apabila dilihat lebih dalam, baik dari departemen Sales maupun Human Resources, kedua departemen ini memiliki persentase attrition rate lebih besar dibandingkan dengan persentase attrition rate secara keseluruhan, yaitu kurang lebih 19% hingga 20%. Hal ini menimbulkan gangguan terhadap operasional bisnis berupa kekurangan Sumber Daya Manusia (SDM) di posisi pekerjaan tertentu terutama posisi pekerjaan yang membutuhkan jumlah SDM yang banyak, seperti Sales Executive maupun HR Executive. Namun, peningkatan jumlah karyawan telah dilakukan pada tahun-tahun terakhir ini. Dengan ini penyelesaian kekurangan jumlah karyawan telah dilakukan selama tahun-tahun terakhir ini. Akan tetapi, berdasarkan perkembangan jumlah karyawan pada chart Employee Hiring Trends, penambahan jumlah karyawan masih kurang efektif dalam mengurangi attrition rate perusahaan.
+
+![alt text](notebooks/images/demographics_age_and_gender.png)
+
+Berdasarkan demografi karyawan, distribusi jumlah karyawan berdasarkan umur dan jenis kelamin telah menerapkan equality gender dan berada dalam rentang usia yang produktif.
+
+![alt text](notebooks/images/demographics_ethnicity.png)
+
+Sedangkan, rata-rata gaji karyawan lebih dari seratus ribu dollar dan kebanyakan karyawan berasal dari etnis White. Analisis berdasarkan demografi karyawan ini menandakan perusahaan cenderung merekrut warga lokal. Namun, tidak menutup kemungkinan merekrut karyawan dari keturunan lain dengan gaji yang tidak terdiskriminasi.
+
+![alt text](notebooks/images/performance_tracker_estelle_chung.png)
+
+Analisis berdasarkan penilaian performa dan kepuasan karyawan ini, departemen Human Resources dapat melakukan tindakan dukungan terhadap karyawan tertentu yang mengalami penurunan penilaian baik performa maupun kepuasan. Contohnya, seorang karyawan bernama Estelle Chung yang mendapatkan penilaian performa oleh manajernya dengan kategori Need Improvement bisa difasilitasi oleh tim departemen Human Resources agar meningkatkan nilai performanya lagi seperti pada tahun 2019. Bentuk fasilitas yang bisa disediakan oleh tim departemen Human Resources seperti merencanakan pertemuan dengan Estelle Chung untuk diskusi mengenai kebutuhannya dan membuat agenda peningkatan performa Estelle Chung. Namun, tindakan ini membutuhkan waktu yang lama dan tenaga yang banyak untuk melihat seberapa keefektifannya dalam mengurangi attrition rate perusahaan. Maka dari itu, analisis dilakukan lebih lanjut untuk mencari faktor-faktor yang menyebabkan besarnya attrition rate.
+
+### 04-2 Diagnostic Analytics
+Berdasarkan analisis sebelumnya, membuktikan bahwa penyelesaian kekurangan jumlah karyawan dengan melakukan penambahan jumlah karyawan pada posisi pekerjaan tertentu bukan menjadi solusi utama untuk menurunkan attrition rate perusahaan. Selain itu, penyelesaian melakukan diskusi dengan setiap karyawan yang mengalami penurunan nilai, membutuhkan waktu yang lama dan tenaga yang banyak untuk memberikan solusi yang tepat. Oleh karena itu, analisis lebih lanjut diperlukan untuk mencari penyebab pasti dari besarnya attrition rate perusahaan.
+
+Berdasarkan metrik penilaian performa dan kepuasan karyawan, menunjukkan bahwa penilaian terhadap karyawan cenderung berkaitan dengan aktivitas kerja masing-masing karyawan. Berdasarkan informasi tersebut, maka pencarian penyebab besarnya attrition rate perusahaan berfokus kepada analisis faktor-faktor pekerjaan yang menghasilkan tingginya attrition rate perusahaan. Faktor-faktor pekerjaan dalam analisis kali ini, berupa departemen karyawan bekerja, posisi pekerjaan karyawan di perusahaan, kebutuhan karyawan untuk bekerja secara overtime atau tidak, lama karyawan bekerja di perusahaan, perkembangan tren attrition rate sepanjang waktu, dan frekuensi perjalanan dinas.
+
+![alt text](notebooks/images/attrition_tenure.png)
+
+Analisis persentase attrition rate berdasarkan lama karyawan bekerja menunjukkan bahwa persentase attrition rate mengalami kenaikan hingga tahun pertama karyawan bekerja di perusahaan. Hal ini menunjukkan bahwa karyawan mengalami kesulitan dalam penyesuaian diri dengan pekerjaannya hingga tahun pertama bekerja di perusahaan.
+
+![alt text](notebooks/images/attrition_department_and_job_role.png)
+
+Apabila analisis lebih lanjut, pekerjaan yang berpotensi menyebabkan karyawan mengalami kesulitan di tahun pertamanya hingga keluar dari perusahaan adalah pekerjaan pada posisi Sales Representative di departemen Sales diikuti dengan pekerjaan pada posisi Recruiter di departemen Human Resources.
+
+Hasil dahsboard melakukan filtering pada Sales Representative Job Role →
+![alt text](notebooks/images/attrition_sales_representative.png)
+
+Hasil dahsboard melakukan filtering pada Recruiter Job Role →
+![alt text](notebooks/images/attrition_recruiter.png)
+
+Berdasarkan posisi pekerjaan sebagai Sales Representative, menunjukkan bahwa kesulitan yang dialami karyawan terutama sebagai sebagai Sales Representative adalah karyawan harus mengalami perjalanan dinas dengan frekuensi Frequent Traveller (selalu) dan Some Travel (sering), serta membutuhkan overtime ketika bekerja. Hal ini juga dialami oleh karyawan sebagai Recruiter yang mana mereka harus melakukan perjalanan dinas dengan frekuensi selalu dan sering, serta terkadang membutuhkan overtime dalam bekerja.
+
+Frekuensi perjalanan dinas dan kebutuhan overtime ketika bekerja inilah menjadi faktor yang mempengaruhi tingginya attrition rate perusahaan selama tahun 2012 hingga 2022. Dengan demikian, departemen Human Resources bisa meninjau ulang kebijakan mengenai waktu kerja di luar kantor dan frekuensi perjalanan dinas agar pekerjaan dilakukan tepat waktu dan tidak menyita waktu terhadap kehidupan pribadi karyawan. Selain itu, menerima tanggapan dari karyawan juga menjadi pertimbangan untuk evaluasi tindakan yang telah dilakukan apakah meningkatkan kepuasan dan produktivitas karyawan atau tidak. Hal ini bertujuan untuk menurunkan besar attrition rate sepanjang waktu-waktu berikutnya.   
