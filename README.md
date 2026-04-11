@@ -1,12 +1,14 @@
-# Analisis Employee Attrition Berdasarkan Penilaian Performa dan Kepuasan Karyawan
+# Analisis Penyebab Employee Attrition
 
 ## 01 Problem Statement
 Sepanjang tahun 2012 hingga 2022 perusahaan bernama Atlas Labs telah memiliki karyawan dengan total 1470 karyawan dan 237 karyawan diantaranya sudah tidak bekerja di perusahaan ini. Hal ini memberikan attrition rate perusahaan menjadi 16,1%. Besarnya persentase attrition rate membuat perusahaan teknologi ini ingin memantau metrik human resources terkait penilaian karyawan. Selain itu, perusahaan ingin memahami faktor-faktor yang menyebabkan besarnya persentase attrition rate perusahaan.
 
-Maka dari itu, tim analis bersama departemen Human Resources diminta membuat dashboard untuk memantau penilaian karyawan dan menganalisis penyebab besarnya persentase attrition rate perusahaan. Adanya pemantauan metrik karyawan ini, departemen human resources dapat melakukan pengukuran penilaian performa dan kepuasan karyawan, serta mengetahui penyebab besarnya attrition rate dalam rangka mencapai tujuan untuk menurunkan attrition rate sepanjang tahun-tahun berikutnya.
+Maka dari itu, tim analis bersama departemen Human Resources diminta membuat dashboard untuk memantau penilaian karyawan dan menganalisis penyebab besarnya persentase attrition rate perusahaan. Adanya pemantauan metrik karyawan ini, departemen human resources dapat melakukan pengukuran penilaian performa dan kepuasan karyawan, serta mengetahui penyebab besarnya attrition rate dalam rangka mencapai tujuan untuk menurunkan attrition rate pada tahun-tahun berikutnya.
 
 ## 02 Collecting Data
 Agar mencapai tujuan tersebut, maka tindakan selanjutnya adalah pengumpulan data. Pengumpulan data mempertimbangkan data apa saja yang akan digunakan untuk mengukur penilaian performa dan kepuasan karyawan, serta mengetahui faktor-faktor besarnya attrition rate perusahaan. Data tersebut terdiri dari data diri karyawan, data pekerjaan karyawan, serta data penilaian performa dan kepuasan karyawan. Kumpulan data ini telah dimiliki oleh perusahaan. Oleh karena itu, semua pengumpulan data yang dilakukan bersumber dari perusahaan.
+
+![alt text](<notebooks/images/data_pipeline.png>)
 
 Setelah melakukan pengumpulan data, maka data tersebut terlebih dahulu diproses menjadi data terstruktur yang masih mentah dalam bentuk tabel. Data tersebut tersimpan dan dikelola di Snowflake. Lebih lanjut, tabel-tabel ini tersimpan dalam skema PUBLIC di database HR_EMPLOYEES. Berikut ini informasi mengenai data yang telah diproses menjadi data terstruktur (tabel) yang masih mentah.
 
@@ -19,6 +21,8 @@ Setelah melakukan pengumpulan data, maka data tersebut terlebih dahulu diproses 
 | SATISFACTION_LEVELS   | Perusahaan    | AWS S3 bucket | CSV file format   | ± 115B    | Daftar tingkat pengkategorian penilaian kepuasan karyawan |
 
 Selanjutnya, data ditransformasikan menjadi data yang siap digunakan untuk analisis lebih lanjut, yaitu visualisasi dan analitik. Proses transformasi menggunakan dimensional modeling - star schema, serta diimplementasikan dan didokumentasikan dengan menggunakan dbt melalui tahapan: 1) staging; 2) intermediate; 3) marts. Setiap melewati tahapan dilakukan testing, seperti missing values, accepted values, accepted range, dan relationships. Hasil akhir dari transformasi data, yaitu di tahap marts, akan disimpan dalam skema PROD_MARTS di database HR_EMPLOYEES. Hasil akhir transformasi data inilah yang akan digunakan untuk analisis lebih lanjut.
+
+![alt text](notebooks/images/dbt_dag.png)
 
 Eksplorasi data juga dilakukan untuk menambah pemahaman terkait informasi data yang telah dikumpulkan. Explorasi data yang telah dilakukan, dijelaskan lebih lanjut pada file berikut → [03_exploratory_data_analysis.ipynb](./notebooks/03_exploratory_data_analysis.ipynb). Namun, informasi mengenai struktur data yang akan digunakan analisis, disebutkan lebih lanjut di bawah ini:
 
@@ -119,7 +123,7 @@ Eksplorasi data juga dilakukan untuk menambah pemahaman terkait informasi data y
 Visualisasi data berupa pembuatan dashboard HR Analytics menggunakan Power BI. Dashboard dibagi menjadi empat halaman. Setiap halaman mewakili analisis faktor-faktor yang mempengaruhi besarnya attrition rate. Empat halaman tersebut adalah sebagai berikut:
 
 ### 03-1 Halaman 1 - Overview
-Halaman ini menganalisis secara umum perkembangan jumlah karyawan sepanjang tahun 2012 hingga 2022. Selain itu, menganalisis jumlah karyawan yang masih aktif dan tidak aktif, besar attritin rate perusahaan, serta jumlah karyawan yang masih aktif di setiap departemen maupun posisi pekerjaan (job role).
+Halaman ini menganalisis secara umum perkembangan jumlah karyawan sepanjang tahun 2012 hingga 2022. Selain itu, menganalisis jumlah karyawan yang masih aktif dan tidak aktif, besar attrition rate perusahaan, serta jumlah karyawan yang masih aktif di setiap departemen maupun posisi pekerjaan (job role).
 
 ![alt text](notebooks/images/overview.png)
 
@@ -217,7 +221,7 @@ Berdasarkan metrik penilaian performa dan kepuasan karyawan, menunjukkan bahwa p
 
 ![alt text](notebooks/images/attrition_tenure.png)
 
-Analisis persentase attrition rate berdasarkan lama karyawan bekerja menunjukkan bahwa persentase attrition rate mengalami kenaikan hingga tahun pertama karyawan bekerja di perusahaan. Hal ini menunjukkan bahwa karyawan mengalami kesulitan dalam penyesuaian diri dengan pekerjaannya hingga tahun pertama bekerja di perusahaan.
+Analisis persentase attrition rate berdasarkan lama karyawan bekerja menunjukkan bahwa persentase attrition rate mengalami kenaikan hingga tahun pertama karyawan bekerja di perusahaan, yaitu sebesar 31% hingga 34%. Hal ini menunjukkan bahwa karyawan mengalami kesulitan dalam penyesuaian diri dengan pekerjaannya hingga tahun pertama bekerja di perusahaan.
 
 ![alt text](notebooks/images/attrition_department_and_job_role.png)
 
@@ -229,6 +233,11 @@ Hasil dahsboard melakukan filtering pada Sales Representative Job Role →
 Hasil dahsboard melakukan filtering pada Recruiter Job Role →
 ![alt text](notebooks/images/attrition_recruiter.png)
 
-Berdasarkan posisi pekerjaan sebagai Sales Representative, menunjukkan bahwa kesulitan yang dialami karyawan terutama sebagai sebagai Sales Representative adalah karyawan harus mengalami perjalanan dinas dengan frekuensi Frequent Traveller (selalu) dan Some Travel (sering), serta membutuhkan overtime ketika bekerja. Hal ini juga dialami oleh karyawan sebagai Recruiter yang mana mereka harus melakukan perjalanan dinas dengan frekuensi selalu dan sering, serta terkadang membutuhkan overtime dalam bekerja.
+Berdasarkan posisi pekerjaan sebagai Sales Representative, menunjukkan bahwa kesulitan yang dialami karyawan terutama sebagai sebagai Sales Representative adalah karyawan harus mengalami perjalanan dinas dengan frekuensi Frequent Traveller (selalu) dan Some Travel (sering), serta seringkali membutuhkan overtime ketika bekerja. Hal ini juga dialami oleh karyawan sebagai Recruiter yang mana mereka harus melakukan perjalanan dinas dengan frekuensi selalu dan sering, serta terkadang membutuhkan overtime dalam bekerja.
 
-Frekuensi perjalanan dinas dan kebutuhan overtime ketika bekerja inilah menjadi faktor yang mempengaruhi tingginya attrition rate perusahaan selama tahun 2012 hingga 2022. Dengan demikian, departemen Human Resources bisa meninjau ulang kebijakan mengenai waktu kerja di luar kantor dan frekuensi perjalanan dinas agar pekerjaan dilakukan tepat waktu dan tidak menyita waktu terhadap kehidupan pribadi karyawan. Selain itu, menerima tanggapan dari karyawan juga menjadi pertimbangan untuk evaluasi tindakan yang telah dilakukan apakah meningkatkan kepuasan dan produktivitas karyawan atau tidak. Hal ini bertujuan untuk menurunkan besar attrition rate sepanjang waktu-waktu berikutnya.   
+Frekuensi perjalanan dinas dan kebutuhan overtime ketika bekerja inilah menjadi faktor yang mempengaruhi tingginya attrition rate perusahaan sampai 60% selama tahun 2012 hingga 2022. Dengan demikian, departemen Human Resources bisa meninjau ulang kebijakan mengenai waktu kerja ketika berada di luar kantor dan frekuensi perjalanan dinas agar pekerjaan dilakukan tepat waktu dan tidak menyita waktu diluar jam kerja. Selain itu, menerima tanggapan dari karyawan juga menjadi pertimbangan untuk evaluasi tindakan yang telah dilakukan apakah meningkatkan kepuasan dan produktivitas karyawan atau tidak. Hal ini bertujuan untuk menurunkan besar attrition rate sepanjang waktu berikutnya.
+
+## 05 Central Message
+Atlas Labs, perusahaan teknologi telah memiliki karyawan dengan total 1470 karyawan selama tahun 2012 hingga 2022. Namun, tidak sedikit karyawan yang sudah tidak aktif di perusahaan. Hal ini menyebabkan persentase attrition rate perusahaan sebesar 16,1%. Persentase attrition rate ini menjadi pertimbangan pembuatan dashboard agar perusahaan bisa memantau performa karyawan dan mencari penyebab besarnya attrition rate tersebut.
+
+Dengan melakukan analisis penyebab besarnya attrition rate, ditemukan bahwa frekuensi perjalanan dinas dan kebutuhan overtime ketika bekerja mempengaruhi tingginya attrition rate sampai 60% selama tahun 2012 hingga 2022. Oleh sebab itu, departemen Human Resources bisa memulai dengan meninjau kembali kebijakan terkait waktu kerja ketika berada di luar kantor dan frekuensi perjalanan dinas. Tindakan evaluasi diperlukan juga dengan menerima tanggapan dari karyawan agar pekerjaan karyawan bisa dilakukan tepat waktu dan tidak menyita waktu diluar jam kerja. Dengan demikian, peningkatan nilai performa dan kepuasan karyawan dapat terjadi dan attrition rate perusahaan semakin menurun pada tahun-tahun berikutnya.
