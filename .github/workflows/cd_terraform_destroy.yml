@@ -14,7 +14,7 @@ jobs:
     defaults:
       run:
         working-directory: terraform/
-    environment: terraform-destroy
+    environment: terraform
 
     env:
       TF_VAR_storage_aws_iam_user_arn: ${{ secrets.STORAGE_AWS_IAM_USER_ARN }}
