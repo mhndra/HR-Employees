@@ -1,5 +1,6 @@
 resource "aws_s3_bucket" "raw_data_bucket" {
     bucket      = "${var.project_name}-raw-data"
+    force_destroy = true
     tags    = {
         Project     = var.project_name
         ManagedBy   = "terraform"
