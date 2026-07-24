@@ -1,0 +1,111 @@
+table fact_employee_ratings
+	lineageTag: e6ea69a2-fa54-4efd-8e31-eb92d26e4bad
+	sourceLineageTag: [gold].[fact_employee_ratings]
+
+	column 'Employee Rating Key'
+		dataType: string
+		sourceProviderType: varchar(400)
+		lineageTag: ef02e8ad-b86f-4b00-8b69-e72c08f89eb8
+		sourceLineageTag: Employee Rating Key
+		summarizeBy: none
+		sourceColumn: Employee Rating Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Employee Key'
+		dataType: string
+		sourceProviderType: varchar(400)
+		lineageTag: 4dac482e-4a88-4661-93bb-39d29c8dc076
+		sourceLineageTag: Employee Key
+		summarizeBy: none
+		sourceColumn: Employee Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Performance ID'
+		dataType: string
+		sourceProviderType: varchar(6)
+		lineageTag: a347287c-1dff-484e-ae2e-9d9e4bd4cb52
+		sourceLineageTag: Performance ID
+		summarizeBy: none
+		sourceColumn: Performance ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Review Date'
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: date
+		lineageTag: 342d91fd-c9a4-4008-b81a-3bc0a40470ae
+		sourceLineageTag: Review Date
+		summarizeBy: none
+		sourceColumn: Review Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Self Rating Level'
+		dataType: int64
+		formatString: 0
+		sourceProviderType: smallint
+		lineageTag: bb63ada1-eb34-4349-8503-42292644bbff
+		sourceLineageTag: Self Rating Level
+		summarizeBy: none
+		sourceColumn: Self Rating Level
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Manager Rating Level'
+		dataType: int64
+		formatString: 0
+		sourceProviderType: smallint
+		lineageTag: 7436c66d-fe3d-42e5-b03d-bc71d1de43fa
+		sourceLineageTag: Manager Rating Level
+		summarizeBy: none
+		sourceColumn: Manager Rating Level
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	column 'Training Opportunities within Year'
+		dataType: int64
+		formatString: 0
+		sourceProviderType: smallint
+		lineageTag: 6847fa83-6b03-4f4e-8419-549b71f16153
+		sourceLineageTag: Training Opportunities within Year
+		summarizeBy: sum
+		sourceColumn: Training Opportunities within Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Training Opportunities Taken'
+		dataType: int64
+		formatString: 0
+		sourceProviderType: smallint
+		lineageTag: 2a3a5347-b500-4243-af6e-6f205772c31b
+		sourceLineageTag: Training Opportunities Taken
+		summarizeBy: sum
+		sourceColumn: Training Opportunities Taken
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Loaded at (UTC)'
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: c40e319d-a494-4f6e-a77c-121d9a592a1f
+		sourceLineageTag: Loaded at (UTC)
+		summarizeBy: none
+		sourceColumn: Loaded at (UTC)
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_employee_ratings = entity
+		mode: directLake
+		source
+			entityName: fact_employee_ratings
+			schemaName: gold
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

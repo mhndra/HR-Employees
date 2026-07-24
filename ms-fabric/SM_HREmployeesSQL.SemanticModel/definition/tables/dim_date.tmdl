@@ -1,0 +1,87 @@
+table dim_date
+	lineageTag: 22d9f147-8a52-40de-bb0e-2fabbc2e49a8
+	sourceLineageTag: [gold].[dim_date]
+
+	column Date
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: date
+		lineageTag: ae190834-83cf-4808-8254-40480378918c
+		sourceLineageTag: Date
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column Day
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: abad9209-97ca-49ba-bff7-7a4ec4522ed1
+		sourceLineageTag: Day
+		summarizeBy: none
+		sourceColumn: Day
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: string
+		sourceProviderType: varchar(10)
+		lineageTag: 1cb72c6e-7ee3-435f-abfe-ef52a635dc0c
+		sourceLineageTag: Month
+		summarizeBy: none
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		dataType: string
+		sourceProviderType: varchar(5)
+		lineageTag: 2bb987b8-2530-4534-a898-153a7500f570
+		sourceLineageTag: Quarter
+		summarizeBy: none
+		sourceColumn: Quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: a631b6ba-4f89-4191-b9b4-c9ffbc9dfaab
+		sourceLineageTag: Year
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'Date Hierarchy'
+		lineageTag: 3a2e16fa-3804-4ae6-b824-a78d5f3f0735
+
+		level Year
+			lineageTag: 8a193c16-63ae-48b1-b26e-e05190771c59
+			column: Year
+
+		level Quarter
+			lineageTag: bdb52ef2-ff0c-4e41-812f-71d206cea004
+			column: Quarter
+
+		level Month
+			lineageTag: b13a35e1-82ac-4b80-a847-37054411f737
+			column: Month
+
+		level Day
+			lineageTag: fe3eb2c1-303b-4f1c-be73-47021f79044b
+			column: Day
+
+		changedProperty = Name
+
+	partition dim_date = entity
+		mode: directLake
+		source
+			entityName: dim_date
+			schemaName: gold
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

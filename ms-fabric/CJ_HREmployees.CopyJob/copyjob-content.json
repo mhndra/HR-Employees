@@ -1,0 +1,848 @@
+{
+  "properties": {
+    "jobMode": "CDC",
+    "source": {
+      "type": "DelimitedText",
+      "connectionSettings": {
+        "type": "Lakehouse",
+        "typeProperties": {
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "artifactId": "b17ebc13-238b-9eae-49e0-568c347cab0d",
+          "rootFolder": "Files"
+        }
+      }
+    },
+    "destination": {
+      "type": "LakehouseTable",
+      "connectionSettings": {
+        "type": "Lakehouse",
+        "typeProperties": {
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "artifactId": "b17ebc13-238b-9eae-49e0-568c347cab0d",
+          "rootFolder": "Tables"
+        }
+      }
+    },
+    "policy": {
+      "timeout": "0.12:00:00",
+      "retry": 0
+    }
+  },
+  "activities": [
+    {
+      "id": "1940739a-1a8f-4938-bf36-8015ee72b6a5",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "location": {
+              "type": "LakehouseLocation",
+              "folderPath": "education_level"
+            },
+            "columnDelimiter": ",",
+            "escapeChar": "\\",
+            "firstRowAsHeader": true,
+            "quoteChar": "\""
+          },
+          "changeDataSettings": {
+            "readMethod": "SnapshotPlusIncremental"
+          },
+          "storeSettings": {
+            "recursive": true,
+            "enablePartitionDiscovery": false
+          },
+          "formatSettings": {}
+        },
+        "destination": {
+          "writeBehavior": "Append",
+          "datasetSettings": {
+            "schema": "bronze",
+            "table": "education_level"
+          },
+          "applyVOrder": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator",
+          "mappings": [
+            {
+              "source": {
+                "name": "EducationLevelID",
+                "type": "String",
+                "physicalType": "String"
+              },
+              "destination": {
+                "name": "EducationLevelID",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "EducationLevel",
+                "type": "String",
+                "physicalType": "String"
+              },
+              "destination": {
+                "name": "EducationLevel",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "Loaded at",
+                "type": "String"
+              },
+              "destination": {
+                "name": "Loaded at",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "File Name",
+                "type": "String"
+              },
+              "destination": {
+                "name": "File Name",
+                "physicalType": "string"
+              }
+            }
+          ]
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        },
+        "auditColumns": [
+          {
+            "name": "Loaded at",
+            "value": "$$NOW"
+          },
+          {
+            "name": "File Name",
+            "value": "$$FILEPATH"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1512d948-6d43-46bd-ae50-14ea51a2f67d",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "location": {
+              "type": "LakehouseLocation",
+              "folderPath": "employee"
+            },
+            "columnDelimiter": ",",
+            "escapeChar": "\\",
+            "firstRowAsHeader": true,
+            "quoteChar": "\""
+          },
+          "changeDataSettings": {
+            "readMethod": "SnapshotPlusIncremental"
+          },
+          "storeSettings": {
+            "recursive": true,
+            "enablePartitionDiscovery": false
+          },
+          "formatSettings": {}
+        },
+        "destination": {
+          "writeBehavior": "Append",
+          "datasetSettings": {
+            "schema": "bronze",
+            "table": "employee"
+          },
+          "applyVOrder": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator",
+          "mappings": [
+            {
+              "source": {
+                "name": "EmployeeID",
+                "type": "String",
+                "physicalType": "String"
+              },
+              "destination": {
+                "name": "EmployeeID",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "FirstName",
+                "type": "String",
+                "physicalType": "String"
+              },
+              "destination": {
+                "name": "FirstName",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "LastName",
+                "type": "String",
+                "physicalType": "String"
+              },
+              "destination": {
+                "name": "LastName",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "Gender",
+                "type": "String",
+                "physicalType": "String"
+              },
+              "destination": {
+                "name": "Gender",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "Age",
+                "type": "String",
+                "physicalType": "String"
+              },
+              "destination": {
+                "name": "Age",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "BusinessTravel",
+                "type": "String",
+                "physicalType": "String"
+              },
+              "destination": {
+                "name": "BusinessTravel",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "Department",
+                "type": "String",
+                "physicalType": "String"
+              },
+              "destination": {
+                "name": "Department",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "DistanceFromHome (KM)",
+                "type": "String",
+                "physicalType": "String"
+              },
+              "destination": {
+                "name": "DistanceFromHome (KM)",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "State",
+                "type": "String",
+                "physicalType": "String"
+              },
+              "destination": {
+                "name": "State",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "Ethnicity",
+                "type": "String",
+                "physicalType": "String"
+              },
+              "destination": {
+                "name": "Ethnicity",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "Education",
+                "type": "String",
+                "physicalType": "String"
+              },
+              "destination": {
+                "name": "Education",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "EducationField",
+                "type": "String",
+                "physicalType": "String"
+              },
+              "destination": {
+                "name": "EducationField",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "JobRole",
+                "type": "String",
+                "physicalType": "String"
+              },
+              "destination": {
+                "name": "JobRole",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "MaritalStatus",
+                "type": "String",
+                "physicalType": "String"
+              },
+              "destination": {
+                "name": "MaritalStatus",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "Salary",
+                "type": "String",
+                "physicalType": "String"
+              },
+              "destination": {
+                "name": "Salary",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "StockOptionLevel",
+                "type": "String",
+                "physicalType": "String"
+              },
+              "destination": {
+                "name": "StockOptionLevel",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "OverTime",
+                "type": "String",
+                "physicalType": "String"
+              },
+              "destination": {
+                "name": "OverTime",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "HireDate",
+                "type": "String",
+                "physicalType": "String"
+              },
+              "destination": {
+                "name": "HireDate",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "Attrition",
+                "type": "String",
+                "physicalType": "String"
+              },
+              "destination": {
+                "name": "Attrition",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "YearsAtCompany",
+                "type": "String",
+                "physicalType": "String"
+              },
+              "destination": {
+                "name": "YearsAtCompany",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "YearsInMostRecentRole",
+                "type": "String",
+                "physicalType": "String"
+              },
+              "destination": {
+                "name": "YearsInMostRecentRole",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "YearsSinceLastPromotion",
+                "type": "String",
+                "physicalType": "String"
+              },
+              "destination": {
+                "name": "YearsSinceLastPromotion",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "YearsWithCurrManager",
+                "type": "String",
+                "physicalType": "String"
+              },
+              "destination": {
+                "name": "YearsWithCurrManager",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "Loaded at",
+                "type": "String"
+              },
+              "destination": {
+                "name": "Loaded at",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "File Name",
+                "type": "String"
+              },
+              "destination": {
+                "name": "File Name",
+                "physicalType": "string"
+              }
+            }
+          ]
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        },
+        "auditColumns": [
+          {
+            "name": "Loaded at",
+            "value": "$$NOW"
+          },
+          {
+            "name": "File Name",
+            "value": "$$FILEPATH"
+          }
+        ]
+      }
+    },
+    {
+      "id": "81cf2ea5-6ff7-4d86-9ae3-201c36a7dd24",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "location": {
+              "type": "LakehouseLocation",
+              "folderPath": "performance_rating"
+            },
+            "columnDelimiter": ",",
+            "escapeChar": "\\",
+            "firstRowAsHeader": true,
+            "quoteChar": "\""
+          },
+          "changeDataSettings": {
+            "readMethod": "SnapshotPlusIncremental"
+          },
+          "storeSettings": {
+            "recursive": true,
+            "enablePartitionDiscovery": false
+          },
+          "formatSettings": {}
+        },
+        "destination": {
+          "writeBehavior": "Append",
+          "datasetSettings": {
+            "schema": "bronze",
+            "table": "performance_rating"
+          },
+          "applyVOrder": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator",
+          "mappings": [
+            {
+              "source": {
+                "name": "PerformanceID",
+                "type": "String",
+                "physicalType": "String"
+              },
+              "destination": {
+                "name": "PerformanceID",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "EmployeeID",
+                "type": "String",
+                "physicalType": "String"
+              },
+              "destination": {
+                "name": "EmployeeID",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "ReviewDate",
+                "type": "String",
+                "physicalType": "String"
+              },
+              "destination": {
+                "name": "ReviewDate",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "EnvironmentSatisfaction",
+                "type": "String",
+                "physicalType": "String"
+              },
+              "destination": {
+                "name": "EnvironmentSatisfaction",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "JobSatisfaction",
+                "type": "String",
+                "physicalType": "String"
+              },
+              "destination": {
+                "name": "JobSatisfaction",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "RelationshipSatisfaction",
+                "type": "String",
+                "physicalType": "String"
+              },
+              "destination": {
+                "name": "RelationshipSatisfaction",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "TrainingOpportunitiesWithinYear",
+                "type": "String",
+                "physicalType": "String"
+              },
+              "destination": {
+                "name": "TrainingOpportunitiesWithinYear",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "TrainingOpportunitiesTaken",
+                "type": "String",
+                "physicalType": "String"
+              },
+              "destination": {
+                "name": "TrainingOpportunitiesTaken",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "WorkLifeBalance",
+                "type": "String",
+                "physicalType": "String"
+              },
+              "destination": {
+                "name": "WorkLifeBalance",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "SelfRating",
+                "type": "String",
+                "physicalType": "String"
+              },
+              "destination": {
+                "name": "SelfRating",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "ManagerRating",
+                "type": "String",
+                "physicalType": "String"
+              },
+              "destination": {
+                "name": "ManagerRating",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "Loaded at",
+                "type": "String"
+              },
+              "destination": {
+                "name": "Loaded at",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "File Name",
+                "type": "String"
+              },
+              "destination": {
+                "name": "File Name",
+                "physicalType": "string"
+              }
+            }
+          ]
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        },
+        "auditColumns": [
+          {
+            "name": "Loaded at",
+            "value": "$$NOW"
+          },
+          {
+            "name": "File Name",
+            "value": "$$FILEPATH"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cb9dfe71-90dd-4a70-b85d-1c2d38640f59",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "location": {
+              "type": "LakehouseLocation",
+              "folderPath": "rating_level"
+            },
+            "columnDelimiter": ",",
+            "escapeChar": "\\",
+            "firstRowAsHeader": true,
+            "quoteChar": "\""
+          },
+          "changeDataSettings": {
+            "readMethod": "SnapshotPlusIncremental"
+          },
+          "storeSettings": {
+            "recursive": true,
+            "enablePartitionDiscovery": false
+          },
+          "formatSettings": {}
+        },
+        "destination": {
+          "writeBehavior": "Append",
+          "datasetSettings": {
+            "schema": "bronze",
+            "table": "rating_level"
+          },
+          "applyVOrder": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator",
+          "mappings": [
+            {
+              "source": {
+                "name": "RatingID",
+                "type": "String",
+                "physicalType": "String"
+              },
+              "destination": {
+                "name": "RatingID",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "RatingLevel",
+                "type": "String",
+                "physicalType": "String"
+              },
+              "destination": {
+                "name": "RatingLevel",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "Loaded at",
+                "type": "String"
+              },
+              "destination": {
+                "name": "Loaded at",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "File Name",
+                "type": "String"
+              },
+              "destination": {
+                "name": "File Name",
+                "physicalType": "string"
+              }
+            }
+          ]
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        },
+        "auditColumns": [
+          {
+            "name": "Loaded at",
+            "value": "$$NOW"
+          },
+          {
+            "name": "File Name",
+            "value": "$$FILEPATH"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c5a670ec-ae87-4cf8-854f-2ca6d1e33aa0",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "location": {
+              "type": "LakehouseLocation",
+              "folderPath": "satisfied_level"
+            },
+            "columnDelimiter": ",",
+            "escapeChar": "\\",
+            "firstRowAsHeader": true,
+            "quoteChar": "\""
+          },
+          "changeDataSettings": {
+            "readMethod": "SnapshotPlusIncremental"
+          },
+          "storeSettings": {
+            "recursive": true,
+            "enablePartitionDiscovery": false
+          },
+          "formatSettings": {}
+        },
+        "destination": {
+          "writeBehavior": "Append",
+          "datasetSettings": {
+            "schema": "bronze",
+            "table": "satisfied_level"
+          },
+          "applyVOrder": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator",
+          "mappings": [
+            {
+              "source": {
+                "name": "SatisfactionID",
+                "type": "String",
+                "physicalType": "String"
+              },
+              "destination": {
+                "name": "SatisfactionID",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "SatisfactionLevel",
+                "type": "String",
+                "physicalType": "String"
+              },
+              "destination": {
+                "name": "SatisfactionLevel",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "Loaded at",
+                "type": "String"
+              },
+              "destination": {
+                "name": "Loaded at",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "File Name",
+                "type": "String"
+              },
+              "destination": {
+                "name": "File Name",
+                "physicalType": "string"
+              }
+            }
+          ]
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        },
+        "auditColumns": [
+          {
+            "name": "Loaded at",
+            "value": "$$NOW"
+          },
+          {
+            "name": "File Name",
+            "value": "$$FILEPATH"
+          }
+        ]
+      }
+    }
+  ]
+}

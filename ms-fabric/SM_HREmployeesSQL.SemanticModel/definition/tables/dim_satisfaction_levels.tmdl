@@ -1,0 +1,55 @@
+table dim_satisfaction_levels
+	lineageTag: 16c77ec2-fa49-41f3-8936-d52b54d3f549
+	sourceLineageTag: [gold].[dim_satisfaction_levels]
+
+	column 'Satisfaction Level Key'
+		dataType: string
+		sourceProviderType: varchar(400)
+		lineageTag: d9f4ec78-ae05-4ea4-9bba-e0025351476a
+		sourceLineageTag: Satisfaction Level Key
+		summarizeBy: none
+		sourceColumn: Satisfaction Level Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Satisfaction Level ID'
+		dataType: int64
+		formatString: 0
+		sourceProviderType: smallint
+		lineageTag: 811db542-f234-4c8f-9525-d3e718954c1b
+		sourceLineageTag: Satisfaction Level ID
+		summarizeBy: none
+		sourceColumn: Satisfaction Level ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Satisfaction Level Name'
+		dataType: string
+		sourceProviderType: varchar(20)
+		lineageTag: 0d413bf7-fe4e-4991-9ef2-b627ac7d53f9
+		sourceLineageTag: Satisfaction Level Name
+		summarizeBy: none
+		sourceColumn: Satisfaction Level Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Loaded at (UTC)'
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 7689f2b4-c499-4f28-b7c5-8e0735373f97
+		sourceLineageTag: Loaded at (UTC)
+		summarizeBy: none
+		sourceColumn: Loaded at (UTC)
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_satisfaction_levels = entity
+		mode: directLake
+		source
+			entityName: dim_satisfaction_levels
+			schemaName: gold
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

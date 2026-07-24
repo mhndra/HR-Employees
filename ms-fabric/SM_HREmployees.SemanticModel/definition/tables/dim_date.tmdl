@@ -1,0 +1,84 @@
+table dim_date
+	lineageTag: 26be394f-7462-48b4-b681-8c0b1a024e34
+	sourceLineageTag: [gold].[dim_date]
+
+	column Date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 336a691c-3440-41a4-a15c-b2e189ac0a94
+		sourceLineageTag: Date
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: string
+		lineageTag: 31d071a5-dfc0-4291-a64b-64daee6003df
+		sourceLineageTag: Month
+		summarizeBy: none
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		dataType: string
+		lineageTag: 69f6b0ea-045e-4d01-abb6-e642b69a5184
+		sourceLineageTag: Quarter
+		summarizeBy: none
+		sourceColumn: Quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 3d46d7d5-058d-4282-892f-d798b442df93
+		sourceLineageTag: Year
+		summarizeBy: none
+		sourceColumn: Year
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	column Day
+		dataType: int64
+		formatString: 0
+		lineageTag: e7633823-0020-412c-8a67-b5f0417dc839
+		sourceLineageTag: Day
+		summarizeBy: none
+		sourceColumn: Day
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	hierarchy 'Date Hierarchy'
+		lineageTag: 63abf131-3132-4bd8-894c-b744f39c55bb
+
+		level Year
+			lineageTag: e62582e6-5a8d-4718-b9dd-36ecf8c4d013
+			column: Year
+
+		level Quarter
+			lineageTag: 64ace662-bb82-48ef-bfa6-66c44324b129
+			column: Quarter
+
+		level Month
+			lineageTag: 525636ff-a568-473c-b20c-f70c01fb0586
+			column: Month
+
+		level Day
+			lineageTag: 88e2be2c-4707-48d6-ba42-c183d1e3f50f
+			column: Day
+
+		changedProperty = Name
+
+	partition dim_date = entity
+		mode: directLake
+		source
+			entityName: dim_date
+			schemaName: gold
+			expressionSource: 'DirectLake - WH_HREmployees'
+

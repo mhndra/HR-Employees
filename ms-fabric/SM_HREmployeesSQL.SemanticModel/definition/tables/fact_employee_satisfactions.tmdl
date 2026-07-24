@@ -1,0 +1,119 @@
+table fact_employee_satisfactions
+	lineageTag: 30cae3aa-ccb4-42e8-8416-87e044ad77fa
+	sourceLineageTag: [gold].[fact_employee_satisfactions]
+
+	column 'Employee Satisfaction Key'
+		dataType: string
+		sourceProviderType: varchar(400)
+		lineageTag: 263db81a-fd8c-4c88-9020-b1b15a8d88ec
+		sourceLineageTag: Employee Satisfaction Key
+		summarizeBy: none
+		sourceColumn: Employee Satisfaction Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Employee Key'
+		dataType: string
+		sourceProviderType: varchar(400)
+		lineageTag: 64f563b9-386d-40d7-976d-ba7fc51a0298
+		sourceLineageTag: Employee Key
+		summarizeBy: none
+		sourceColumn: Employee Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Performance ID'
+		dataType: string
+		sourceProviderType: varchar(6)
+		lineageTag: d1b72eb1-53fb-49e0-8799-e1b04d65fb38
+		sourceLineageTag: Performance ID
+		summarizeBy: none
+		sourceColumn: Performance ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Employee ID'
+		dataType: string
+		sourceProviderType: varchar(9)
+		lineageTag: 05ccd902-e0e7-4105-8017-c7e9754916a1
+		sourceLineageTag: Employee ID
+		summarizeBy: none
+		sourceColumn: Employee ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Review Date'
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: date
+		lineageTag: f2d0c183-74e2-4265-9a27-d6a1392a7f94
+		sourceLineageTag: Review Date
+		summarizeBy: none
+		sourceColumn: Review Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Environment Satisfaction Level'
+		dataType: int64
+		formatString: 0
+		sourceProviderType: smallint
+		lineageTag: 613ea326-0c8c-4e1b-8d08-9636d54eac27
+		sourceLineageTag: Environment Satisfaction Level
+		summarizeBy: none
+		sourceColumn: Environment Satisfaction Level
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Job Satisfaction Level'
+		dataType: int64
+		formatString: 0
+		sourceProviderType: smallint
+		lineageTag: db93e909-ee50-4de5-9733-499c95d5edd7
+		sourceLineageTag: Job Satisfaction Level
+		summarizeBy: sum
+		sourceColumn: Job Satisfaction Level
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Relationship Satisfaction Level'
+		dataType: int64
+		formatString: 0
+		sourceProviderType: smallint
+		lineageTag: 8a74b751-b3fb-4060-a9d6-189cb2a5f96f
+		sourceLineageTag: Relationship Satisfaction Level
+		summarizeBy: sum
+		sourceColumn: Relationship Satisfaction Level
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Work Life Balance Satisfaction Level'
+		dataType: int64
+		formatString: 0
+		sourceProviderType: smallint
+		lineageTag: 96e7ca9e-15cc-4833-9fcb-d85c504f840e
+		sourceLineageTag: Work Life Balance Satisfaction Level
+		summarizeBy: sum
+		sourceColumn: Work Life Balance Satisfaction Level
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Loaded at (UTC)'
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 3e064785-1b3f-430a-90a0-a2363a51ef93
+		sourceLineageTag: Loaded at (UTC)
+		summarizeBy: none
+		sourceColumn: Loaded at (UTC)
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_employee_satisfactions = entity
+		mode: directLake
+		source
+			entityName: fact_employee_satisfactions
+			schemaName: gold
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

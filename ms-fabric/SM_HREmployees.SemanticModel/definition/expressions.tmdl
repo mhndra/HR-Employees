@@ -1,0 +1,11 @@
+expression 'DirectLake - WH_HREmployees' =
+		let
+		    Source = AzureStorage.DataLake("https://onelake.dfs.fabric.microsoft.com/d78b3d1f-b3fd-42be-b77d-b6380a1c7c6b/f0e6e62e-847a-4414-9a9a-e02671670425", [HierarchicalNavigation=true])
+		in
+		    Source
+	lineageTag: 2c83efa9-9bae-4f7c-87f5-460dad02c6b8
+
+	annotation PBI_IncludeFutureArtifacts = False
+
+	annotation PBI_RemovedChildren = [{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"[silver].[employee_enriched]"}},"objectType":"Table"},{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"[gold].[dim_employees]"}},"objectType":"Table"},{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"[Security].[group_membership]"}},"objectType":"Table"}]
+

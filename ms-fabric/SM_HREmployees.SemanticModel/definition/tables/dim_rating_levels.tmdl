@@ -1,0 +1,52 @@
+table dim_rating_levels
+	lineageTag: 81b35341-fe1f-4a86-92d9-8c0d71ca833c
+	sourceLineageTag: [gold].[dim_rating_levels]
+
+	column 'Rating Level Key'
+		dataType: string
+		lineageTag: 9607e497-54d3-4a7f-ae62-d0e3f6c2c8e1
+		sourceLineageTag: Rating Level Key
+		summarizeBy: none
+		sourceColumn: Rating Level Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Rating Level ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: e5b79d61-9e6a-4a67-8dbf-e278296bd7e0
+		sourceLineageTag: Rating Level ID
+		summarizeBy: none
+		sourceColumn: Rating Level ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Rating Level Name'
+		dataType: string
+		lineageTag: 30d88ec0-6355-49c9-ad66-63d5725df2bc
+		sourceLineageTag: Rating Level Name
+		summarizeBy: none
+		sourceColumn: Rating Level Name
+		sortByColumn: 'Rating Level ID'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Loaded at (UTC)'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 20136961-dd6b-495e-bf2d-e7a9b31d3373
+		sourceLineageTag: Loaded at (UTC)
+		summarizeBy: none
+		sourceColumn: Loaded at (UTC)
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_rating_levels = entity
+		mode: directLake
+		source
+			entityName: dim_rating_levels
+			schemaName: gold
+			expressionSource: 'DirectLake - WH_HREmployees'
+

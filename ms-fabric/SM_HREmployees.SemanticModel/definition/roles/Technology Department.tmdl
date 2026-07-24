@@ -1,0 +1,7 @@
+role 'Technology Department'
+	modelPermission: read
+
+	tablePermission dim_employees_snapshot = [Department] == "Technology"
+
+	annotation PBI_Id = 8c8f30a13843409688f944ceb4fa0c12
+

@@ -1,0 +1,115 @@
+table fact_employee_satisfactions
+	lineageTag: fb8f4ce6-789b-49a4-94ee-d13589e739d1
+	sourceLineageTag: [gold].[fact_employee_satisfactions]
+
+	column 'Employee Satisfaction Key'
+		dataType: string
+		lineageTag: b454b106-f910-49c3-a884-e0f3fea69df5
+		sourceLineageTag: Employee Satisfaction Key
+		summarizeBy: none
+		sourceColumn: Employee Satisfaction Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Employee Key'
+		dataType: string
+		lineageTag: 10818b0d-4881-46dd-9f9f-6e8a0bdefa73
+		sourceLineageTag: Employee Key
+		summarizeBy: none
+		sourceColumn: Employee Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Performance ID'
+		dataType: string
+		lineageTag: f99cbe93-c978-4102-844a-97b8f345309b
+		sourceLineageTag: Performance ID
+		summarizeBy: none
+		sourceColumn: Performance ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Employee ID'
+		dataType: string
+		lineageTag: e4db3cc5-9713-4752-bbbd-22cb10d83af2
+		sourceLineageTag: Employee ID
+		summarizeBy: none
+		sourceColumn: Employee ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Review Date'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 51cc4330-bb2e-4053-93e2-f3817109ae0b
+		sourceLineageTag: Review Date
+		summarizeBy: none
+		sourceColumn: Review Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Loaded at (UTC)'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 5b46a7e3-bd36-473b-bdcc-34ce5ea1ce27
+		sourceLineageTag: Loaded at (UTC)
+		summarizeBy: none
+		sourceColumn: Loaded at (UTC)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Environment Satisfaction Level'
+		dataType: int64
+		formatString: 0
+		lineageTag: 8e7c60bd-4a7c-44cb-8a12-020f193013d9
+		sourceLineageTag: Environment Satisfaction Level
+		summarizeBy: max
+		sourceColumn: Environment Satisfaction Level
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	column 'Job Satisfaction Level'
+		dataType: int64
+		formatString: 0
+		lineageTag: b2313a59-5927-4e1a-9862-3b00a5b2387a
+		sourceLineageTag: Job Satisfaction Level
+		summarizeBy: max
+		sourceColumn: Job Satisfaction Level
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	column 'Relationship Satisfaction Level'
+		dataType: int64
+		formatString: 0
+		lineageTag: ff599278-43ff-4001-97c0-1bc817501ff4
+		sourceLineageTag: Relationship Satisfaction Level
+		summarizeBy: max
+		sourceColumn: Relationship Satisfaction Level
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	column 'Work Life Balance Satisfaction Level'
+		dataType: int64
+		formatString: 0
+		lineageTag: b876cae6-bc94-4e61-8e86-4ffb59941489
+		sourceLineageTag: Work Life Balance Satisfaction Level
+		summarizeBy: max
+		sourceColumn: Work Life Balance Satisfaction Level
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	partition fact_employee_satisfactions = entity
+		mode: directLake
+		source
+			entityName: fact_employee_satisfactions
+			schemaName: gold
+			expressionSource: 'DirectLake - WH_HREmployees'
+

@@ -1,0 +1,88 @@
+table _measures
+	lineageTag: bc350d42-5435-472e-9cfb-fa9a6a828ee5
+
+	measure 'Total Employees' = DISTINCTCOUNT(dim_employees_snapshot[Employee Key])
+		formatString: 0
+		displayFolder: overview
+		lineageTag: 965c8a2a-e6cd-4bc1-b66f-aa2e21d017f9
+
+	measure 'Total Inactive Employees' = CALCULATE([Total Employees], FILTER(dim_employees_snapshot, dim_employees_snapshot[Is Attrition] == "Yes"))
+		formatString: 0
+		displayFolder: overview
+		lineageTag: 7eafcd92-e8ad-4487-9250-8989c03c561d
+
+	measure 'Attrition Rate' = DIVIDE([Total Inactive Employees], [Total Employees])
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: overview
+		lineageTag: 09870e32-785c-49af-8187-f38be728d027
+
+	measure 'Total Active Employees' = CALCULATE([Total Employees], FILTER(dim_employees_snapshot, dim_employees_snapshot[Is Attrition] == "No"))
+		formatString: 0
+		displayFolder: overview
+		lineageTag: 155f02d5-1adb-4d3f-a86b-223ee6a7d457
+
+	measure 'Last Review Date' =
+			
+			VAR lastReviewDate = FORMAT(LASTDATE(fact_employee_ratings[Review Date]), "mm/dd/yyyy")
+			RETURN
+			IF(ISBLANK(lastReviewDate), "No review has happened", lastReviewDate)
+		displayFolder: review_date
+		lineageTag: 74c0b6c2-394a-4a95-b5e1-e62d06f6cf90
+
+	measure 'Next Review Date' =
+			
+			VAR lastReviewDate = FORMAT(LASTDATE(fact_employee_ratings[Review Date]), "mm/dd/yyyy")
+			VAR nextReviewDate = FORMAT(LASTDATE(fact_employee_ratings[Review Date]) + 365, "mm/dd/yyyy")
+			RETURN
+			IF(ISBLANK(lastReviewDate), DATEADD(dim_employees_snapshot[Hire Date], 365, DAY), nextReviewDate)
+		displayFolder: review_date
+		lineageTag: 53097254-65f3-4680-bf23-2d6ae51bc3f0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Environment Satisfaction Level' = CALCULATE(MAX(fact_employee_satisfactions[Environment Satisfaction Level]), USERELATIONSHIP(dim_satisfaction_levels[Satisfaction Level ID], fact_employee_satisfactions[Environment Satisfaction Level]), USERELATIONSHIP(dim_date[Date], fact_employee_satisfactions[Review Date]))
+		formatString: 0
+		displayFolder: satisfaction_level
+		lineageTag: c6f48ed6-4a74-4309-ba8a-0b538a0c2e3f
+
+	measure 'Job Satisfaction Level' = CALCULATE(MAX(fact_employee_satisfactions[Job Satisfaction Level]), USERELATIONSHIP(dim_satisfaction_levels[Satisfaction Level ID], fact_employee_satisfactions[Job Satisfaction Level]), USERELATIONSHIP(dim_date[Date], fact_employee_satisfactions[Review Date]))
+		formatString: 0
+		displayFolder: satisfaction_level
+		lineageTag: 2c1a17c4-07b0-400d-92b2-ee74d6ba0a92
+
+	measure 'Relationship Satisfaction Level' = CALCULATE(MAX(fact_employee_satisfactions[Relationship Satisfaction Level]), USERELATIONSHIP(dim_satisfaction_levels[Satisfaction Level ID], fact_employee_satisfactions[Relationship Satisfaction Level]), USERELATIONSHIP(dim_date[Date], fact_employee_satisfactions[Review Date]))
+		formatString: 0
+		displayFolder: satisfaction_level
+		lineageTag: 6c1292ad-2862-4e1e-97cc-cb27b52c35ac
+
+	measure 'Work Life Balance Satisfaction Level' = CALCULATE(MAX(fact_employee_satisfactions[Work Life Balance Satisfaction Level]), USERELATIONSHIP(dim_satisfaction_levels[Satisfaction Level ID], fact_employee_satisfactions[Work Life Balance Satisfaction Level]), USERELATIONSHIP(dim_date[Date], fact_employee_satisfactions[Review Date]))
+		formatString: 0
+		displayFolder: satisfaction_level
+		lineageTag: bb0eb032-3ba2-48fc-b033-760f81b2ecc0
+
+	measure 'Self Rating Level' = CALCULATE(MAX(fact_employee_ratings[Self Rating Level]), USERELATIONSHIP(dim_rating_levels[Rating Level ID], fact_employee_ratings[Self Rating Level]), USERELATIONSHIP(dim_date[Date], fact_employee_ratings[Review Date]))
+		formatString: 0
+		displayFolder: rating_level
+		lineageTag: 5d28886b-014b-4b74-a790-a476f39c9037
+
+	measure 'Manager Rating Level' = CALCULATE(MAX(fact_employee_ratings[Manager Rating Level]), USERELATIONSHIP(dim_rating_levels[Rating Level ID], fact_employee_ratings[Manager Rating Level]), USERELATIONSHIP(dim_date[Date], fact_employee_ratings[Review Date]))
+		displayFolder: rating_level
+		lineageTag: 4ecf2ac3-53a3-46a8-906a-99c71be78f45
+
+	column Column
+		formatString: 0
+		lineageTag: df077d09-edb1-433c-b970-57897f23edc6
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _measures = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = 6d1f71b3128a4e9ab46b6dce57f2d783
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

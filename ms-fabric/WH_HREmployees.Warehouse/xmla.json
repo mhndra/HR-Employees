@@ -1,0 +1,2707 @@
+{
+  "name": "{{Dataset_Name}}",
+  "compatibilityLevel": 1606,
+  "model": {
+    "name": "{{Dataset_Name}}",
+    "culture": "en-US",
+    "collation": "Latin1_General_100_BIN2_UTF8",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "group_membership",
+        "sourceLineageTag": "[Security].[group_membership]",
+        "columns": [
+          {
+            "name": "Group Name",
+            "dataType": "string",
+            "sourceColumn": "Group Name",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Group Name",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Member User Principal Name",
+            "dataType": "string",
+            "sourceColumn": "Member User Principal Name",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Member User Principal Name",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "{{Partition_Name}}",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "group_membership",
+              "expressionSource": "DatabaseQuery",
+              "schemaName": "Security"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "IsTableInBiModel",
+            "value": "False"
+          }
+        ]
+      },
+      {
+        "name": "dim_date",
+        "sourceLineageTag": "[gold].[dim_date]",
+        "columns": [
+          {
+            "name": "Date",
+            "dataType": "dateTime",
+            "sourceColumn": "Date",
+            "formatString": "General Date",
+            "sourceProviderType": "date",
+            "sourceLineageTag": "Date",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Month",
+            "dataType": "string",
+            "sourceColumn": "Month",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Month",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Quarter",
+            "dataType": "string",
+            "sourceColumn": "Quarter",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Quarter",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Year",
+            "dataType": "int64",
+            "sourceColumn": "Year",
+            "formatString": "0",
+            "sourceProviderType": "int",
+            "sourceLineageTag": "Year",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Day",
+            "dataType": "int64",
+            "sourceColumn": "Day",
+            "formatString": "0",
+            "sourceProviderType": "int",
+            "sourceLineageTag": "Day",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "{{Partition_Name}}",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "dim_date",
+              "expressionSource": "DatabaseQuery",
+              "schemaName": "gold"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "IsTableInBiModel",
+            "value": "False"
+          }
+        ]
+      },
+      {
+        "name": "dim_employees",
+        "sourceLineageTag": "[gold].[dim_employees]",
+        "columns": [
+          {
+            "name": "Employee Key",
+            "dataType": "string",
+            "sourceColumn": "Employee Key",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Employee Key",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Employee ID",
+            "dataType": "string",
+            "sourceColumn": "Employee ID",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Employee ID",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Full Name",
+            "dataType": "string",
+            "sourceColumn": "Full Name",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Full Name",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Gender",
+            "dataType": "string",
+            "sourceColumn": "Gender",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Gender",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Ethnicity",
+            "dataType": "string",
+            "sourceColumn": "Ethnicity",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Ethnicity",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Marital Status",
+            "dataType": "string",
+            "sourceColumn": "Marital Status",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Marital Status",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Age",
+            "dataType": "int64",
+            "sourceColumn": "Age",
+            "formatString": "0",
+            "sourceProviderType": "smallint",
+            "sourceLineageTag": "Age",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Age Bin",
+            "dataType": "string",
+            "sourceColumn": "Age Bin",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Age Bin",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Age Bin Sorting",
+            "dataType": "int64",
+            "sourceColumn": "Age Bin Sorting",
+            "formatString": "0",
+            "sourceProviderType": "smallint",
+            "sourceLineageTag": "Age Bin Sorting",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "State",
+            "dataType": "string",
+            "sourceColumn": "State",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "State",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Education Level",
+            "dataType": "string",
+            "sourceColumn": "Education Level",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Education Level",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Education Field",
+            "dataType": "string",
+            "sourceColumn": "Education Field",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Education Field",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Job Role",
+            "dataType": "string",
+            "sourceColumn": "Job Role",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Job Role",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Stock Option Level",
+            "dataType": "int64",
+            "sourceColumn": "Stock Option Level",
+            "formatString": "0",
+            "sourceProviderType": "smallint",
+            "sourceLineageTag": "Stock Option Level",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Department",
+            "dataType": "string",
+            "sourceColumn": "Department",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Department",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Business Travel",
+            "dataType": "string",
+            "sourceColumn": "Business Travel",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Business Travel",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Hire Date",
+            "dataType": "dateTime",
+            "sourceColumn": "Hire Date",
+            "formatString": "General Date",
+            "sourceProviderType": "date",
+            "sourceLineageTag": "Hire Date",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Distance from Employee Home (km)",
+            "dataType": "int64",
+            "sourceColumn": "Distance from Employee Home (km)",
+            "formatString": "0",
+            "sourceProviderType": "smallint",
+            "sourceLineageTag": "Distance from Employee Home (km)",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Employee Salary",
+            "dataType": "int64",
+            "sourceColumn": "Employee Salary",
+            "formatString": "0",
+            "sourceProviderType": "int",
+            "sourceLineageTag": "Employee Salary",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Employee at Company (year)",
+            "dataType": "int64",
+            "sourceColumn": "Employee at Company (year)",
+            "formatString": "0",
+            "sourceProviderType": "smallint",
+            "sourceLineageTag": "Employee at Company (year)",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Employee in Most Recent Role (year)",
+            "dataType": "int64",
+            "sourceColumn": "Employee in Most Recent Role (year)",
+            "formatString": "0",
+            "sourceProviderType": "smallint",
+            "sourceLineageTag": "Employee in Most Recent Role (year)",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Employee Since Last Promotion (year)",
+            "dataType": "int64",
+            "sourceColumn": "Employee Since Last Promotion (year)",
+            "formatString": "0",
+            "sourceProviderType": "smallint",
+            "sourceLineageTag": "Employee Since Last Promotion (year)",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Employee with Current Manager (year)",
+            "dataType": "int64",
+            "sourceColumn": "Employee with Current Manager (year)",
+            "formatString": "0",
+            "sourceProviderType": "smallint",
+            "sourceLineageTag": "Employee with Current Manager (year)",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Is Overtime",
+            "dataType": "string",
+            "sourceColumn": "Is Overtime",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Is Overtime",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Is Attrition",
+            "dataType": "string",
+            "sourceColumn": "Is Attrition",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Is Attrition",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Loaded at (UTC)",
+            "dataType": "dateTime",
+            "sourceColumn": "Loaded at (UTC)",
+            "formatString": "General Date",
+            "sourceProviderType": "datetime2",
+            "sourceLineageTag": "Loaded at (UTC)",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "{{Partition_Name}}",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "dim_employees",
+              "expressionSource": "DatabaseQuery",
+              "schemaName": "gold"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "IsTableInBiModel",
+            "value": "False"
+          }
+        ]
+      },
+      {
+        "name": "dim_employees_snapshot",
+        "sourceLineageTag": "[gold].[dim_employees_snapshot]",
+        "columns": [
+          {
+            "name": "Employee Key",
+            "dataType": "string",
+            "sourceColumn": "Employee Key",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Employee Key",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Employee ID",
+            "dataType": "string",
+            "sourceColumn": "Employee ID",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Employee ID",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Full Name",
+            "dataType": "string",
+            "sourceColumn": "Full Name",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Full Name",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Gender",
+            "dataType": "string",
+            "sourceColumn": "Gender",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Gender",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Ethnicity",
+            "dataType": "string",
+            "sourceColumn": "Ethnicity",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Ethnicity",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Marital Status",
+            "dataType": "string",
+            "sourceColumn": "Marital Status",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Marital Status",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Age",
+            "dataType": "int64",
+            "sourceColumn": "Age",
+            "formatString": "0",
+            "sourceProviderType": "smallint",
+            "sourceLineageTag": "Age",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Age Bin",
+            "dataType": "string",
+            "sourceColumn": "Age Bin",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Age Bin",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Age Bin Sorting",
+            "dataType": "int64",
+            "sourceColumn": "Age Bin Sorting",
+            "formatString": "0",
+            "sourceProviderType": "smallint",
+            "sourceLineageTag": "Age Bin Sorting",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "State",
+            "dataType": "string",
+            "sourceColumn": "State",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "State",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Education Level",
+            "dataType": "string",
+            "sourceColumn": "Education Level",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Education Level",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Education Field",
+            "dataType": "string",
+            "sourceColumn": "Education Field",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Education Field",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Job Role",
+            "dataType": "string",
+            "sourceColumn": "Job Role",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Job Role",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Stock Option Level",
+            "dataType": "int64",
+            "sourceColumn": "Stock Option Level",
+            "formatString": "0",
+            "sourceProviderType": "smallint",
+            "sourceLineageTag": "Stock Option Level",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Department",
+            "dataType": "string",
+            "sourceColumn": "Department",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Department",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Business Travel",
+            "dataType": "string",
+            "sourceColumn": "Business Travel",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Business Travel",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Hire Date",
+            "dataType": "dateTime",
+            "sourceColumn": "Hire Date",
+            "formatString": "General Date",
+            "sourceProviderType": "date",
+            "sourceLineageTag": "Hire Date",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Distance from Employee Home (km)",
+            "dataType": "int64",
+            "sourceColumn": "Distance from Employee Home (km)",
+            "formatString": "0",
+            "sourceProviderType": "smallint",
+            "sourceLineageTag": "Distance from Employee Home (km)",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Employee Salary",
+            "dataType": "int64",
+            "sourceColumn": "Employee Salary",
+            "formatString": "0",
+            "sourceProviderType": "int",
+            "sourceLineageTag": "Employee Salary",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Employee at Company (year)",
+            "dataType": "int64",
+            "sourceColumn": "Employee at Company (year)",
+            "formatString": "0",
+            "sourceProviderType": "smallint",
+            "sourceLineageTag": "Employee at Company (year)",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Employee in Most Recent Role (year)",
+            "dataType": "int64",
+            "sourceColumn": "Employee in Most Recent Role (year)",
+            "formatString": "0",
+            "sourceProviderType": "smallint",
+            "sourceLineageTag": "Employee in Most Recent Role (year)",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Employee Since Last Promotion (year)",
+            "dataType": "int64",
+            "sourceColumn": "Employee Since Last Promotion (year)",
+            "formatString": "0",
+            "sourceProviderType": "smallint",
+            "sourceLineageTag": "Employee Since Last Promotion (year)",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Employee with Current Manager (year)",
+            "dataType": "int64",
+            "sourceColumn": "Employee with Current Manager (year)",
+            "formatString": "0",
+            "sourceProviderType": "smallint",
+            "sourceLineageTag": "Employee with Current Manager (year)",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Is Overtime",
+            "dataType": "string",
+            "sourceColumn": "Is Overtime",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Is Overtime",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Is Attrition",
+            "dataType": "string",
+            "sourceColumn": "Is Attrition",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Is Attrition",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Loaded at (UTC)",
+            "dataType": "dateTime",
+            "sourceColumn": "Loaded at (UTC)",
+            "formatString": "General Date",
+            "sourceProviderType": "datetime2",
+            "sourceLineageTag": "Loaded at (UTC)",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "dbt_scd_id",
+            "dataType": "string",
+            "sourceColumn": "dbt_scd_id",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "dbt_scd_id",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "dbt_updated_at",
+            "dataType": "dateTime",
+            "sourceColumn": "dbt_updated_at",
+            "formatString": "General Date",
+            "sourceProviderType": "datetime2",
+            "sourceLineageTag": "dbt_updated_at",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "dbt_valid_from",
+            "dataType": "dateTime",
+            "sourceColumn": "dbt_valid_from",
+            "formatString": "General Date",
+            "sourceProviderType": "datetime2",
+            "sourceLineageTag": "dbt_valid_from",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "dbt_valid_to",
+            "dataType": "dateTime",
+            "sourceColumn": "dbt_valid_to",
+            "formatString": "General Date",
+            "sourceProviderType": "datetime2",
+            "sourceLineageTag": "dbt_valid_to",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "{{Partition_Name}}",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "dim_employees_snapshot",
+              "expressionSource": "DatabaseQuery",
+              "schemaName": "gold"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "IsTableInBiModel",
+            "value": "False"
+          }
+        ]
+      },
+      {
+        "name": "dim_rating_levels",
+        "sourceLineageTag": "[gold].[dim_rating_levels]",
+        "columns": [
+          {
+            "name": "Rating Level Key",
+            "dataType": "string",
+            "sourceColumn": "Rating Level Key",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Rating Level Key",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Rating Level ID",
+            "dataType": "int64",
+            "sourceColumn": "Rating Level ID",
+            "formatString": "0",
+            "sourceProviderType": "smallint",
+            "sourceLineageTag": "Rating Level ID",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Rating Level Name",
+            "dataType": "string",
+            "sourceColumn": "Rating Level Name",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Rating Level Name",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Loaded at (UTC)",
+            "dataType": "dateTime",
+            "sourceColumn": "Loaded at (UTC)",
+            "formatString": "General Date",
+            "sourceProviderType": "datetime2",
+            "sourceLineageTag": "Loaded at (UTC)",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "{{Partition_Name}}",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "dim_rating_levels",
+              "expressionSource": "DatabaseQuery",
+              "schemaName": "gold"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "IsTableInBiModel",
+            "value": "False"
+          }
+        ]
+      },
+      {
+        "name": "dim_satisfaction_levels",
+        "sourceLineageTag": "[gold].[dim_satisfaction_levels]",
+        "columns": [
+          {
+            "name": "Satisfaction Level Key",
+            "dataType": "string",
+            "sourceColumn": "Satisfaction Level Key",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Satisfaction Level Key",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Satisfaction Level ID",
+            "dataType": "int64",
+            "sourceColumn": "Satisfaction Level ID",
+            "formatString": "0",
+            "sourceProviderType": "smallint",
+            "sourceLineageTag": "Satisfaction Level ID",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Satisfaction Level Name",
+            "dataType": "string",
+            "sourceColumn": "Satisfaction Level Name",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Satisfaction Level Name",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Loaded at (UTC)",
+            "dataType": "dateTime",
+            "sourceColumn": "Loaded at (UTC)",
+            "formatString": "General Date",
+            "sourceProviderType": "datetime2",
+            "sourceLineageTag": "Loaded at (UTC)",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "{{Partition_Name}}",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "dim_satisfaction_levels",
+              "expressionSource": "DatabaseQuery",
+              "schemaName": "gold"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "IsTableInBiModel",
+            "value": "False"
+          }
+        ]
+      },
+      {
+        "name": "fact_employee_ratings",
+        "sourceLineageTag": "[gold].[fact_employee_ratings]",
+        "columns": [
+          {
+            "name": "Employee Rating Key",
+            "dataType": "string",
+            "sourceColumn": "Employee Rating Key",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Employee Rating Key",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Employee Key",
+            "dataType": "string",
+            "sourceColumn": "Employee Key",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Employee Key",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Performance ID",
+            "dataType": "string",
+            "sourceColumn": "Performance ID",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Performance ID",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Review Date",
+            "dataType": "dateTime",
+            "sourceColumn": "Review Date",
+            "formatString": "General Date",
+            "sourceProviderType": "date",
+            "sourceLineageTag": "Review Date",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Self Rating Level",
+            "dataType": "int64",
+            "sourceColumn": "Self Rating Level",
+            "formatString": "0",
+            "sourceProviderType": "smallint",
+            "sourceLineageTag": "Self Rating Level",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Manager Rating Level",
+            "dataType": "int64",
+            "sourceColumn": "Manager Rating Level",
+            "formatString": "0",
+            "sourceProviderType": "smallint",
+            "sourceLineageTag": "Manager Rating Level",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Training Opportunities within Year",
+            "dataType": "int64",
+            "sourceColumn": "Training Opportunities within Year",
+            "formatString": "0",
+            "sourceProviderType": "smallint",
+            "sourceLineageTag": "Training Opportunities within Year",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Training Opportunities Taken",
+            "dataType": "int64",
+            "sourceColumn": "Training Opportunities Taken",
+            "formatString": "0",
+            "sourceProviderType": "smallint",
+            "sourceLineageTag": "Training Opportunities Taken",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Loaded at (UTC)",
+            "dataType": "dateTime",
+            "sourceColumn": "Loaded at (UTC)",
+            "formatString": "General Date",
+            "sourceProviderType": "datetime2",
+            "sourceLineageTag": "Loaded at (UTC)",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "{{Partition_Name}}",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "fact_employee_ratings",
+              "expressionSource": "DatabaseQuery",
+              "schemaName": "gold"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "IsTableInBiModel",
+            "value": "False"
+          }
+        ]
+      },
+      {
+        "name": "fact_employee_satisfactions",
+        "sourceLineageTag": "[gold].[fact_employee_satisfactions]",
+        "columns": [
+          {
+            "name": "Employee Satisfaction Key",
+            "dataType": "string",
+            "sourceColumn": "Employee Satisfaction Key",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Employee Satisfaction Key",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Employee Key",
+            "dataType": "string",
+            "sourceColumn": "Employee Key",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Employee Key",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Performance ID",
+            "dataType": "string",
+            "sourceColumn": "Performance ID",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Performance ID",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Employee ID",
+            "dataType": "string",
+            "sourceColumn": "Employee ID",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Employee ID",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Review Date",
+            "dataType": "dateTime",
+            "sourceColumn": "Review Date",
+            "formatString": "General Date",
+            "sourceProviderType": "date",
+            "sourceLineageTag": "Review Date",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Environment Satisfaction Level",
+            "dataType": "int64",
+            "sourceColumn": "Environment Satisfaction Level",
+            "formatString": "0",
+            "sourceProviderType": "smallint",
+            "sourceLineageTag": "Environment Satisfaction Level",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Job Satisfaction Level",
+            "dataType": "int64",
+            "sourceColumn": "Job Satisfaction Level",
+            "formatString": "0",
+            "sourceProviderType": "smallint",
+            "sourceLineageTag": "Job Satisfaction Level",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Relationship Satisfaction Level",
+            "dataType": "int64",
+            "sourceColumn": "Relationship Satisfaction Level",
+            "formatString": "0",
+            "sourceProviderType": "smallint",
+            "sourceLineageTag": "Relationship Satisfaction Level",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Work Life Balance Satisfaction Level",
+            "dataType": "int64",
+            "sourceColumn": "Work Life Balance Satisfaction Level",
+            "formatString": "0",
+            "sourceProviderType": "smallint",
+            "sourceLineageTag": "Work Life Balance Satisfaction Level",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Loaded at (UTC)",
+            "dataType": "dateTime",
+            "sourceColumn": "Loaded at (UTC)",
+            "formatString": "General Date",
+            "sourceProviderType": "datetime2",
+            "sourceLineageTag": "Loaded at (UTC)",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "{{Partition_Name}}",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "fact_employee_satisfactions",
+              "expressionSource": "DatabaseQuery",
+              "schemaName": "gold"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "IsTableInBiModel",
+            "value": "False"
+          }
+        ]
+      },
+      {
+        "name": "education_level_renamed",
+        "sourceLineageTag": "[silver].[education_level_renamed]",
+        "columns": [
+          {
+            "name": "Education Level ID",
+            "dataType": "int64",
+            "sourceColumn": "Education Level ID",
+            "formatString": "0",
+            "sourceProviderType": "smallint",
+            "sourceLineageTag": "Education Level ID",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Education Level Name",
+            "dataType": "string",
+            "sourceColumn": "Education Level Name",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Education Level Name",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Loaded at (UTC)",
+            "dataType": "dateTime",
+            "sourceColumn": "Loaded at (UTC)",
+            "formatString": "General Date",
+            "sourceProviderType": "datetime2",
+            "sourceLineageTag": "Loaded at (UTC)",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "{{Partition_Name}}",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "education_level_renamed",
+              "expressionSource": "DatabaseQuery",
+              "schemaName": "silver"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "IsTableInBiModel",
+            "value": "False"
+          }
+        ]
+      },
+      {
+        "name": "employee_enriched(1)",
+        "sourceLineageTag": "[silver].[employee_enriched]",
+        "columns": [
+          {
+            "name": "Employee ID",
+            "dataType": "string",
+            "sourceColumn": "Employee ID",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Employee ID",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Full Name",
+            "dataType": "string",
+            "sourceColumn": "Full Name",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Full Name",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Gender",
+            "dataType": "string",
+            "sourceColumn": "Gender",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Gender",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Age",
+            "dataType": "int64",
+            "sourceColumn": "Age",
+            "formatString": "0",
+            "sourceProviderType": "smallint",
+            "sourceLineageTag": "Age",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Business Travel",
+            "dataType": "string",
+            "sourceColumn": "Business Travel",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Business Travel",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Department",
+            "dataType": "string",
+            "sourceColumn": "Department",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Department",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Distance from Employee Home (km)",
+            "dataType": "int64",
+            "sourceColumn": "Distance from Employee Home (km)",
+            "formatString": "0",
+            "sourceProviderType": "smallint",
+            "sourceLineageTag": "Distance from Employee Home (km)",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "State",
+            "dataType": "string",
+            "sourceColumn": "State",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "State",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Ethnicity",
+            "dataType": "string",
+            "sourceColumn": "Ethnicity",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Ethnicity",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Education Level",
+            "dataType": "string",
+            "sourceColumn": "Education Level",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Education Level",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Education Field",
+            "dataType": "string",
+            "sourceColumn": "Education Field",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Education Field",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Job Role",
+            "dataType": "string",
+            "sourceColumn": "Job Role",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Job Role",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Marital Status",
+            "dataType": "string",
+            "sourceColumn": "Marital Status",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Marital Status",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Employee Salary",
+            "dataType": "int64",
+            "sourceColumn": "Employee Salary",
+            "formatString": "0",
+            "sourceProviderType": "int",
+            "sourceLineageTag": "Employee Salary",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Stock Option Level",
+            "dataType": "int64",
+            "sourceColumn": "Stock Option Level",
+            "formatString": "0",
+            "sourceProviderType": "smallint",
+            "sourceLineageTag": "Stock Option Level",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Is Overtime",
+            "dataType": "string",
+            "sourceColumn": "Is Overtime",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Is Overtime",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Hire Date",
+            "dataType": "dateTime",
+            "sourceColumn": "Hire Date",
+            "formatString": "General Date",
+            "sourceProviderType": "date",
+            "sourceLineageTag": "Hire Date",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Is Attrition",
+            "dataType": "string",
+            "sourceColumn": "Is Attrition",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Is Attrition",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Employee at Company (year)",
+            "dataType": "int64",
+            "sourceColumn": "Employee at Company (year)",
+            "formatString": "0",
+            "sourceProviderType": "smallint",
+            "sourceLineageTag": "Employee at Company (year)",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Employee in Most Recent Role (year)",
+            "dataType": "int64",
+            "sourceColumn": "Employee in Most Recent Role (year)",
+            "formatString": "0",
+            "sourceProviderType": "smallint",
+            "sourceLineageTag": "Employee in Most Recent Role (year)",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Employee Since Last Promotion (year)",
+            "dataType": "int64",
+            "sourceColumn": "Employee Since Last Promotion (year)",
+            "formatString": "0",
+            "sourceProviderType": "smallint",
+            "sourceLineageTag": "Employee Since Last Promotion (year)",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Employee with Current Manager (year)",
+            "dataType": "int64",
+            "sourceColumn": "Employee with Current Manager (year)",
+            "formatString": "0",
+            "sourceProviderType": "smallint",
+            "sourceLineageTag": "Employee with Current Manager (year)",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Loaded at (UTC)",
+            "dataType": "dateTime",
+            "sourceColumn": "Loaded at (UTC)",
+            "formatString": "General Date",
+            "sourceProviderType": "datetime2",
+            "sourceLineageTag": "Loaded at (UTC)",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Age Bin",
+            "dataType": "string",
+            "sourceColumn": "Age Bin",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Age Bin",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Age Bin Sorting",
+            "dataType": "int64",
+            "sourceColumn": "Age Bin Sorting",
+            "formatString": "0",
+            "sourceProviderType": "smallint",
+            "sourceLineageTag": "Age Bin Sorting",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "{{Partition_Name}}",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "employee_enriched",
+              "expressionSource": "DatabaseQuery",
+              "schemaName": "silver"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "IsTableInBiModel",
+            "value": "False"
+          }
+        ]
+      },
+      {
+        "name": "employee_renamed(1)",
+        "sourceLineageTag": "[silver].[employee_renamed]",
+        "columns": [
+          {
+            "name": "Employee ID",
+            "dataType": "string",
+            "sourceColumn": "Employee ID",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Employee ID",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Full Name",
+            "dataType": "string",
+            "sourceColumn": "Full Name",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Full Name",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Gender",
+            "dataType": "string",
+            "sourceColumn": "Gender",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Gender",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Age",
+            "dataType": "int64",
+            "sourceColumn": "Age",
+            "formatString": "0",
+            "sourceProviderType": "smallint",
+            "sourceLineageTag": "Age",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Business Travel",
+            "dataType": "string",
+            "sourceColumn": "Business Travel",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Business Travel",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Department",
+            "dataType": "string",
+            "sourceColumn": "Department",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Department",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Distance from Employee Home (km)",
+            "dataType": "int64",
+            "sourceColumn": "Distance from Employee Home (km)",
+            "formatString": "0",
+            "sourceProviderType": "smallint",
+            "sourceLineageTag": "Distance from Employee Home (km)",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "State",
+            "dataType": "string",
+            "sourceColumn": "State",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "State",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Ethnicity",
+            "dataType": "string",
+            "sourceColumn": "Ethnicity",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Ethnicity",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Education Level ID",
+            "dataType": "int64",
+            "sourceColumn": "Education Level ID",
+            "formatString": "0",
+            "sourceProviderType": "smallint",
+            "sourceLineageTag": "Education Level ID",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Education Field",
+            "dataType": "string",
+            "sourceColumn": "Education Field",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Education Field",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Job Role",
+            "dataType": "string",
+            "sourceColumn": "Job Role",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Job Role",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Marital Status",
+            "dataType": "string",
+            "sourceColumn": "Marital Status",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Marital Status",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Employee Salary",
+            "dataType": "int64",
+            "sourceColumn": "Employee Salary",
+            "formatString": "0",
+            "sourceProviderType": "int",
+            "sourceLineageTag": "Employee Salary",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Stock Option Level",
+            "dataType": "int64",
+            "sourceColumn": "Stock Option Level",
+            "formatString": "0",
+            "sourceProviderType": "smallint",
+            "sourceLineageTag": "Stock Option Level",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Is Overtime",
+            "dataType": "string",
+            "sourceColumn": "Is Overtime",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Is Overtime",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Hire Date",
+            "dataType": "dateTime",
+            "sourceColumn": "Hire Date",
+            "formatString": "General Date",
+            "sourceProviderType": "date",
+            "sourceLineageTag": "Hire Date",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Is Attrition",
+            "dataType": "string",
+            "sourceColumn": "Is Attrition",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Is Attrition",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Employee at Company (year)",
+            "dataType": "int64",
+            "sourceColumn": "Employee at Company (year)",
+            "formatString": "0",
+            "sourceProviderType": "smallint",
+            "sourceLineageTag": "Employee at Company (year)",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Employee in Most Recent Role (year)",
+            "dataType": "int64",
+            "sourceColumn": "Employee in Most Recent Role (year)",
+            "formatString": "0",
+            "sourceProviderType": "smallint",
+            "sourceLineageTag": "Employee in Most Recent Role (year)",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Employee Since Last Promotion (year)",
+            "dataType": "int64",
+            "sourceColumn": "Employee Since Last Promotion (year)",
+            "formatString": "0",
+            "sourceProviderType": "smallint",
+            "sourceLineageTag": "Employee Since Last Promotion (year)",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Employee with Current Manager (year)",
+            "dataType": "int64",
+            "sourceColumn": "Employee with Current Manager (year)",
+            "formatString": "0",
+            "sourceProviderType": "smallint",
+            "sourceLineageTag": "Employee with Current Manager (year)",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Loaded at (UTC)",
+            "dataType": "dateTime",
+            "sourceColumn": "Loaded at (UTC)",
+            "formatString": "General Date",
+            "sourceProviderType": "datetime2",
+            "sourceLineageTag": "Loaded at (UTC)",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Age Bin",
+            "dataType": "string",
+            "sourceColumn": "Age Bin",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Age Bin",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Age Bin Sorting",
+            "dataType": "int64",
+            "sourceColumn": "Age Bin Sorting",
+            "formatString": "0",
+            "sourceProviderType": "smallint",
+            "sourceLineageTag": "Age Bin Sorting",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "{{Partition_Name}}",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "employee_renamed",
+              "expressionSource": "DatabaseQuery",
+              "schemaName": "silver"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "IsTableInBiModel",
+            "value": "False"
+          }
+        ]
+      },
+      {
+        "name": "performance_rating_renamed(1)",
+        "sourceLineageTag": "[silver].[performance_rating_renamed]",
+        "columns": [
+          {
+            "name": "Performance ID",
+            "dataType": "string",
+            "sourceColumn": "Performance ID",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Performance ID",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Employee ID",
+            "dataType": "string",
+            "sourceColumn": "Employee ID",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Employee ID",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Review Date",
+            "dataType": "dateTime",
+            "sourceColumn": "Review Date",
+            "formatString": "General Date",
+            "sourceProviderType": "date",
+            "sourceLineageTag": "Review Date",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Environment Satisfaction Level",
+            "dataType": "int64",
+            "sourceColumn": "Environment Satisfaction Level",
+            "formatString": "0",
+            "sourceProviderType": "smallint",
+            "sourceLineageTag": "Environment Satisfaction Level",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Job Satisfaction Level",
+            "dataType": "int64",
+            "sourceColumn": "Job Satisfaction Level",
+            "formatString": "0",
+            "sourceProviderType": "smallint",
+            "sourceLineageTag": "Job Satisfaction Level",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Relationship Satisfaction Level",
+            "dataType": "int64",
+            "sourceColumn": "Relationship Satisfaction Level",
+            "formatString": "0",
+            "sourceProviderType": "smallint",
+            "sourceLineageTag": "Relationship Satisfaction Level",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Training Opportunities within Year",
+            "dataType": "int64",
+            "sourceColumn": "Training Opportunities within Year",
+            "formatString": "0",
+            "sourceProviderType": "smallint",
+            "sourceLineageTag": "Training Opportunities within Year",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Training Opportunities Taken",
+            "dataType": "int64",
+            "sourceColumn": "Training Opportunities Taken",
+            "formatString": "0",
+            "sourceProviderType": "smallint",
+            "sourceLineageTag": "Training Opportunities Taken",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Work Life Balance Satisfaction Level",
+            "dataType": "int64",
+            "sourceColumn": "Work Life Balance Satisfaction Level",
+            "formatString": "0",
+            "sourceProviderType": "smallint",
+            "sourceLineageTag": "Work Life Balance Satisfaction Level",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Self Rating Level",
+            "dataType": "int64",
+            "sourceColumn": "Self Rating Level",
+            "formatString": "0",
+            "sourceProviderType": "smallint",
+            "sourceLineageTag": "Self Rating Level",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Manager Rating Level",
+            "dataType": "int64",
+            "sourceColumn": "Manager Rating Level",
+            "formatString": "0",
+            "sourceProviderType": "smallint",
+            "sourceLineageTag": "Manager Rating Level",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Loaded at (UTC)",
+            "dataType": "dateTime",
+            "sourceColumn": "Loaded at (UTC)",
+            "formatString": "General Date",
+            "sourceProviderType": "datetime2",
+            "sourceLineageTag": "Loaded at (UTC)",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "{{Partition_Name}}",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "performance_rating_renamed",
+              "expressionSource": "DatabaseQuery",
+              "schemaName": "silver"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "IsTableInBiModel",
+            "value": "False"
+          }
+        ]
+      },
+      {
+        "name": "rating_level_renamed",
+        "sourceLineageTag": "[silver].[rating_level_renamed]",
+        "columns": [
+          {
+            "name": "Rating Level ID",
+            "dataType": "int64",
+            "sourceColumn": "Rating Level ID",
+            "formatString": "0",
+            "sourceProviderType": "smallint",
+            "sourceLineageTag": "Rating Level ID",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Rating Level Name",
+            "dataType": "string",
+            "sourceColumn": "Rating Level Name",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Rating Level Name",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Loaded at (UTC)",
+            "dataType": "dateTime",
+            "sourceColumn": "Loaded at (UTC)",
+            "formatString": "General Date",
+            "sourceProviderType": "datetime2",
+            "sourceLineageTag": "Loaded at (UTC)",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "{{Partition_Name}}",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "rating_level_renamed",
+              "expressionSource": "DatabaseQuery",
+              "schemaName": "silver"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "IsTableInBiModel",
+            "value": "False"
+          }
+        ]
+      },
+      {
+        "name": "satisfied_level_renamed(1)",
+        "sourceLineageTag": "[silver].[satisfied_level_renamed]",
+        "columns": [
+          {
+            "name": "Satisfaction Level ID",
+            "dataType": "int64",
+            "sourceColumn": "Satisfaction Level ID",
+            "formatString": "0",
+            "sourceProviderType": "smallint",
+            "sourceLineageTag": "Satisfaction Level ID",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Satisfaction Level Name",
+            "dataType": "string",
+            "sourceColumn": "Satisfaction Level Name",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Satisfaction Level Name",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Loaded at (UTC)",
+            "dataType": "dateTime",
+            "sourceColumn": "Loaded at (UTC)",
+            "formatString": "General Date",
+            "sourceProviderType": "datetime2",
+            "sourceLineageTag": "Loaded at (UTC)",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "{{Partition_Name}}",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "satisfied_level_renamed",
+              "expressionSource": "DatabaseQuery",
+              "schemaName": "silver"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "IsTableInBiModel",
+            "value": "False"
+          }
+        ]
+      }
+    ],
+    "expressions": [
+      {
+        "name": "DatabaseQuery",
+        "kind": "m",
+        "expression": "let\n    database = {{TDS_Endpoint}}\nin\n    database\n"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      },
+      {
+        "name": "SourceLineageTagType",
+        "value": "DatabaseFullyQualifiedName"
+      }
+    ]
+  }
+}

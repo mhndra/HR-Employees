@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Lakehouse",
+    "displayName": "LH_HREmployees"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "b17ebc13-238b-9eae-49e0-568c347cab0d"
+  }
+}

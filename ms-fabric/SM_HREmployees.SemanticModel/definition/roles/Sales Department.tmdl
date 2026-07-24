@@ -1,0 +1,7 @@
+role 'Sales Department'
+	modelPermission: read
+
+	tablePermission dim_employees_snapshot = [Department] == "Sales"
+
+	annotation PBI_Id = 2c62cbbe67b9471ebdc13e6a7378c50c
+

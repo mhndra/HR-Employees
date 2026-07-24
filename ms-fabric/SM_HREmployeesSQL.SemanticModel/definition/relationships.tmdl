@@ -1,0 +1,61 @@
+relationship c08df245-ef85-3adb-6cea-da44efdc8c30
+	relyOnReferentialIntegrity
+	fromColumn: fact_employee_ratings.'Self Rating Level'
+	toColumn: dim_rating_levels.'Rating Level ID'
+
+relationship 49e630c6-c491-9ecb-ae44-36277fd5fd35
+	isActive: false
+	relyOnReferentialIntegrity
+	fromColumn: fact_employee_ratings.'Manager Rating Level'
+	toColumn: dim_rating_levels.'Rating Level ID'
+
+relationship 90a7e464-3abc-9378-98ac-c657521397ee
+	relyOnReferentialIntegrity
+	fromColumn: fact_employee_ratings.'Employee Key'
+	toColumn: dim_employees_snapshot.'Employee Key'
+
+relationship 084e1efd-1333-ec87-be00-0f5fa6c1c26f
+	relyOnReferentialIntegrity
+	fromColumn: fact_employee_satisfactions.'Employee Key'
+	toColumn: dim_employees_snapshot.'Employee Key'
+
+relationship c98ebb5f-55a1-c197-d3fb-2240b461340d
+	relyOnReferentialIntegrity
+	fromColumn: fact_employee_satisfactions.'Environment Satisfaction Level'
+	toColumn: dim_satisfaction_levels.'Satisfaction Level ID'
+
+relationship 1a2d681a-fd33-4abf-13d7-2dbd04cb0a7a
+	isActive: false
+	relyOnReferentialIntegrity
+	fromColumn: fact_employee_satisfactions.'Job Satisfaction Level'
+	toColumn: dim_satisfaction_levels.'Satisfaction Level ID'
+
+relationship 3e98a427-b8ff-89a5-6e12-a470d7d980d7
+	isActive: false
+	relyOnReferentialIntegrity
+	fromColumn: fact_employee_satisfactions.'Relationship Satisfaction Level'
+	toColumn: dim_satisfaction_levels.'Satisfaction Level ID'
+
+relationship 5fcb7653-b76e-468d-ea34-bd0b257319ea
+	isActive: false
+	relyOnReferentialIntegrity
+	fromColumn: fact_employee_satisfactions.'Work Life Balance Satisfaction Level'
+	toColumn: dim_satisfaction_levels.'Satisfaction Level ID'
+
+relationship 94e0b0d3-e7a6-b7fd-7878-42dc2f914426
+	relyOnReferentialIntegrity
+	fromColumn: dim_employees_snapshot.'Hire Date'
+	toColumn: dim_date.Date
+
+relationship 96206084-f4bd-ac28-1462-c861ff8d03e4
+	isActive: false
+	relyOnReferentialIntegrity
+	fromColumn: fact_employee_satisfactions.'Review Date'
+	toColumn: dim_date.Date
+
+relationship e9cb04e3-8421-e720-7836-5927bd063994
+	isActive: false
+	relyOnReferentialIntegrity
+	fromColumn: fact_employee_ratings.'Review Date'
+	toColumn: dim_date.Date
+

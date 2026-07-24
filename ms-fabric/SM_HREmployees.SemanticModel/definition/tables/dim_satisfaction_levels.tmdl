@@ -1,0 +1,52 @@
+table dim_satisfaction_levels
+	lineageTag: f605bea9-18ca-443a-b710-6c3466fcd020
+	sourceLineageTag: [gold].[dim_satisfaction_levels]
+
+	column 'Satisfaction Level Key'
+		dataType: string
+		lineageTag: 1aa9ecfa-fdcd-4c7c-a685-e48f5ffd16f7
+		sourceLineageTag: Satisfaction Level Key
+		summarizeBy: none
+		sourceColumn: Satisfaction Level Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Satisfaction Level ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 5513b54f-e5ab-485d-a2b2-ed753291b0cc
+		sourceLineageTag: Satisfaction Level ID
+		summarizeBy: none
+		sourceColumn: Satisfaction Level ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Satisfaction Level Name'
+		dataType: string
+		lineageTag: 31574df3-d8f3-462a-908c-f54780725c96
+		sourceLineageTag: Satisfaction Level Name
+		summarizeBy: none
+		sourceColumn: Satisfaction Level Name
+		sortByColumn: 'Satisfaction Level ID'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Loaded at (UTC)'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 684aa2a0-0a41-4dc1-868c-c8a85b2358cc
+		sourceLineageTag: Loaded at (UTC)
+		summarizeBy: none
+		sourceColumn: Loaded at (UTC)
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_satisfaction_levels = entity
+		mode: directLake
+		source
+			entityName: dim_satisfaction_levels
+			schemaName: gold
+			expressionSource: 'DirectLake - WH_HREmployees'
+

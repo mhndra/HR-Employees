@@ -1,0 +1,315 @@
+table dim_employees_snapshot
+	lineageTag: 4b0db745-65c3-4fca-b2b4-00a614058f23
+	sourceLineageTag: [gold].[dim_employees_snapshot]
+
+	column 'Employee Key'
+		dataType: string
+		lineageTag: 21c643dc-a372-4069-9a97-95b5eb81ebdb
+		sourceLineageTag: Employee Key
+		summarizeBy: none
+		sourceColumn: Employee Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Employee ID'
+		dataType: string
+		lineageTag: 899d8015-1116-48f9-b1ba-cb73542dc876
+		sourceLineageTag: Employee ID
+		summarizeBy: none
+		sourceColumn: Employee ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Full Name'
+		dataType: string
+		lineageTag: ff93381c-5616-4d5b-ab6e-7f52a0599053
+		sourceLineageTag: Full Name
+		summarizeBy: none
+		sourceColumn: Full Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gender
+		dataType: string
+		lineageTag: 330c0227-5a32-48fd-81ee-f7ec24b32f5e
+		sourceLineageTag: Gender
+		summarizeBy: none
+		sourceColumn: Gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ethnicity
+		dataType: string
+		lineageTag: cf51bd91-3caa-4b7f-b279-91b21a62d080
+		sourceLineageTag: Ethnicity
+		summarizeBy: none
+		sourceColumn: Ethnicity
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Marital Status'
+		dataType: string
+		lineageTag: c8f32869-213d-4265-bfb4-8b8b2807bf94
+		sourceLineageTag: Marital Status
+		summarizeBy: none
+		sourceColumn: Marital Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Age
+		dataType: int64
+		formatString: 0
+		lineageTag: a18e0409-dc0a-422b-9b38-9298bbd4e720
+		sourceLineageTag: Age
+		summarizeBy: sum
+		sourceColumn: Age
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		lineageTag: 98673410-198f-46bb-8570-62790ffc1403
+		sourceLineageTag: State
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Education Level'
+		dataType: string
+		lineageTag: 9fbbe117-b1a5-4eef-9af4-3e3ad421f487
+		sourceLineageTag: Education Level
+		summarizeBy: none
+		sourceColumn: Education Level
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Education Field'
+		dataType: string
+		lineageTag: a5ae1928-52a9-447c-8ecd-d707320d7d8a
+		sourceLineageTag: Education Field
+		summarizeBy: none
+		sourceColumn: Education Field
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Job Role'
+		dataType: string
+		lineageTag: 3f5cb7ab-cb03-414e-b59b-5fa25b9e01ab
+		sourceLineageTag: Job Role
+		summarizeBy: none
+		sourceColumn: Job Role
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Stock Option Level'
+		dataType: int64
+		formatString: 0
+		lineageTag: c3aa71b9-7cb6-41e6-86cb-7469046b520b
+		sourceLineageTag: Stock Option Level
+		summarizeBy: sum
+		sourceColumn: Stock Option Level
+
+		annotation SummarizationSetBy = Automatic
+
+	column Department
+		dataType: string
+		lineageTag: 548358b7-d9ca-4a6b-80a9-b2baeadf3877
+		sourceLineageTag: Department
+		summarizeBy: none
+		sourceColumn: Department
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Business Travel'
+		dataType: string
+		lineageTag: 02f8ca2f-3ece-49d0-aae3-476f1ea6afc2
+		sourceLineageTag: Business Travel
+		summarizeBy: none
+		sourceColumn: Business Travel
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Hire Date'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: e2964316-f597-46e5-aec2-b29720e5e563
+		sourceLineageTag: Hire Date
+		summarizeBy: none
+		sourceColumn: Hire Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Distance from Employee Home (km)'
+		dataType: int64
+		formatString: 0
+		lineageTag: ad51a8a1-d4a9-42e6-85c3-7ae8892ceb9f
+		sourceLineageTag: Distance from Employee Home (km)
+		summarizeBy: sum
+		sourceColumn: Distance from Employee Home (km)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Employee Salary'
+		dataType: int64
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 29ae91c2-a783-42b5-ab2f-157cead2e51a
+		sourceLineageTag: Employee Salary
+		summarizeBy: sum
+		sourceColumn: Employee Salary
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column 'Employee at Company (year)'
+		dataType: int64
+		formatString: 0
+		lineageTag: 9f948794-42fb-4605-8965-6973a5aa4fc7
+		sourceLineageTag: Employee at Company (year)
+		summarizeBy: sum
+		sourceColumn: Employee at Company (year)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Employee in Most Recent Role (year)'
+		dataType: int64
+		formatString: 0
+		lineageTag: 471be5db-d0bb-43ae-aafd-0243d8d5a166
+		sourceLineageTag: Employee in Most Recent Role (year)
+		summarizeBy: sum
+		sourceColumn: Employee in Most Recent Role (year)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Employee Since Last Promotion (year)'
+		dataType: int64
+		formatString: 0
+		lineageTag: d45bf950-1b4e-4007-88fd-57c6628b18b9
+		sourceLineageTag: Employee Since Last Promotion (year)
+		summarizeBy: sum
+		sourceColumn: Employee Since Last Promotion (year)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Employee with Current Manager (year)'
+		dataType: int64
+		formatString: 0
+		lineageTag: cd077559-e4c2-4a6a-98de-f7c87aa181e6
+		sourceLineageTag: Employee with Current Manager (year)
+		summarizeBy: sum
+		sourceColumn: Employee with Current Manager (year)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Overtime'
+		dataType: string
+		lineageTag: 7ac20871-5a9d-44ab-856a-d5a8cf9c05cf
+		sourceLineageTag: Is Overtime
+		summarizeBy: none
+		sourceColumn: Is Overtime
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Attrition'
+		dataType: string
+		lineageTag: 388e351b-614c-486d-9440-337b3fba2e70
+		sourceLineageTag: Is Attrition
+		summarizeBy: none
+		sourceColumn: Is Attrition
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Loaded at (UTC)'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: b35d74a1-ac7f-4890-8a36-585d81f1a80f
+		sourceLineageTag: Loaded at (UTC)
+		summarizeBy: none
+		sourceColumn: Loaded at (UTC)
+
+		annotation SummarizationSetBy = Automatic
+
+	column dbt_scd_id
+		dataType: string
+		lineageTag: 2f3997d6-25ca-493b-a15c-7474425dded1
+		sourceLineageTag: dbt_scd_id
+		summarizeBy: none
+		sourceColumn: dbt_scd_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column dbt_updated_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: fa68f712-b17f-4abe-af3c-635dc7a2490a
+		sourceLineageTag: dbt_updated_at
+		summarizeBy: none
+		sourceColumn: dbt_updated_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column dbt_valid_from
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: dce8437f-b5ba-4682-ac27-1ce7c8477494
+		sourceLineageTag: dbt_valid_from
+		summarizeBy: none
+		sourceColumn: dbt_valid_from
+
+		annotation SummarizationSetBy = Automatic
+
+	column dbt_valid_to
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 3f2d62fa-4e4f-4b27-b539-a82346257ac4
+		sourceLineageTag: dbt_valid_to
+		summarizeBy: none
+		sourceColumn: dbt_valid_to
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Age Bin'
+		dataType: string
+		lineageTag: 65b9bb05-b8b3-4b41-8ba4-20888a15e165
+		sourceLineageTag: Age Bin
+		summarizeBy: none
+		sourceColumn: Age Bin
+		sortByColumn: 'Age Bin Sorting'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Age Bin Sorting'
+		dataType: int64
+		formatString: 0
+		lineageTag: 9261748b-e230-4cc7-968f-6a2470625e85
+		sourceLineageTag: Age Bin Sorting
+		summarizeBy: none
+		sourceColumn: Age Bin Sorting
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	hierarchy 'Department Hierarchy'
+		lineageTag: 2807e678-8b35-4eae-885d-dfa4114e63b6
+
+		level Department
+			lineageTag: 9a24ac30-05d0-459d-bef8-75fa38293a01
+			column: Department
+
+		level 'Job Role'
+			lineageTag: 6dc317c2-e686-47b6-af2d-f35bcfbf0360
+			column: 'Job Role'
+
+	partition dim_employees_snapshot = entity
+		mode: directLake
+		source
+			entityName: dim_employees_snapshot
+			schemaName: gold
+			expressionSource: 'DirectLake - WH_HREmployees'
+

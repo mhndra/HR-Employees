@@ -1,0 +1,158 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "type": "InvokeCopyJob",
+        "typeProperties": {
+          "copyJobId": "44246dad-a908-9369-473d-4369bda280e1",
+          "workspaceId": "00000000-0000-0000-0000-000000000000"
+        },
+        "externalReferences": {
+          "connection": "aa5d5e43-a76d-4213-b826-78c8d7ac97d4"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Copy job",
+        "dependsOn": []
+      },
+      {
+        "type": "InvokeDataBuildToolJob",
+        "typeProperties": {
+          "dataBuildToolJobId": "d6efb97b-a29f-8f34-4ac3-33fa713532f1",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "threads": 4
+        },
+        "externalReferences": {
+          "connection": "9a93eada-f8f3-4bd7-9cdf-95f10e7fef71"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "dbt job",
+        "dependsOn": [
+          {
+            "activity": "Copy job",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "PBISemanticModelRefresh",
+        "typeProperties": {
+          "method": "POST",
+          "groupId": "d78b3d1f-b3fd-42be-b77d-b6380a1c7c6b",
+          "datasetId": "9464ee5c-11a8-46a5-b4bb-28e051b1315d",
+          "commitMode": "Transactional",
+          "objects": [
+            {
+              "table": "dim_employees_snapshot"
+            },
+            {
+              "table": "fact_employee_ratings"
+            },
+            {
+              "table": "fact_employee_satisfactions"
+            },
+            {
+              "table": "dim_rating_levels"
+            },
+            {
+              "table": "dim_satisfaction_levels"
+            },
+            {
+              "table": "_measures"
+            },
+            {
+              "table": "dim_date"
+            }
+          ],
+          "waitOnCompletion": true,
+          "operationType": "SemanticModelRefresh"
+        },
+        "externalReferences": {
+          "connection": "17389259-c6b0-4be1-a138-2b82806bfb7b"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Semantic model - Direct Lake on OneLake",
+        "dependsOn": [
+          {
+            "activity": "dbt job",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "PBISemanticModelRefresh",
+        "typeProperties": {
+          "method": "POST",
+          "groupId": "d78b3d1f-b3fd-42be-b77d-b6380a1c7c6b",
+          "datasetId": "4a2593b7-350e-4a39-bab8-ef1fefd0e92d",
+          "commitMode": "Transactional",
+          "objects": [
+            {
+              "table": "dim_satisfaction_levels"
+            },
+            {
+              "table": "dim_rating_levels"
+            },
+            {
+              "table": "dim_date"
+            },
+            {
+              "table": "fact_employee_satisfactions"
+            },
+            {
+              "table": "fact_employee_ratings"
+            },
+            {
+              "table": "dim_employees_snapshot"
+            },
+            {
+              "table": "_measures"
+            }
+          ],
+          "waitOnCompletion": true,
+          "operationType": "SemanticModelRefresh"
+        },
+        "externalReferences": {
+          "connection": "17389259-c6b0-4be1-a138-2b82806bfb7b"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Semantic model - Direct Lake on SQL",
+        "dependsOn": [
+          {
+            "activity": "dbt job",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

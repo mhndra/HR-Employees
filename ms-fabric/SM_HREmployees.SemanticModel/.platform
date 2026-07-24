@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "SM_HREmployees"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "51b1315d-28e0-b4bb-46a5-11a89464ee5c"
+  }
+}

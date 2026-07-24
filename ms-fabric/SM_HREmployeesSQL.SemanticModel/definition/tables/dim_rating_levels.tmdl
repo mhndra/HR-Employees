@@ -1,0 +1,55 @@
+table dim_rating_levels
+	lineageTag: 70027e4f-5835-483d-af40-c44b1deb13dc
+	sourceLineageTag: [gold].[dim_rating_levels]
+
+	column 'Rating Level Key'
+		dataType: string
+		sourceProviderType: varchar(400)
+		lineageTag: ddd313f9-5ab2-42a4-8e3a-c363e447e9f1
+		sourceLineageTag: Rating Level Key
+		summarizeBy: none
+		sourceColumn: Rating Level Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Rating Level ID'
+		dataType: int64
+		formatString: 0
+		sourceProviderType: smallint
+		lineageTag: f3f6cb47-41fb-461b-a3a0-62fb8db92f34
+		sourceLineageTag: Rating Level ID
+		summarizeBy: none
+		sourceColumn: Rating Level ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Rating Level Name'
+		dataType: string
+		sourceProviderType: varchar(20)
+		lineageTag: 09096caf-2c64-4751-b85d-8c7fb0422b04
+		sourceLineageTag: Rating Level Name
+		summarizeBy: none
+		sourceColumn: Rating Level Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Loaded at (UTC)'
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 48bd6abc-a2a1-4037-a779-6571b0b8dc04
+		sourceLineageTag: Loaded at (UTC)
+		summarizeBy: none
+		sourceColumn: Loaded at (UTC)
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_rating_levels = entity
+		mode: directLake
+		source
+			entityName: dim_rating_levels
+			schemaName: gold
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+
