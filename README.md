@@ -10,117 +10,147 @@ Agar mencapai tujuan tersebut, maka tindakan selanjutnya adalah pengumpulan data
 
 ![alt text](images/data_pipeline.png)
 
-Setelah melakukan pengumpulan data, maka data tersebut terlebih dahulu diproses menjadi data terstruktur yang masih mentah dalam bentuk tabel. Data tersebut tersimpan dan dikelola di Snowflake. Lebih lanjut, tabel-tabel ini tersimpan dalam skema PUBLIC di database HR_EMPLOYEES. Berikut ini informasi mengenai data yang telah diproses menjadi data terstruktur (tabel) yang masih mentah.
+Setelah melakukan pengumpulan data, maka data tersebut terlebih dahulu diproses menjadi data terstruktur yang masih mentah dalam bentuk tabel. Data tersebut tersimpan dan dikelola di Microsoft Fabric. Lebih lanjut, tabel-tabel ini tersimpan dalam skema [bronze] di LH_HREmployees lakehouse. Berikut ini informasi mengenai data yang telah diproses menjadi data terstruktur (tabel) yang masih mentah.
 
-| Nama data (tabel)     | Pemilik       | Sumber data   | Asal format data  | Ukuran    | Catatan                                                   |
-|-----------------------|---------------|---------------|-------------------|-----------|-----------------------------------------------------------|
-| EMPLOYEES             | Perusahaan    | AWS S3 bucket | CSV file format   | ± 224KB   | Data karyawan tercatat berdasarkan tanggal direkrut       |
-| EDUCATION_LEVELS      | Perusahaan    | AWS S3 bucket | CSV file format   | ± 117B    | Daftar jenjang pendidikan terakhir karyawan               |
-| PERFORMANCE_RATINGS   | Perusahaan    | AWS S3 bucket | CSV file format   | ± 286KB   | Data peninjauan penilaian performa dan kepuasan karyawan  |
-| RATING_LEVELS         | Perusahaan    | AWS S3 bucket | CSV file format   | ± 125B    | Daftar tingkat pengkategorian penilaian performa karyawan |
-| SATISFACTION_LEVELS   | Perusahaan    | AWS S3 bucket | CSV file format   | ± 115B    | Daftar tingkat pengkategorian penilaian kepuasan karyawan |
+| Nama data (tabel)                          | Pemilik       | Sumber data       | Asal format data  | Ukuran    | Catatan                                                   |
+|--------------------------------------------|---------------|-------------------|-------------------|-----------|-----------------------------------------------------------|
+| LH_HREmployees.bronze.employee             | Perusahaan    | Penyimpanan lokal | CSV file format   | ± 224KB   | Data karyawan tercatat berdasarkan tanggal direkrut       |
+| LH_HREmployees.bronze.education_level      | Perusahaan    | Penyimpanan lokal | CSV file format   | ± 117B    | Daftar jenjang pendidikan terakhir karyawan               |
+| LH_HREmployees.bronze.performance_rating   | Perusahaan    | Penyimpanan lokal | CSV file format   | ± 286KB   | Data peninjauan penilaian performa dan kepuasan karyawan  |
+| LH_HREmployees.bronze.rating_level         | Perusahaan    | Penyimpanan lokal | CSV file format   | ± 125B    | Daftar tingkat pengkategorian penilaian performa karyawan |
+| LH_HREmployees.bronze.satisfaction_level   | Perusahaan    | Penyimpanan lokal | CSV file format   | ± 115B    | Daftar tingkat pengkategorian penilaian kepuasan karyawan |
 
-Selanjutnya, data ditransformasikan menjadi data yang siap digunakan untuk analisis lebih lanjut, yaitu visualisasi dan analitik. Proses transformasi menggunakan dimensional modeling - star schema, serta diimplementasikan dan didokumentasikan dengan menggunakan dbt melalui tahapan: 1) staging; 2) intermediate; 3) marts. Setiap melewati tahapan dilakukan testing, seperti missing values, accepted values, accepted range, dan relationships. Hasil akhir dari transformasi data, yaitu di tahap marts, akan disimpan dalam skema PROD_MARTS di database HR_EMPLOYEES. Hasil akhir transformasi data inilah yang akan digunakan untuk analisis lebih lanjut.
+Selanjutnya, data ditransformasikan menjadi data yang siap digunakan untuk analisis lebih lanjut, yaitu visualisasi dan analitik. Proses transformasi menggunakan dimensional modeling - star schema, serta diimplementasikan dan didokumentasikan dengan menggunakan dbt melalui tahapan: 1) silver - staging; 2) silver - intermediate; 3) gold. Setiap melewati tahapan dilakukan testing, seperti missing values, accepted values, accepted range, dan relationships. Hasil akhir dari transformasi data, yaitu di tahap gold, akan disimpan dalam skema [gold] di WH_HREmployees warehouse. Hasil akhir transformasi data inilah yang akan digunakan untuk analisis lebih lanjut.
 
 ![alt text](images/star_schema_diagram.png)
 
-Eksplorasi data juga dilakukan untuk menambah pemahaman terkait informasi data yang telah dikumpulkan. Explorasi data yang telah dilakukan, dijelaskan lebih lanjut pada file berikut → [03_exploratory_data_analysis.ipynb](./notebooks/03_exploratory_data_analysis.ipynb). Namun, informasi mengenai struktur data yang akan digunakan analisis, disebutkan lebih lanjut di bawah ini:
+Informasi mengenai struktur data yang akan digunakan analisis, disebutkan lebih lanjut di bawah ini:
 
-### 02-1-1 Tabel DIM_EMPLOYEES_SNAPSHOT
+### 02-1 Tabel dim_date
 - Kolom dan tipe data
 
-| Nama kolom                                | Tipe data         | Pengelompokkan tipe data  |
-|-------------------------------------------|-------------------|---------------------------|
-| EMPLOYEE_KEY                              | VARCHAR(9)        | Primary key               |
-| FIRST_NAME                                | VARCHAR(15)       | Categorical data          |
-| LAST_NAME                                 | VARCHAR(30)       | Categorical data          |
-| GENDER                                    | VARCHAR(20)       | Categorical data          |
-| ETHNICITY                                 | VARCHAR(35)       | Categorical data          |
-| MARITAL_STATUS                            | VARCHAR(10)       | Categorical data          |
-| AGE                                       | NUMBER(2,0)       | Categorical data          |
-| STATE                                     | VARCHAR(5)        | Categorical data          |
-| EDUCATION_LEVEL                           | VARCHAR(25)       | Categorical data          |
-| EDUCATION_FIELD                           | VARCHAR(20)       | Categorical data          |
-| JOB_ROLE                                  | VARCHAR(25)       | Categorical data          |
-| STOCK_OPTION_LEVEL                        | NUMBER(1,0)       | Categorical data          |
-| DEPARTMENT                                | VARCHAR(20)       | Categorical data          |
-| BUSINESS_TRAVEL                           | VARCHAR(20)       | Categorical data          |
-| HIRE_DATE                                 | DATE              | Date and timestamp data   |
-| DISTANCE_FROM_HOME_KM_BY_EMPLOYEE         | NUMBER(3,0)       | Categorical data          |
-| SALARY_BY_EMPLOYEE                        | NUMBER(6,0)       | Categorical data          |
-| YEARS_AT_COMPANY_BY_EMPLOYEE              | NUMBER(2,0)       | Categorical data          |
-| YEARS_IN_MOST_RECENT_ROLE_BY_EMPLOYEE     | NUMBER(2,0)       | Categorical data          |
-| YEARS_SINCE_LAST_PROMOTION_BY_EMPLOYEE    | NUMBER(2,0)       | Categorical data          |
-| YEARS_WITH_CURRENT_MANAGER_BY_EMPLOYEE    | NUMBER(2,0)       | Categorical data          |
-| IS_OVERTIME                               | VARCHAR(3)        | Categorical data          |
-| IS_ATTRITION                              | VARCHAR(3)        | Categorical data          |
-| DBT_SCD_ID                                | VARCHAR(32)       | SCD Type 2 information    |
-| DBT_UPDATED_AT                            | TIMESTAMP_NTZ(9)  | SCD Type 2 information    |
-| DBT_VALID_FROM                            | TIMESTAMP_NTZ(9)  | SCD Type 2 information    |
-| DBT_VALID_TO                              | TIMESTAMP_NTZ(9)  | SCD Type 2 information    |
+| Nama kolom    | Tipe data     | Pengelompokkan tipe data              |
+|---------------|---------------|---------------------------------------|
+| Date          | DATE          | Date data/Primary key                 |
+| Day           | INT           | Continuous data/Dimension attribute   |
+| Month         | VARCHAR(10)   | Categorical data/Dimension attribute  |
+| Quarter       | VARCHAR(5)    | Categorical data/Dimension attribute  |
+| Year          | INT           | Continuous data/Dimension attribute   |
 
-### 02-2 Tabel DIM_RATING_LEVELS
+### 02-2 Tabel dim_employees_snapshot
 - Kolom dan tipe data
 
-| Nama kolom        | Tipe data     | Pengelompokkan tipe data  |
-|-------------------|---------------|---------------------------|
-| RATING_LEVEL_KEY  | NUMBER(1,0)   | Primary key               |
-| RATING_LEVEL_NAME | VARCHAR(20)   | Categorical data          |
-
-### 02-3 Tabel DIM_SATISFACTION_LEVELS
-- Kolom dan tipe data
-
-| Nama kolom                | Tipe data     | Pengelompokkan tipe data  |
-|---------------------------|---------------|---------------------------|
-| SATISFACTION_LEVEL_KEY    | NUMBER(1,0)   | Primary key               |
-| SATISFACTION_LEVEL_NAME   | VARCHAR(20)   | Categorical data          |
-
-### 02-4 Tabel FCT_EMPLOYEE_RATINGS
-- Kolom dan tipe data
-
-| Nama kolom                            | Tipe data     | Pengelompokkan tipe data      |
-|---------------------------------------|---------------|-------------------------------|
-| RATING_KEY                            | VARCHAR(6)    | Primary key                   |
-| EMPLOYEE_KEY                          | VARCHAR(9)    | Foreign key/categorical data  |
-| REVIEW_DATE                           | DATE          | Date and timestamp data       |
-| TRAINING_OPPORTUNITIES_WITHIN_YEAR    | NUMBER(1,0)   | Continuous data               |
-| TRAINING_OPPORTUNITIES_TAKEN          | NUMBER(1,0)   | Continuous data               |
-| SELF_RATING_LEVEL                     | NUMBER(1,0)   | Foreign key/continuous data   |
-| MANAGER_RATING_LEVEL                  | NUMBER(1,0)   | Foreign key/continuous data   |
+| Nama kolom                            | Tipe data     | Pengelompokkan tipe data                      |
+|---------------------------------------|---------------|-----------------------------------------------|
+| Employee Key                          | VARCHAR(400)  | Surrogate key                                 |
+| Employee ID                           | VARCHAR(9)    | Categorical data/Natural key                  |
+| Full Name                             | VARCHAR(15)   | Categorical data/Dimension attribute          |
+| Gender                                | VARCHAR(20)   | Categorical data/Dimension attribute          |
+| Ethnicity                             | VARCHAR(35)   | Categorical data/Dimension attribute          |
+| Marital Status                        | VARCHAR(10)   | Categorical data/Dimension attribute          |
+| Age                                   | SMALLINT      | Continuous data/Dimension attribute           |
+| Age Bin                               | VARCHAR(5)    | Categorical data/Dimension attribute          |
+| Age Bin Sorting                       | SMALLINT      | Categorical data/Dimension attribute          |
+| State                                 | VARCHAR(5)    | Categorical data/Dimension attribute          |
+| Education Level                       | VARCHAR(25)   | Categorical data/Dimension attribute          |
+| Education Field                       | VARCHAR(20)   | Categorical data/Dimension attribute          |
+| Job Role                              | VARCHAR(25)   | Categorical data/Dimension attribute          |
+| Stock Option Level                    | SMALLINT      | Continuous data/Dimension attribute           |
+| Department                            | VARCHAR(20)   | Categorical data/Dimension attribute          |
+| Business Travel                       | VARCHAR(20)   | Categorical data/Dimension attribute          |
+| Hire Date                             | DATE          | Date data/Dimension attribute                 |
+| Distance from Employee Home (km)      | SMALLINT      | Continuous data/Dimension attribute           |
+| Employee Salary                       | INT           | Continuous data/Dimension attribute           |
+| Employee at Company (year)            | SMALLINT      | Continuous data/Dimension attribute           |
+| Employee in Most Recent Role (year)   | SMALLINT      | Continuous data/Dimension attribute           |
+| Employee Since Last Promotion (year)  | SMALLINT      | Continuous data/Dimension attribute           |
+| Employee with CUrrent Manager (year)  | SMALLINT      | Continuous data/Dimension attribute           |
+| Is Overtime                           | VARCHAR(3)    | Categorical data/Dimension attribute          |
+| Is Attrition                          | VARCHAR(3)    | Categorical data/Dimension attribute          |
+| Loaded at (UTC)                       | DATETIME2(0)  | Date and timestamp data                       |
+| dbt_scd_id                            | VARCHAR(32)   | SCD Type 2 information                        |
+| dbt_updated_at                        | DATETIME2(6)  | SCD Type 2 information                        |
+| dbt_valid_from                        | DATETIME2(6)  | SCD Type 2 information                        |
+| dbt_valid_to                          | DATETIME2(6)  | SCD Type 2 information                        |
 
 - Kolom referensi
 
-| Nama kolom referensi  | Tujuan kolom      | Tujuan tabel              |
-|-----------------------|-------------------|---------------------------|
-| EMPLOYEE_KEY          | EMPLOYEE_KEY      | DIM_EMPLOYEES_SNAPSHOT    |
-| SELF_RATING_LEVEL     | RATING_LEVEL_KEY  | DIM_RATING_LEVELS         |
-| MANAGER_RATING_LEVEL  | RATING_LEVEL_KEY  | DIM_RATING_LEVELS         |
+| Nama kolom referensi  | Tujuan kolom  | Tujuan tabel  |
+|-----------------------|---------------|---------------|
+| Hire Date             | Date          | dim_date      |
 
-### 02-5 Tabel FCT_EMPLOYEE_SATISFACTIONS
+### 02-3 Tabel dim_rating_levels
 - Kolom dan tipe data
 
-| Nama kolom                            | Tipe data     | Pengelompokkan tipe data      |
-|---------------------------------------|---------------|-------------------------------|
-| SATISFACTION_KEY                      | VARCHAR(6)    | Primary key                   |
-| EMPLOYEE_KEY                          | VARCHAR(9)    | Foreign key/categorical data  |
-| REVIEW_DATE                           | DATE          | Date and timestamp data       |
-| ENVIRONMENT_SATISFACTION_LEVEL        | NUMBER(1,0)   | Foreign key/continuous data   |
-| JOB_SATISFACTION_LEVEL                | NUMBER(1,0)   | Foreign key/continuous data   |
-| RELATIONSHIP_SATISFACTION_LEVEL       | NUMBER(1,0)   | Foreign key/continuous data   |
-| WORK_LIFE_BALANCE_SATISFACTION_LEVEL  | NUMBER(1,0)   | Foreign key/continuous data   |
+| Nama kolom        | Tipe data     | Pengelompokkan tipe data              |
+|-------------------|---------------|---------------------------------------|
+| Rating Level Key  | VARCHAR(400)  | Surrogate key                         |
+| Rating Level ID   | SMALLINT      | Continuous data/Natural key           |
+| Rating Level Name | VARCHAR(20)   | Categorical data/Dimension attribute  |
+| Loaded at (UTC)   | DATETIME2(0)  | Date and timestamp data               |
+
+### 02-4 Tabel dim_satisfaction_levels
+- Kolom dan tipe data
+
+| Nama kolom                | Tipe data     | Pengelompokkan tipe data              |
+|---------------------------|---------------|---------------------------------------|
+| Satisfaction Level Key    | VARCHAR(400)  | Surrogate key                         |
+| Satisfaction Level ID     | NUMBER(1,0)   | Continuous data/Natural key           |
+| Satisfaction Level Name   | VARCHAR(20)   | Categorical data/Dimension attribute  |
+| Loaded at (UTC)           | DATETIME2(0)  | Date and timestamp data               |
+
+### 02-5 Tabel fact_employee_ratings
+- Kolom dan tipe data
+
+| Nama kolom                            | Tipe data     | Pengelompokkan tipe data  |
+|---------------------------------------|---------------|---------------------------|
+| Employee Rating Key                   | VARCHAR(400)  | Surrogate key             |
+| Employee Key                          | VARCHAR(400)  | Foreign key               |
+| Self Rating Level Key                 | VARCHAR(400)  | Foreign key               |
+| Manager Rating Level Key              | VARCHAR(400)  | Foreign key               |
+| Performance ID                        | VARCHAR(6)    | Degenerate dimension      |
+| Review Date                           | DATE          | Date data/Dimension       |
+| Training Opportunities within Year    | SMALLINT      | Continuous data/Measure   |
+| Training Opportunities Taken          | SMALLINT      | Continuous data/Measure   |
+| Loaded at (UTC)                       | DATETIME2(0)  | Date and timestamp data   |
 
 - Kolom referensi
 
-| Nama kolom referensi                  | Tujuan kolom              | Tujuan tabel              |
-|---------------------------------------|---------------------------|---------------------------|
-| EMPLOYEE_KEY                          | EMPLOYEE_KEY              | DIM_EMPLOYEES_SNAPSHOT    |
-| ENVIRONMENT_SATISFACTION_LEVEL        | SATISFACTION_LEVEL_KEY    | DIM_SATISFACTION_LEVELS   |
-| JOB_SATISFACTION_LEVEL                | SATISFACTION_LEVEL_KEY    | DIM_SATISFACTION_LEVELS   |
-| RELATIONSHIP_SATISFACTION_LEVEL       | SATISFACTION_LEVEL_KEY    | DIM_SATISFACTION_LEVELS   |
-| WORK_LIFE_BALANCE_SATISFACTION_LEVEL  | SATISFACTION_LEVEL_KEY    | DIM_SATISFACTION_LEVELS   |
+| Nama kolom referensi      | Tujuan kolom      | Tujuan tabel              |
+|---------------------------|-------------------|---------------------------|
+| Employee Key              | Employee Key      | dim_employees_snapshot    |
+| Self Rating Level Key     | Rating Level Key  | dim_rating_levels         |
+| Manager Rating Level Key  | Rating Level Key  | dim_rating_levels         |
+| Review Date               | Date              | dim_date                  |
+
+### 02-6 Tabel fact_employee_satisfactions
+- Kolom dan tipe data
+
+| Nama kolom                                | Tipe data     | Pengelompokkan tipe data  |
+|-------------------------------------------|---------------|---------------------------|
+| Employee Satisfaction Key                 | VARCHAR(400)  | Surrogate key             |
+| Employee Key                              | VARCHAR(400)  | Foreign key               |
+| Environment Satisfaction Level Key        | VARCHAR(400)  | Foreign key               |
+| Job Satisfaction Level Key                | VARCHAR(400)  | Foreign key               |
+| Relationship Satisfaction Level Key       | VARCHAR(400)  | Foreign key               |
+| Work Life Balance Satisfaction Level key  | VARCHAR(400)  | Foreign key               |
+| Performance ID                            | VARCHAR(6)    | Degenerate dimension      |
+| Review Date                               | DATE          | Date data/Dimenstion      |
+| Loaded at (UTC)                           | DATETIME2(0)  | Date and timestamp data   |
+
+- Kolom referensi
+
+| Nama kolom referensi                      | Tujuan kolom              | Tujuan tabel              |
+|-------------------------------------------|---------------------------|---------------------------|
+| Employee Key                              | Employee Key              | dim_employees_snapshot    |
+| Environment Satisfaction Level Key        | Satisfaction Level key    | dim_satisfaction_levels   |
+| Job Satisfaction Level Key                | Satisfaction Level key    | dim_satisfaction_levels   |
+| Relationship Satisfaction Level Key       | Satisfaction Level key    | dim_satisfaction_levels   |
+| Work Life Balance Satisfaction Level key  | Satisfaction Level key    | dim_satisfaction_levels   |
+| Review Date                               | Date                      | dim_date                  |
 
 ## 03 Visualizing Data
-Visualisasi data berupa pembuatan dashboard HR Analytics menggunakan Power BI. Dashboard dibagi menjadi empat halaman. Setiap halaman mewakili analisis faktor-faktor yang mempengaruhi besarnya attrition rate. Empat halaman tersebut adalah sebagai berikut:
+Visualisasi data berupa pembuatan dashboard HR Analytics menggunakan Microsoft Fabric Report. Dashboard dibagi menjadi empat halaman. Setiap halaman mewakili analisis faktor-faktor yang mempengaruhi besarnya attrition rate. Empat halaman tersebut adalah sebagai berikut:
 
 ### 03-1 Halaman 1 - Overview
 Halaman ini menganalisis secara umum perkembangan jumlah karyawan sepanjang tahun 2012 hingga 2022. Selain itu, menganalisis jumlah karyawan yang masih aktif dan tidak aktif, besar attrition rate perusahaan, serta jumlah karyawan yang masih aktif di setiap departemen maupun posisi pekerjaan (job role).
