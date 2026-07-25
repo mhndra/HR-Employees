@@ -8,7 +8,7 @@ Maka dari itu, tim analis bersama departemen Human Resources diminta membuat das
 ## 02 Collecting Data
 Agar mencapai tujuan tersebut, maka tindakan selanjutnya adalah pengumpulan data. Pengumpulan data mempertimbangkan data apa saja yang akan digunakan untuk mengukur penilaian performa dan kepuasan karyawan, serta mengetahui faktor-faktor besarnya attrition rate perusahaan. Data tersebut terdiri dari data diri karyawan, data pekerjaan karyawan, serta data penilaian performa dan kepuasan karyawan. Kumpulan data ini telah dimiliki oleh perusahaan. Oleh karena itu, semua pengumpulan data yang dilakukan bersumber dari perusahaan.
 
-![alt text](<notebooks/images/data_pipeline.png>)
+![alt text](images/data_pipeline.png>)
 
 Setelah melakukan pengumpulan data, maka data tersebut terlebih dahulu diproses menjadi data terstruktur yang masih mentah dalam bentuk tabel. Data tersebut tersimpan dan dikelola di Snowflake. Lebih lanjut, tabel-tabel ini tersimpan dalam skema PUBLIC di database HR_EMPLOYEES. Berikut ini informasi mengenai data yang telah diproses menjadi data terstruktur (tabel) yang masih mentah.
 
@@ -22,7 +22,7 @@ Setelah melakukan pengumpulan data, maka data tersebut terlebih dahulu diproses 
 
 Selanjutnya, data ditransformasikan menjadi data yang siap digunakan untuk analisis lebih lanjut, yaitu visualisasi dan analitik. Proses transformasi menggunakan dimensional modeling - star schema, serta diimplementasikan dan didokumentasikan dengan menggunakan dbt melalui tahapan: 1) staging; 2) intermediate; 3) marts. Setiap melewati tahapan dilakukan testing, seperti missing values, accepted values, accepted range, dan relationships. Hasil akhir dari transformasi data, yaitu di tahap marts, akan disimpan dalam skema PROD_MARTS di database HR_EMPLOYEES. Hasil akhir transformasi data inilah yang akan digunakan untuk analisis lebih lanjut.
 
-![alt text](notebooks/images/dbt_dag.png)
+![alt text](images/star_schema_diagram.png)
 
 Eksplorasi data juga dilakukan untuk menambah pemahaman terkait informasi data yang telah dikumpulkan. Explorasi data yang telah dilakukan, dijelaskan lebih lanjut pada file berikut → [03_exploratory_data_analysis.ipynb](./notebooks/03_exploratory_data_analysis.ipynb). Namun, informasi mengenai struktur data yang akan digunakan analisis, disebutkan lebih lanjut di bawah ini:
 
@@ -125,7 +125,7 @@ Visualisasi data berupa pembuatan dashboard HR Analytics menggunakan Power BI. D
 ### 03-1 Halaman 1 - Overview
 Halaman ini menganalisis secara umum perkembangan jumlah karyawan sepanjang tahun 2012 hingga 2022. Selain itu, menganalisis jumlah karyawan yang masih aktif dan tidak aktif, besar attrition rate perusahaan, serta jumlah karyawan yang masih aktif di setiap departemen maupun posisi pekerjaan (job role).
 
-![alt text](notebooks/images/overview.png)
+![alt text](images/overview.png)
 
 Halaman ini tidak memiliki filter yang diterapkan. Namun, terdapat chart dengan menggunakan metode drill down dapat melakukan filtering berdasarkan drill down Department → Job Role. Filter yang dimaksud adalah sebagai berikut:
 - Filter dan/atau Chart:
@@ -144,7 +144,7 @@ Adapun metrik berupa card maupun chart untuk menvisualisasikan analisis yang dap
 ### 03-2 Halaman 2 - Demographics
 Halaman ini menganalisis seputar demografi karyawan, seperti umur, jenis kelamin, status pernikahan, dan etnis selama tahun 2012 hingga 2022. Metrik yang diukur berupa jumlah karyawan dan rata-rata gaji karyawan. Selain itu, terdapat analisis korelasi antara kedua metrik tersebut berdasarkan etnis.
 
-![alt text](notebooks/images/demographics.png)
+![alt text](images/demographics.png)
 
 Halaman ini tidak menerapkan filter untuk visualisasi data. Visualisasi data untuk analisis demografi karyawan dalam halaman ini berupa card, chart, maupun plot. Berikut card, chart, maupun plot yang menjadi metrik di halaman ini, yaitu sebagai berikut:
 - Card:
@@ -160,7 +160,7 @@ Halaman ini tidak menerapkan filter untuk visualisasi data. Visualisasi data unt
 ### 03-3 Halaman 3 - Performance Tracker
 Halaman ini menganalisis perubahan performa secara umum maupun masing-masing karyawan berdasarkan penilaian performa dan kepuasan karyawan setiap kali peninjauan penilaian dilakukan. Analisis meliputi, tanggal karyawan direkrut, tanggal peninjauan terakhir, tanggal peninjauan selanjutnya, penilaian kepuasan karyawan, dan penilaian performa karyawan. Penilaian karyawan diberi nilai dalam rentang nilai 1 sampai 5 dengan masing-masing kategori di setiap tingkat nilainya.
 
-![alt text](notebooks/images/performance_tracker.png)
+![alt text](images/performance_tracker.png)
 
 Halaman ini memiliki filter, berupa pilihan nama masing-masing karyawan dan secara umum/semua karyawan. Adapun card dan chart yang digunakan untuk menvisualisasikan analisis perubahan performa karyawan. Card dan chart yang dimaksud adalah sebagai berikut:
 - Filter:
@@ -176,7 +176,7 @@ Halaman ini memiliki filter, berupa pilihan nama masing-masing karyawan dan seca
 ### 03-4 Halaman 4 - Attrition
 Halaman ini menganalisis attrion rate perusahaan berdasarkan perkembangannya, departemen, posisi pekerjaan, pekerjaan dilakukan overtime atau tidak, dan lama karyawan bekerja di perusahaan. Selain itu, menganalisis terhadap korelasi antara attrition rate dengan jumlah karyawan berdasarkan frekuensi perjalanan dinas yang dilakukan karyawan.
 
-![alt text](notebooks/images/attrition.png)
+![alt text](images/attrition.png)
 
 Halaman ini tidak terdapat filter yang diterapkan. Visualisasi data untuk analisis berupa chart dan plot. Berikut chart dan plot yang digunakan untuk analisis besarnya attrition rate perusahaan, yaitu sebagai berikut:
 - Chart:
