@@ -10,7 +10,7 @@ Agar mencapai tujuan tersebut, maka tindakan selanjutnya adalah pengumpulan data
 
 ![alt text](images/data_pipeline.png)
 
-Setelah melakukan pengumpulan data, maka data tersebut terlebih dahulu diproses menjadi data terstruktur yang masih mentah dalam bentuk tabel. Data tersebut tersimpan dan dikelola di Microsoft Fabric. Lebih lanjut, tabel-tabel ini tersimpan dalam skema [bronze] di LH_HREmployees lakehouse. Berikut ini informasi mengenai data yang telah diproses menjadi data terstruktur (tabel) yang masih mentah.
+Setelah melakukan pengumpulan data, maka data tersebut terlebih dahulu diproses menjadi data terstruktur yang masih mentah dalam bentuk tabel. Data tersebut tersimpan dan dikelola di Microsoft Fabric. Lebih lanjut, tabel-tabel ini tersimpan dalam skema bronze di LH_HREmployees lakehouse. Berikut ini informasi mengenai data yang telah diproses menjadi data terstruktur (tabel) yang masih mentah.
 
 | Nama data (tabel)                          | Pemilik       | Sumber data       | Asal format data  | Ukuran    | Catatan                                                   |
 |--------------------------------------------|---------------|-------------------|-------------------|-----------|-----------------------------------------------------------|
@@ -20,7 +20,7 @@ Setelah melakukan pengumpulan data, maka data tersebut terlebih dahulu diproses 
 | LH_HREmployees.bronze.rating_level         | Perusahaan    | Penyimpanan lokal | CSV file format   | ± 125B    | Daftar tingkat pengkategorian penilaian performa karyawan |
 | LH_HREmployees.bronze.satisfaction_level   | Perusahaan    | Penyimpanan lokal | CSV file format   | ± 115B    | Daftar tingkat pengkategorian penilaian kepuasan karyawan |
 
-Selanjutnya, data ditransformasikan menjadi data yang siap digunakan untuk analisis lebih lanjut, yaitu visualisasi dan analitik. Proses transformasi menggunakan dimensional modeling - star schema, serta diimplementasikan dan didokumentasikan dengan menggunakan dbt melalui tahapan: 1) silver - staging; 2) silver - intermediate; 3) gold. Setiap melewati tahapan dilakukan testing, seperti missing values, accepted values, accepted range, dan relationships. Hasil akhir dari transformasi data, yaitu di tahap gold, akan disimpan dalam skema [gold] di WH_HREmployees warehouse. Hasil akhir transformasi data inilah yang akan digunakan untuk analisis lebih lanjut.
+Selanjutnya, data ditransformasikan menjadi data yang siap digunakan untuk analisis lebih lanjut, yaitu visualisasi dan analitik. Proses transformasi menggunakan dimensional modeling - star schema, serta diimplementasikan dan didokumentasikan dengan menggunakan dbt melalui tahapan: 1) silver - staging; 2) silver - intermediate; 3) gold. Setiap melewati tahapan dilakukan testing, seperti missing values, accepted values, accepted range, dan relationships. Hasil akhir dari transformasi data, yaitu di tahap gold, akan disimpan dalam skema gold di WH_HREmployees warehouse. Hasil akhir transformasi data inilah yang akan digunakan untuk analisis lebih lanjut.
 
 ![alt text](images/star_schema_diagram.png)
 
