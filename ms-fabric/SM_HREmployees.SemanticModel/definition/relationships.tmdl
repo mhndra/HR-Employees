@@ -13,40 +13,6 @@ relationship cd2afbe3-ffa7-c3b4-156b-97be01be842e
 	fromColumn: dim_employees_snapshot.'Hire Date'
 	toColumn: dim_date.Date
 
-relationship ef5b706a-0f56-cf57-19f8-e24279622778
-	relyOnReferentialIntegrity
-	fromColumn: fact_employee_satisfactions.'Environment Satisfaction Level'
-	toColumn: dim_satisfaction_levels.'Satisfaction Level ID'
-
-relationship e6143b76-e62e-f057-6ac1-439896fc92ce
-	isActive: false
-	relyOnReferentialIntegrity
-	fromColumn: fact_employee_satisfactions.'Job Satisfaction Level'
-	toColumn: dim_satisfaction_levels.'Satisfaction Level ID'
-
-relationship 6f5c3111-79d3-08a3-7628-6d1e72142fcd
-	isActive: false
-	relyOnReferentialIntegrity
-	fromColumn: fact_employee_satisfactions.'Relationship Satisfaction Level'
-	toColumn: dim_satisfaction_levels.'Satisfaction Level ID'
-
-relationship c3a98c91-cc3f-32c5-af2e-4946c967ca4f
-	isActive: false
-	relyOnReferentialIntegrity
-	fromColumn: fact_employee_satisfactions.'Work Life Balance Satisfaction Level'
-	toColumn: dim_satisfaction_levels.'Satisfaction Level ID'
-
-relationship f0bd30a8-d8e4-3665-36f6-8b7d5042bfae
-	relyOnReferentialIntegrity
-	fromColumn: fact_employee_ratings.'Manager Rating Level'
-	toColumn: dim_rating_levels.'Rating Level ID'
-
-relationship 43cb23db-a304-2c3e-d1cc-cafc3213e2a7
-	isActive: false
-	relyOnReferentialIntegrity
-	fromColumn: fact_employee_ratings.'Self Rating Level'
-	toColumn: dim_rating_levels.'Rating Level ID'
-
 relationship 5df751fe-232a-1b3e-90fc-281add3f8dda
 	isActive: false
 	relyOnReferentialIntegrity
@@ -58,4 +24,38 @@ relationship 37aa41cd-5418-9655-a818-bbc8311af5ae
 	relyOnReferentialIntegrity
 	fromColumn: fact_employee_ratings.'Review Date'
 	toColumn: dim_date.Date
+
+relationship aa045ce7-ef54-5ecc-a1df-6695545defbb
+	relyOnReferentialIntegrity
+	fromColumn: fact_employee_ratings.'Manager Rating Level Key'
+	toColumn: dim_rating_levels.'Rating Level Key'
+
+relationship 98d9cdb3-8e65-79ec-8f17-96d9718e2bc2
+	isActive: false
+	relyOnReferentialIntegrity
+	fromColumn: fact_employee_ratings.'Self Rating Level Key'
+	toColumn: dim_rating_levels.'Rating Level Key'
+
+relationship b439382e-8139-120a-d2a9-087c858ea02b
+	relyOnReferentialIntegrity
+	fromColumn: fact_employee_satisfactions.'Environment Satisfaction Level Key'
+	toColumn: dim_satisfaction_levels.'Satisfaction Level Key'
+
+relationship c0b88320-6298-0f5d-076c-318158c7f1bd
+	isActive: false
+	relyOnReferentialIntegrity
+	fromColumn: fact_employee_satisfactions.'Job Satisfaction Level Key'
+	toColumn: dim_satisfaction_levels.'Satisfaction Level Key'
+
+relationship 06590814-f05e-f509-0417-ba5b8bd47340
+	isActive: false
+	relyOnReferentialIntegrity
+	fromColumn: fact_employee_satisfactions.'Relationship Satisfaction Level Key'
+	toColumn: dim_satisfaction_levels.'Satisfaction Level Key'
+
+relationship 302c553c-4772-b1a8-0f6f-8cf521bd8f52
+	isActive: false
+	relyOnReferentialIntegrity
+	fromColumn: fact_employee_satisfactions.'Work Life Balance Satisfaction Level Key'
+	toColumn: dim_satisfaction_levels.'Satisfaction Level Key'
 

@@ -29,15 +29,6 @@ table fact_employee_satisfactions
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'Employee ID'
-		dataType: string
-		lineageTag: e4db3cc5-9713-4752-bbbd-22cb10d83af2
-		sourceLineageTag: Employee ID
-		summarizeBy: none
-		sourceColumn: Employee ID
-
-		annotation SummarizationSetBy = Automatic
-
 	column 'Review Date'
 		dataType: dateTime
 		formatString: General Date
@@ -58,53 +49,41 @@ table fact_employee_satisfactions
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'Environment Satisfaction Level'
-		dataType: int64
-		formatString: 0
-		lineageTag: 8e7c60bd-4a7c-44cb-8a12-020f193013d9
-		sourceLineageTag: Environment Satisfaction Level
-		summarizeBy: max
-		sourceColumn: Environment Satisfaction Level
+	column 'Environment Satisfaction Level Key'
+		dataType: string
+		lineageTag: 871b1dc3-0550-4a03-989c-9e71c34735e0
+		sourceLineageTag: Environment Satisfaction Level Key
+		summarizeBy: none
+		sourceColumn: Environment Satisfaction Level Key
 
-		changedProperty = SummarizeBy
+		annotation SummarizationSetBy = Automatic
 
-		annotation SummarizationSetBy = User
+	column 'Job Satisfaction Level Key'
+		dataType: string
+		lineageTag: 34b6ffa9-7bc2-4118-a468-395f98c75dad
+		sourceLineageTag: Job Satisfaction Level Key
+		summarizeBy: none
+		sourceColumn: Job Satisfaction Level Key
 
-	column 'Job Satisfaction Level'
-		dataType: int64
-		formatString: 0
-		lineageTag: b2313a59-5927-4e1a-9862-3b00a5b2387a
-		sourceLineageTag: Job Satisfaction Level
-		summarizeBy: max
-		sourceColumn: Job Satisfaction Level
+		annotation SummarizationSetBy = Automatic
 
-		changedProperty = SummarizeBy
+	column 'Relationship Satisfaction Level Key'
+		dataType: string
+		lineageTag: cfe88d0b-32a0-495d-a857-b15e47a8d212
+		sourceLineageTag: Relationship Satisfaction Level Key
+		summarizeBy: none
+		sourceColumn: Relationship Satisfaction Level Key
 
-		annotation SummarizationSetBy = User
+		annotation SummarizationSetBy = Automatic
 
-	column 'Relationship Satisfaction Level'
-		dataType: int64
-		formatString: 0
-		lineageTag: ff599278-43ff-4001-97c0-1bc817501ff4
-		sourceLineageTag: Relationship Satisfaction Level
-		summarizeBy: max
-		sourceColumn: Relationship Satisfaction Level
+	column 'Work Life Balance Satisfaction Level Key'
+		dataType: string
+		lineageTag: f67084d1-9042-4e04-ab19-efff8db2b239
+		sourceLineageTag: Work Life Balance Satisfaction Level Key
+		summarizeBy: none
+		sourceColumn: Work Life Balance Satisfaction Level Key
 
-		changedProperty = SummarizeBy
-
-		annotation SummarizationSetBy = User
-
-	column 'Work Life Balance Satisfaction Level'
-		dataType: int64
-		formatString: 0
-		lineageTag: b876cae6-bc94-4e61-8e86-4ffb59941489
-		sourceLineageTag: Work Life Balance Satisfaction Level
-		summarizeBy: max
-		sourceColumn: Work Life Balance Satisfaction Level
-
-		changedProperty = SummarizeBy
-
-		annotation SummarizationSetBy = User
+		annotation SummarizationSetBy = Automatic
 
 	partition fact_employee_satisfactions = entity
 		mode: directLake

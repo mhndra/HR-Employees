@@ -69,29 +69,23 @@ table fact_employee_ratings
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'Self Rating Level'
-		dataType: int64
-		formatString: 0
-		lineageTag: a621f3d4-e777-4333-b9c7-bfcc376f08a4
-		sourceLineageTag: Self Rating Level
-		summarizeBy: max
-		sourceColumn: Self Rating Level
+	column 'Self Rating Level Key'
+		dataType: string
+		lineageTag: 91a77cb5-1af6-4a12-85b8-2ee1248561bb
+		sourceLineageTag: Self Rating Level Key
+		summarizeBy: none
+		sourceColumn: Self Rating Level Key
 
-		changedProperty = SummarizeBy
+		annotation SummarizationSetBy = Automatic
 
-		annotation SummarizationSetBy = User
+	column 'Manager Rating Level Key'
+		dataType: string
+		lineageTag: 7087aec9-6cce-4010-a69c-ac709dbdca76
+		sourceLineageTag: Manager Rating Level Key
+		summarizeBy: none
+		sourceColumn: Manager Rating Level Key
 
-	column 'Manager Rating Level'
-		dataType: int64
-		formatString: 0
-		lineageTag: d8aebc7b-b178-43e2-b02a-4dc9d7fc7e91
-		sourceLineageTag: Manager Rating Level
-		summarizeBy: max
-		sourceColumn: Manager Rating Level
-
-		changedProperty = SummarizeBy
-
-		annotation SummarizationSetBy = User
+		annotation SummarizationSetBy = Automatic
 
 	partition fact_employee_ratings = entity
 		mode: directLake

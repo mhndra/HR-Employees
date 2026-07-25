@@ -32,16 +32,6 @@ table fact_employee_satisfactions
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'Employee ID'
-		dataType: string
-		sourceProviderType: varchar(9)
-		lineageTag: 05ccd902-e0e7-4105-8017-c7e9754916a1
-		sourceLineageTag: Employee ID
-		summarizeBy: none
-		sourceColumn: Employee ID
-
-		annotation SummarizationSetBy = Automatic
-
 	column 'Review Date'
 		dataType: dateTime
 		formatString: General Date
@@ -53,50 +43,6 @@ table fact_employee_satisfactions
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'Environment Satisfaction Level'
-		dataType: int64
-		formatString: 0
-		sourceProviderType: smallint
-		lineageTag: 613ea326-0c8c-4e1b-8d08-9636d54eac27
-		sourceLineageTag: Environment Satisfaction Level
-		summarizeBy: none
-		sourceColumn: Environment Satisfaction Level
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'Job Satisfaction Level'
-		dataType: int64
-		formatString: 0
-		sourceProviderType: smallint
-		lineageTag: db93e909-ee50-4de5-9733-499c95d5edd7
-		sourceLineageTag: Job Satisfaction Level
-		summarizeBy: sum
-		sourceColumn: Job Satisfaction Level
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'Relationship Satisfaction Level'
-		dataType: int64
-		formatString: 0
-		sourceProviderType: smallint
-		lineageTag: 8a74b751-b3fb-4060-a9d6-189cb2a5f96f
-		sourceLineageTag: Relationship Satisfaction Level
-		summarizeBy: sum
-		sourceColumn: Relationship Satisfaction Level
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'Work Life Balance Satisfaction Level'
-		dataType: int64
-		formatString: 0
-		sourceProviderType: smallint
-		lineageTag: 96e7ca9e-15cc-4833-9fcb-d85c504f840e
-		sourceLineageTag: Work Life Balance Satisfaction Level
-		summarizeBy: sum
-		sourceColumn: Work Life Balance Satisfaction Level
-
-		annotation SummarizationSetBy = Automatic
-
 	column 'Loaded at (UTC)'
 		dataType: dateTime
 		formatString: General Date
@@ -105,6 +51,46 @@ table fact_employee_satisfactions
 		sourceLineageTag: Loaded at (UTC)
 		summarizeBy: none
 		sourceColumn: Loaded at (UTC)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Environment Satisfaction Level Key'
+		dataType: string
+		sourceProviderType: varchar(400)
+		lineageTag: cec974be-70d2-46fe-aec8-76412f4daba7
+		sourceLineageTag: Environment Satisfaction Level Key
+		summarizeBy: none
+		sourceColumn: Environment Satisfaction Level Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Job Satisfaction Level Key'
+		dataType: string
+		sourceProviderType: varchar(400)
+		lineageTag: 29e22c35-a19a-44af-b0fb-66c9358cd365
+		sourceLineageTag: Job Satisfaction Level Key
+		summarizeBy: none
+		sourceColumn: Job Satisfaction Level Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Relationship Satisfaction Level Key'
+		dataType: string
+		sourceProviderType: varchar(400)
+		lineageTag: 2cc8036e-d444-4963-8ad0-8a07b29ec963
+		sourceLineageTag: Relationship Satisfaction Level Key
+		summarizeBy: none
+		sourceColumn: Relationship Satisfaction Level Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Work Life Balance Satisfaction Level Key'
+		dataType: string
+		sourceProviderType: varchar(400)
+		lineageTag: d121765c-09e7-4d78-a8ec-e90b1b0c82b0
+		sourceLineageTag: Work Life Balance Satisfaction Level Key
+		summarizeBy: none
+		sourceColumn: Work Life Balance Satisfaction Level Key
 
 		annotation SummarizationSetBy = Automatic
 

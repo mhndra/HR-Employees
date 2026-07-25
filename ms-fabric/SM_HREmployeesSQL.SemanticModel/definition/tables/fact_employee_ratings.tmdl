@@ -43,30 +43,6 @@ table fact_employee_ratings
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'Self Rating Level'
-		dataType: int64
-		formatString: 0
-		sourceProviderType: smallint
-		lineageTag: bb63ada1-eb34-4349-8503-42292644bbff
-		sourceLineageTag: Self Rating Level
-		summarizeBy: none
-		sourceColumn: Self Rating Level
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'Manager Rating Level'
-		dataType: int64
-		formatString: 0
-		sourceProviderType: smallint
-		lineageTag: 7436c66d-fe3d-42e5-b03d-bc71d1de43fa
-		sourceLineageTag: Manager Rating Level
-		summarizeBy: none
-		sourceColumn: Manager Rating Level
-
-		changedProperty = SummarizeBy
-
-		annotation SummarizationSetBy = User
-
 	column 'Training Opportunities within Year'
 		dataType: int64
 		formatString: 0
@@ -97,6 +73,26 @@ table fact_employee_ratings
 		sourceLineageTag: Loaded at (UTC)
 		summarizeBy: none
 		sourceColumn: Loaded at (UTC)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Self Rating Level Key'
+		dataType: string
+		sourceProviderType: varchar(400)
+		lineageTag: d4336133-7eac-4499-9434-a84ff97c664d
+		sourceLineageTag: Self Rating Level Key
+		summarizeBy: none
+		sourceColumn: Self Rating Level Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Manager Rating Level Key'
+		dataType: string
+		sourceProviderType: varchar(400)
+		lineageTag: 86832f4a-f397-41f8-8e3d-0d1f0a1a58be
+		sourceLineageTag: Manager Rating Level Key
+		summarizeBy: none
+		sourceColumn: Manager Rating Level Key
 
 		annotation SummarizationSetBy = Automatic
 

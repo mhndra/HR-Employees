@@ -18,7 +18,9 @@ WITH performance_rating_renamed AS (
         {{ 
             dbt_utils.generate_surrogate_key([
                 '"Performance ID"',
-                '"Employee ID"'
+                '"Employee ID"',
+                '"Self Rating Level"',
+                '"Manager Rating Level"',
             ])
         }} AS "Employee Rating Key",
         "Performance ID",
@@ -36,7 +38,9 @@ WITH performance_rating_renamed AS (
 
     SELECT
         k.*,
-        es."Employee Key" AS "Employee Key"
+        es."Employee Key" AS "Employee Key",
+        sr."Rating Level Key" AS "Self Rating Level Key",
+        mr."Rating Level Key" AS "Manager Rating Level Key"
     FROM
         keyed k
     LEFT JOIN (
@@ -45,16 +49,24 @@ WITH performance_rating_renamed AS (
     ) es
     ON
         k."Employee ID" = es."Employee ID"
+    LEFT JOIN
+        {{ ref('dim_rating_levels') }} sr
+    ON
+        k."Self Rating Level" = sr."Rating Level ID"
+    LEFT JOIN
+        {{ ref('dim_rating_levels') }} mr
+    ON
+        k."Manager Rating Level" = mr."Rating Level ID"
 
 ), final AS (
 
     SELECT
         "Employee Rating Key",
         "Employee Key",
+        "Self Rating Level Key",
+        "Manager Rating Level Key",
         "Performance ID",
         "Review Date",
-        "Self Rating Level",
-        "Manager Rating Level",
         "Training Opportunities within Year",
         "Training Opportunities Taken",
         "Loaded at (UTC)"

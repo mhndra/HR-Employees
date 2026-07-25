@@ -1215,6 +1215,34 @@
             ]
           },
           {
+            "name": "Self Rating Level Key",
+            "dataType": "string",
+            "sourceColumn": "Self Rating Level Key",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Self Rating Level Key",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Manager Rating Level Key",
+            "dataType": "string",
+            "sourceColumn": "Manager Rating Level Key",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Manager Rating Level Key",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
             "name": "Performance ID",
             "dataType": "string",
             "sourceColumn": "Performance ID",
@@ -1236,36 +1264,6 @@
             "sourceProviderType": "date",
             "sourceLineageTag": "Review Date",
             "summarizeBy": "none",
-            "annotations": [
-              {
-                "name": "SummarizationSetBy",
-                "value": "Automatic"
-              }
-            ]
-          },
-          {
-            "name": "Self Rating Level",
-            "dataType": "int64",
-            "sourceColumn": "Self Rating Level",
-            "formatString": "0",
-            "sourceProviderType": "smallint",
-            "sourceLineageTag": "Self Rating Level",
-            "summarizeBy": "sum",
-            "annotations": [
-              {
-                "name": "SummarizationSetBy",
-                "value": "Automatic"
-              }
-            ]
-          },
-          {
-            "name": "Manager Rating Level",
-            "dataType": "int64",
-            "sourceColumn": "Manager Rating Level",
-            "formatString": "0",
-            "sourceProviderType": "smallint",
-            "sourceLineageTag": "Manager Rating Level",
-            "summarizeBy": "sum",
             "annotations": [
               {
                 "name": "SummarizationSetBy",
@@ -1371,11 +1369,11 @@
             ]
           },
           {
-            "name": "Performance ID",
+            "name": "Environment Satisfaction Level Key",
             "dataType": "string",
-            "sourceColumn": "Performance ID",
+            "sourceColumn": "Environment Satisfaction Level Key",
             "sourceProviderType": "varchar",
-            "sourceLineageTag": "Performance ID",
+            "sourceLineageTag": "Environment Satisfaction Level Key",
             "summarizeBy": "none",
             "annotations": [
               {
@@ -1385,11 +1383,53 @@
             ]
           },
           {
-            "name": "Employee ID",
+            "name": "Job Satisfaction Level Key",
             "dataType": "string",
-            "sourceColumn": "Employee ID",
+            "sourceColumn": "Job Satisfaction Level Key",
             "sourceProviderType": "varchar",
-            "sourceLineageTag": "Employee ID",
+            "sourceLineageTag": "Job Satisfaction Level Key",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Relationship Satisfaction Level Key",
+            "dataType": "string",
+            "sourceColumn": "Relationship Satisfaction Level Key",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Relationship Satisfaction Level Key",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Work Life Balance Satisfaction Level Key",
+            "dataType": "string",
+            "sourceColumn": "Work Life Balance Satisfaction Level Key",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Work Life Balance Satisfaction Level Key",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Performance ID",
+            "dataType": "string",
+            "sourceColumn": "Performance ID",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "Performance ID",
             "summarizeBy": "none",
             "annotations": [
               {
@@ -1406,66 +1446,6 @@
             "sourceProviderType": "date",
             "sourceLineageTag": "Review Date",
             "summarizeBy": "none",
-            "annotations": [
-              {
-                "name": "SummarizationSetBy",
-                "value": "Automatic"
-              }
-            ]
-          },
-          {
-            "name": "Environment Satisfaction Level",
-            "dataType": "int64",
-            "sourceColumn": "Environment Satisfaction Level",
-            "formatString": "0",
-            "sourceProviderType": "smallint",
-            "sourceLineageTag": "Environment Satisfaction Level",
-            "summarizeBy": "sum",
-            "annotations": [
-              {
-                "name": "SummarizationSetBy",
-                "value": "Automatic"
-              }
-            ]
-          },
-          {
-            "name": "Job Satisfaction Level",
-            "dataType": "int64",
-            "sourceColumn": "Job Satisfaction Level",
-            "formatString": "0",
-            "sourceProviderType": "smallint",
-            "sourceLineageTag": "Job Satisfaction Level",
-            "summarizeBy": "sum",
-            "annotations": [
-              {
-                "name": "SummarizationSetBy",
-                "value": "Automatic"
-              }
-            ]
-          },
-          {
-            "name": "Relationship Satisfaction Level",
-            "dataType": "int64",
-            "sourceColumn": "Relationship Satisfaction Level",
-            "formatString": "0",
-            "sourceProviderType": "smallint",
-            "sourceLineageTag": "Relationship Satisfaction Level",
-            "summarizeBy": "sum",
-            "annotations": [
-              {
-                "name": "SummarizationSetBy",
-                "value": "Automatic"
-              }
-            ]
-          },
-          {
-            "name": "Work Life Balance Satisfaction Level",
-            "dataType": "int64",
-            "sourceColumn": "Work Life Balance Satisfaction Level",
-            "formatString": "0",
-            "sourceProviderType": "smallint",
-            "sourceLineageTag": "Work Life Balance Satisfaction Level",
-            "summarizeBy": "sum",
             "annotations": [
               {
                 "name": "SummarizationSetBy",

@@ -40,32 +40,69 @@ table _measures
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'Environment Satisfaction Level' = CALCULATE(MAX(fact_employee_satisfactions[Environment Satisfaction Level]), USERELATIONSHIP(dim_satisfaction_levels[Satisfaction Level ID], fact_employee_satisfactions[Environment Satisfaction Level]), USERELATIONSHIP(dim_date[Date], fact_employee_satisfactions[Review Date]))
+	measure 'Environment Satisfaction Level' =
+			
+			CALCULATE(
+			    MAXX(fact_employee_satisfactions, RELATED(dim_satisfaction_levels[Satisfaction Level ID])),
+			    USERELATIONSHIP(dim_satisfaction_levels[Satisfaction Level Key], fact_employee_satisfactions[Environment Satisfaction Level Key]),
+			    USERELATIONSHIP(dim_date[Date], fact_employee_satisfactions[Review Date])
+			)
 		formatString: 0
 		displayFolder: satisfaction_level
 		lineageTag: c6f48ed6-4a74-4309-ba8a-0b538a0c2e3f
 
-	measure 'Job Satisfaction Level' = CALCULATE(MAX(fact_employee_satisfactions[Job Satisfaction Level]), USERELATIONSHIP(dim_satisfaction_levels[Satisfaction Level ID], fact_employee_satisfactions[Job Satisfaction Level]), USERELATIONSHIP(dim_date[Date], fact_employee_satisfactions[Review Date]))
+	measure 'Job Satisfaction Level' =
+			
+			CALCULATE(
+			    MAXX(fact_employee_satisfactions, RELATED(dim_satisfaction_levels[Satisfaction Level ID])),
+			    USERELATIONSHIP(dim_satisfaction_levels[Satisfaction Level Key], fact_employee_satisfactions[Job Satisfaction Level Key]),
+			    USERELATIONSHIP(dim_date[Date], fact_employee_satisfactions[Review Date])
+			)
 		formatString: 0
 		displayFolder: satisfaction_level
 		lineageTag: 2c1a17c4-07b0-400d-92b2-ee74d6ba0a92
 
-	measure 'Relationship Satisfaction Level' = CALCULATE(MAX(fact_employee_satisfactions[Relationship Satisfaction Level]), USERELATIONSHIP(dim_satisfaction_levels[Satisfaction Level ID], fact_employee_satisfactions[Relationship Satisfaction Level]), USERELATIONSHIP(dim_date[Date], fact_employee_satisfactions[Review Date]))
+	measure 'Relationship Satisfaction Level' =
+			
+			CALCULATE(
+			    MAXX(fact_employee_satisfactions, RELATED(dim_satisfaction_levels[Satisfaction Level ID])),
+			    USERELATIONSHIP(dim_satisfaction_levels[Satisfaction Level Key], fact_employee_satisfactions[Relationship Satisfaction Level Key]),
+			    USERELATIONSHIP(dim_date[Date], fact_employee_satisfactions[Review Date])
+			)
 		formatString: 0
 		displayFolder: satisfaction_level
 		lineageTag: 6c1292ad-2862-4e1e-97cc-cb27b52c35ac
 
-	measure 'Work Life Balance Satisfaction Level' = CALCULATE(MAX(fact_employee_satisfactions[Work Life Balance Satisfaction Level]), USERELATIONSHIP(dim_satisfaction_levels[Satisfaction Level ID], fact_employee_satisfactions[Work Life Balance Satisfaction Level]), USERELATIONSHIP(dim_date[Date], fact_employee_satisfactions[Review Date]))
+	measure 'Work Life Balance Satisfaction Level' =
+			
+			CALCULATE(
+			    MAXX(fact_employee_satisfactions, RELATED(dim_satisfaction_levels[Satisfaction Level ID])),
+			    USERELATIONSHIP(dim_satisfaction_levels[Satisfaction Level Key], fact_employee_satisfactions[Work Life Balance Satisfaction Level Key]),
+			    USERELATIONSHIP(dim_date[Date], fact_employee_satisfactions[Review Date])
+			)
 		formatString: 0
 		displayFolder: satisfaction_level
 		lineageTag: bb0eb032-3ba2-48fc-b033-760f81b2ecc0
 
-	measure 'Self Rating Level' = CALCULATE(MAX(fact_employee_ratings[Self Rating Level]), USERELATIONSHIP(dim_rating_levels[Rating Level ID], fact_employee_ratings[Self Rating Level]), USERELATIONSHIP(dim_date[Date], fact_employee_ratings[Review Date]))
+	measure 'Self Rating Level' =
+			
+			CALCULATE(
+			    MAXX(fact_employee_ratings, RELATED(dim_rating_levels[Rating Level ID])),
+			    USERELATIONSHIP(dim_rating_levels[Rating Level Key], fact_employee_ratings[Self Rating Level Key]),
+			    USERELATIONSHIP(dim_date[Date], fact_employee_ratings[Review Date])
+			)
 		formatString: 0
 		displayFolder: rating_level
 		lineageTag: 5d28886b-014b-4b74-a790-a476f39c9037
 
-	measure 'Manager Rating Level' = CALCULATE(MAX(fact_employee_ratings[Manager Rating Level]), USERELATIONSHIP(dim_rating_levels[Rating Level ID], fact_employee_ratings[Manager Rating Level]), USERELATIONSHIP(dim_date[Date], fact_employee_ratings[Review Date]))
+	measure 'Manager Rating Level' =
+			
+			CALCULATE(
+			    MAXX(fact_employee_ratings, RELATED(dim_rating_levels[Rating Level ID])),
+			    USERELATIONSHIP(dim_rating_levels[Rating Level Key], fact_employee_ratings[Manager Rating Level Key]),
+			    USERELATIONSHIP(dim_date[Date], fact_employee_ratings[Review Date])
+			)
+		formatString: 0
 		displayFolder: rating_level
 		lineageTag: 4ecf2ac3-53a3-46a8-906a-99c71be78f45
 
