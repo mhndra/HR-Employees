@@ -189,14 +189,18 @@ table dim_employees_snapshot
 
 	column 'Employee Salary'
 		dataType: int64
-		formatString: 0
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
 		sourceProviderType: int
 		lineageTag: 86ad0e2d-c863-4091-830c-7c8aae74adb3
 		sourceLineageTag: Employee Salary
 		summarizeBy: sum
 		sourceColumn: Employee Salary
 
+		changedProperty = FormatString
+
 		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
 
 	column 'Employee at Company (year)'
 		dataType: int64

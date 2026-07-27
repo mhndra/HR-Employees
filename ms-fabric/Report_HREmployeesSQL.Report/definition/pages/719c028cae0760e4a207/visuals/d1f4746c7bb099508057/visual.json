@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
-  "name": "3ad0e75c000ed1075926",
+  "name": "d1f4746c7bb099508057",
   "position": {
-    "x": 20,
-    "y": 70.010319917440654,
-    "z": 2,
-    "height": 90,
-    "width": 210,
-    "tabOrder": 2
+    "x": 890.33210332103317,
+    "y": 177,
+    "z": 4000,
+    "height": 73,
+    "width": 358,
+    "tabOrder": 4000
   },
   "visual": {
     "visualType": "slicer",
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_employees_snapshot"
+                      "Entity": "dim_date"
                     }
                   },
-                  "Property": "Full Name"
+                  "Property": "Year"
                 }
               },
-              "queryRef": "dim_employees_snapshot.Full Name",
-              "nativeQueryRef": "Full Name",
+              "queryRef": "dim_date.Year",
+              "nativeQueryRef": "Year",
               "active": true
             }
           ]
@@ -38,6 +38,13 @@
       "data": [
         {
           "properties": {
+            "numericStart": {
+              "expr": {
+                "Literal": {
+                  "Value": "2022D"
+                }
+              }
+            },
             "mode": {
               "expr": {
                 "Literal": {
@@ -51,10 +58,10 @@
       "general": [
         {
           "properties": {
-            "selfFilterEnabled": {
+            "orientation": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "1D"
                 }
               }
             },
@@ -64,7 +71,7 @@
                 "From": [
                   {
                     "Name": "d",
-                    "Entity": "dim_employees_snapshot",
+                    "Entity": "dim_date",
                     "Type": 0
                   }
                 ],
@@ -80,7 +87,7 @@
                                   "Source": "d"
                                 }
                               },
-                              "Property": "Full Name"
+                              "Property": "Year"
                             }
                           }
                         ],
@@ -88,7 +95,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'Estelle Chung'"
+                                "Value": "2015L"
                               }
                             }
                           ]
@@ -101,35 +108,22 @@
             }
           }
         }
-      ],
-      "header": [
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
         {
           "properties": {
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             }
           }
         }
       ],
-      "items": [
-        {
-          "properties": {
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'''Segoe UI Semibold'', wf_segoe-ui_semibold, helvetica, arial, sans-serif'"
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    "visualContainerObjects": {
       "border": [
         {
           "properties": {
@@ -162,64 +156,6 @@
           }
         }
       ],
-      "title": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Select Employee'"
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'''Segoe UI Semibold'', wf_segoe-ui_semibold, helvetica, arial, sans-serif'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "13D"
-                }
-              }
-            },
-            "background": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 3,
-                      "Percent": 0
-                    }
-                  }
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 0,
-                      "Percent": 0
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      ],
       "dropShadow": [
         {
           "properties": {
@@ -245,13 +181,13 @@
           }
         }
       ],
-      "spacing": [
+      "padding": [
         {
           "properties": {
-            "spaceAbovePlotArea": {
+            "left": {
               "expr": {
                 "Literal": {
-                  "Value": "5D"
+                  "Value": "15D"
                 }
               }
             }

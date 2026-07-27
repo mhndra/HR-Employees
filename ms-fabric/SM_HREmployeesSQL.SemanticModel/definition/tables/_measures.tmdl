@@ -106,6 +106,279 @@ table _measures
 		displayFolder: rating_level
 		lineageTag: 4ecf2ac3-53a3-46a8-906a-99c71be78f45
 
+	measure 'Attrition Rate Text' = CONCATENATE("Attrion Rate: ", FORMAT([Attrition Rate], "Percent"))
+		displayFolder: overview
+		lineageTag: 8ada9693-896d-4a67-a07c-813c92f91450
+
+	measure 'Attrition Rate YoY' =
+			
+			VAR attritionRatePrevYear = CALCULATE([Attrition Rate], PREVIOUSYEAR(dim_date[Date]))
+			RETURN
+			FORMAT(
+			    DIVIDE([Attrition Rate] - attritionRatePrevYear, attritionRatePrevYear),
+			    "▲ 0.00%;▼ 0.00%"
+			)
+		displayFolder: overview
+		lineageTag: 93204249-4333-4498-9047-2e701fcfbd7b
+
+	measure 'Attrition Rate YoY Color' =
+			
+			VAR attritionRatePrevYear = CALCULATE([Attrition Rate], PREVIOUSYEAR(dim_date[Date]))
+			RETURN
+			IF(
+			    ([Attrition Rate] - attritionRatePrevYear) > 0,
+			    "Red",
+			    "Green"
+			)
+		displayFolder: overview
+		lineageTag: d0d553e8-fbbc-4c4f-98e9-4e4a361b5ef1
+
+	measure 'Job Satisfaction Level Name' =
+			
+			CALCULATE(
+			    MAXX(fact_employee_satisfactions, RELATED(dim_satisfaction_levels[Satisfaction Level Name])),
+			    USERELATIONSHIP(dim_satisfaction_levels[Satisfaction Level Key], fact_employee_satisfactions[Job Satisfaction Level Key]),
+			    USERELATIONSHIP(dim_date[Date], fact_employee_satisfactions[Review Date])
+			)
+		displayFolder: satisfaction_level_job
+		lineageTag: 381985a3-f220-4ceb-9f21-a69088a891a5
+
+	measure 'Job Satisfaction Level Prev. Year' =
+			
+			CALCULATE(
+			    MAXX(fact_employee_satisfactions, RELATED(dim_satisfaction_levels[Satisfaction Level ID])),
+			    USERELATIONSHIP(dim_satisfaction_levels[Satisfaction Level Key], fact_employee_satisfactions[Job Satisfaction Level Key]),
+			    USERELATIONSHIP(dim_date[Date], fact_employee_satisfactions[Review Date]),
+			    PREVIOUSYEAR(dim_date[Date])
+			)
+		formatString: 0
+		displayFolder: satisfaction_level_job
+		lineageTag: 462531ee-e75b-4c55-9b16-41960cd84646
+
+	measure 'Job Satisfaction Level % Change' =
+			
+			FORMAT(
+			    DIVIDE([Job Satisfaction Level] - [Job Satisfaction Level Prev. Year], [Job Satisfaction Level Prev. Year]),
+			    "▲ 0.00%;▼ 0.00%"
+			)
+		displayFolder: satisfaction_level_job
+		lineageTag: c1390921-53c4-4f39-a61d-f75604ebf414
+
+	measure 'Job Satisfaction Level % Change Color' =
+			
+			IF(
+			    [Job Satisfaction Level] - [Job Satisfaction Level Prev. Year] < 0,
+			    "Red",
+			    "Green"
+			)
+		displayFolder: satisfaction_level_job
+		lineageTag: 1fb4e906-e680-498a-be32-4bce722bcf08
+
+	measure 'Work Life Balance Satisfaction Level Name' =
+			
+			CALCULATE(
+			    MAXX(fact_employee_satisfactions, RELATED(dim_satisfaction_levels[Satisfaction Level Name])),
+			    USERELATIONSHIP(dim_satisfaction_levels[Satisfaction Level Key], fact_employee_satisfactions[Work Life Balance Satisfaction Level Key]),
+			    USERELATIONSHIP(dim_date[Date], fact_employee_satisfactions[Review Date])
+			)
+		displayFolder: satisfaction_level_work_life_balance
+		lineageTag: 3a174e23-ca94-4679-8725-c6f907dcf283
+
+	measure 'Work Life Balance Satisfaction Level Prev. Year' =
+			
+			CALCULATE(
+			    MAXX(fact_employee_satisfactions, RELATED(dim_satisfaction_levels[Satisfaction Level ID])),
+			    USERELATIONSHIP(dim_satisfaction_levels[Satisfaction Level Key], fact_employee_satisfactions[Work Life Balance Satisfaction Level Key]),
+			    USERELATIONSHIP(dim_date[Date], fact_employee_satisfactions[Review Date]),
+			    PREVIOUSYEAR(dim_date[Date])
+			)
+		formatString: 0
+		displayFolder: satisfaction_level_work_life_balance
+		lineageTag: 88a2121d-c6c8-492c-9301-9478be0bd947
+
+	measure 'Work Life Balance Satisfaction Level % Change' =
+			
+			FORMAT(
+			    DIVIDE([Work Life Balance Satisfaction Level] - [Work Life Balance Satisfaction Level Prev. Year], [Work Life Balance Satisfaction Level Prev. Year]),
+			    "▲ 0.00%;▼ 0.00%"
+			)
+		displayFolder: satisfaction_level_work_life_balance
+		lineageTag: 7dcb69d0-67bd-4566-bdb7-d136b18f8428
+
+	measure 'Work Life Balance Satisfaction Level % Change Color' =
+			
+			IF(
+			    [Work Life Balance Satisfaction Level] - [Work Life Balance Satisfaction Level Prev. Year] < 0,
+			    "Red",
+			    "Green"
+			)
+		displayFolder: satisfaction_level_work_life_balance
+		lineageTag: 60bddd13-5642-403a-81fb-20d43384a494
+
+	measure 'Environment Satisfaction Level Name' =
+			
+			CALCULATE(
+			    MAXX(fact_employee_satisfactions, RELATED(dim_satisfaction_levels[Satisfaction Level Name])),
+			    USERELATIONSHIP(dim_satisfaction_levels[Satisfaction Level Key], fact_employee_satisfactions[Environment Satisfaction Level Key]),
+			    USERELATIONSHIP(dim_date[Date], fact_employee_satisfactions[Review Date])
+			)
+		displayFolder: satisfaction_level_environment
+		lineageTag: f2cfcfb2-04bb-4876-a708-76ac67b00c5a
+
+	measure 'Environment Satisfaction Level Prev. Year' =
+			
+			CALCULATE(
+			    MAXX(fact_employee_satisfactions, RELATED(dim_satisfaction_levels[Satisfaction Level ID])),
+			    USERELATIONSHIP(dim_satisfaction_levels[Satisfaction Level Key], fact_employee_satisfactions[Environment Satisfaction Level Key]),
+			    USERELATIONSHIP(dim_date[Date], fact_employee_satisfactions[Review Date]),
+			    PREVIOUSYEAR(dim_date[Date])
+			)
+		formatString: 0
+		displayFolder: satisfaction_level_environment
+		lineageTag: a50837b6-0f09-44a8-8d34-ab6731e927a8
+
+	measure 'Environment Satisfaction Level % Change' =
+			
+			FORMAT(
+			    DIVIDE([Environment Satisfaction Level] - [Environment Satisfaction Level Prev. Year], [Environment Satisfaction Level Prev. Year]),
+			    "▲ 0.00%;▼ 0.00%"
+			)
+		displayFolder: satisfaction_level_environment
+		lineageTag: 55f56efd-0d41-486e-8ef3-1824c2ceb6bf
+
+	measure 'Environment Satisfaction Level % Change Color' =
+			
+			IF(
+			    [Environment Satisfaction Level] - [Environment Satisfaction Level Prev. Year] < 0,
+			    "Red",
+			    "Green"
+			)
+		displayFolder: satisfaction_level_environment
+		lineageTag: 3bc1f5e3-4ec3-498f-bfaa-89795d691a62
+
+	measure 'Relationship Satisfaction Level Name' =
+			
+			CALCULATE(
+			    MAXX(fact_employee_satisfactions, RELATED(dim_satisfaction_levels[Satisfaction Level Name])),
+			    USERELATIONSHIP(dim_satisfaction_levels[Satisfaction Level Key], fact_employee_satisfactions[Relationship Satisfaction Level Key]),
+			    USERELATIONSHIP(dim_date[Date], fact_employee_satisfactions[Review Date])
+			)
+		displayFolder: satisfaction_level_relationship
+		lineageTag: e5476a3c-c998-4cf5-859e-7388de501b16
+
+	measure 'Relationship Satisfaction Level Prev. Year' =
+			
+			CALCULATE(
+			    MAXX(fact_employee_satisfactions, RELATED(dim_satisfaction_levels[Satisfaction Level ID])),
+			    USERELATIONSHIP(dim_satisfaction_levels[Satisfaction Level Key], fact_employee_satisfactions[Relationship Satisfaction Level Key]),
+			    USERELATIONSHIP(dim_date[Date], fact_employee_satisfactions[Review Date]),
+			    PREVIOUSYEAR(dim_date[Date])
+			)
+		formatString: 0
+		displayFolder: satisfaction_level_relationship
+		lineageTag: ee3ce2bb-d78a-4d42-9933-aaf8050d3cce
+
+	measure 'Relationship Satisfaction Level % Change' =
+			
+			FORMAT(
+			    DIVIDE([Relationship Satisfaction Level] - [Relationship Satisfaction Level Prev. Year], [Relationship Satisfaction Level Prev. Year]),
+			    "▲ 0.00%;▼ 0.00%"
+			)
+		displayFolder: satisfaction_level_relationship
+		lineageTag: 36e7c870-63bb-472f-ba77-dc0f20bddce5
+
+	measure 'Relationship Satisfaction Level % Change Color' =
+			
+			IF(
+			    [Relationship Satisfaction Level] - [Relationship Satisfaction Level Prev. Year] < 0,
+			    "Red",
+			    "Green"
+			)
+		displayFolder: satisfaction_level_relationship
+		lineageTag: 4448ab9f-d6be-44a2-9958-5e80ebd47de9
+
+	measure 'Self Rating Level Name' =
+			
+			CALCULATE(
+			    MAXX(fact_employee_ratings, RELATED(dim_rating_levels[Rating Level Name])),
+			    USERELATIONSHIP(dim_rating_levels[Rating Level Key], fact_employee_ratings[Self Rating Level Key]),
+			    USERELATIONSHIP(dim_date[Date], fact_employee_ratings[Review Date])
+			)
+		displayFolder: rating_level_self
+		lineageTag: bf28e4d2-3537-417a-996e-d519145115ce
+
+	measure 'Self Rating Level Prev. Year' =
+			
+			CALCULATE(
+			    MAXX(fact_employee_ratings, RELATED(dim_rating_levels[Rating Level ID])),
+			    USERELATIONSHIP(dim_rating_levels[Rating Level Key], fact_employee_ratings[Self Rating Level Key]),
+			    USERELATIONSHIP(dim_date[Date], fact_employee_ratings[Review Date]),
+			    PREVIOUSYEAR(dim_date[Date])
+			)
+		formatString: 0
+		displayFolder: rating_level_self
+		lineageTag: 6b9e6ecd-e447-4d1d-a878-340370deae5b
+
+	measure 'Self Rating Level % Change' =
+			
+			FORMAT(
+			    DIVIDE([Self Rating Level] - [Self Rating Level Prev. Year], [Self Rating Level Prev. Year]),
+			    "▲ 0.00%;▼ 0.00%"
+			)
+		displayFolder: rating_level_self
+		lineageTag: 7e758d86-101a-4d9a-a42a-46ecde944bbd
+
+	measure 'Self Rating Level % Change Color' =
+			
+			IF(
+			    [Self Rating Level] - [Self Rating Level Prev. Year] < 0,
+			    "Red",
+			    "Green"
+			)
+		displayFolder: rating_level_self
+		lineageTag: 044c3abb-0dd7-4f29-9209-85ae2cc49dba
+
+	measure 'Manager Rating Level Name' =
+			
+			CALCULATE(
+			    MAXX(fact_employee_ratings, RELATED(dim_rating_levels[Rating Level Name])),
+			    USERELATIONSHIP(dim_rating_levels[Rating Level Key], fact_employee_ratings[Manager Rating Level Key]),
+			    USERELATIONSHIP(dim_date[Date], fact_employee_ratings[Review Date])
+			)
+		displayFolder: rating_level_manager
+		lineageTag: 84a6f3a1-08cb-4362-940f-79fa7f422643
+
+	measure 'Manager Rating Level Prev. Year' =
+			
+			CALCULATE(
+			    MAXX(fact_employee_ratings, RELATED(dim_rating_levels[Rating Level ID])),
+			    USERELATIONSHIP(dim_rating_levels[Rating Level Key], fact_employee_ratings[Manager Rating Level Key]),
+			    USERELATIONSHIP(dim_date[Date], fact_employee_ratings[Review Date]),
+			    PREVIOUSYEAR(dim_date[Date])
+			)
+		formatString: 0
+		displayFolder: rating_level_manager
+		lineageTag: b54685bd-e4a3-4ccc-b55d-b280517f1718
+
+	measure 'Manager Rating Level % Change' =
+			
+			FORMAT(
+			    DIVIDE([Manager Rating Level] - [Manager Rating Level Prev. Year], [Manager Rating Level Prev. Year]),
+			    "▲ 0.00%;▼ 0.00%"
+			)
+		displayFolder: rating_level_manager
+		lineageTag: f565956d-bca4-460e-b434-e3d9926b5f4a
+
+	measure 'Manager Rating Level % Change Color' =
+			
+			IF(
+			    [Manager Rating Level] - [Manager Rating Level Prev. Year] < 0,
+			    "Red",
+			    "Green"
+			)
+		displayFolder: rating_level_manager
+		lineageTag: 70ec0c91-ad3c-4b6d-92a2-fd4c9d349bdf
+
 	column Column
 		formatString: 0
 		lineageTag: df077d09-edb1-433c-b970-57897f23edc6

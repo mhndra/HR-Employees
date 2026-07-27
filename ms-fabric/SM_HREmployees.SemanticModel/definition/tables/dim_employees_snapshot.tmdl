@@ -152,7 +152,7 @@ table dim_employees_snapshot
 
 	column 'Employee Salary'
 		dataType: int64
-		formatString: \$#,0;(\$#,0);\$#,0
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
 		lineageTag: 29ae91c2-a783-42b5-ab2f-157cead2e51a
 		sourceLineageTag: Employee Salary
 		summarizeBy: sum

@@ -4,10 +4,10 @@
   "position": {
     "x": 400.24767801857581,
     "y": 389.6800825593395,
-    "z": 8006,
+    "z": 6000,
     "height": 265.51083591331269,
     "width": 860,
-    "tabOrder": 8006
+    "tabOrder": 6000
   },
   "visual": {
     "visualType": "scatterChart",
@@ -118,6 +118,13 @@
                   "Value": "'''Segoe UI Semibold'', wf_segoe-ui_semibold, helvetica, arial, sans-serif'"
                 }
               }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
             }
           }
         }
@@ -136,6 +143,13 @@
               "expr": {
                 "Literal": {
                   "Value": "'''Segoe UI Semibold'', wf_segoe-ui_semibold, helvetica, arial, sans-serif'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
                 }
               }
             }
