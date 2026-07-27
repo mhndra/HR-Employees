@@ -106,7 +106,7 @@ table _measures
 		displayFolder: rating_level
 		lineageTag: 4ecf2ac3-53a3-46a8-906a-99c71be78f45
 
-	measure 'Attrition Rate Text' = CONCATENATE("Attrion Rate: ", FORMAT([Attrition Rate], "Percent"))
+	measure 'Attrition Rate Text' = "Attrion Rate: " & FORMAT([Attrition Rate], "Percent")
 		displayFolder: overview
 		lineageTag: 8ada9693-896d-4a67-a07c-813c92f91450
 
