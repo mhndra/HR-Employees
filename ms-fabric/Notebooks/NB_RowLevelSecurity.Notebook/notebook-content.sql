@@ -21,17 +21,6 @@
 
 -- CELL ********************
 
-GRANT SELECT ON [gold].[dim_employees_snapshot] TO [Sales];
-
--- METADATA ********************
-
--- META {
--- META   "language": "sql",
--- META   "language_group": "sqldatawarehouse"
--- META }
-
--- CELL ********************
-
 DROP SCHEMA Security;
 GO
 
