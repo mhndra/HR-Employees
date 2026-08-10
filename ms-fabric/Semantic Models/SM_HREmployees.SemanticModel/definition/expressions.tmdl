@@ -6,6 +6,3 @@ expression 'DirectLake - WH_HREmployees' =
 	lineageTag: 2c83efa9-9bae-4f7c-87f5-460dad02c6b8
 
 	annotation PBI_IncludeFutureArtifacts = False
-
-	annotation PBI_RemovedChildren = [{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"[silver].[employee_enriched]"}},"objectType":"Table"},{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"[gold].[dim_employees]"}},"objectType":"Table"}]
-
