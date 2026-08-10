@@ -8,7 +8,7 @@
           "workspaceId": "00000000-0000-0000-0000-000000000000"
         },
         "externalReferences": {
-          "connection": "aa5d5e43-a76d-4213-b826-78c8d7ac97d4"
+          "connection": "1c0ec8df-ce20-44a0-b59a-9943aecea291"
         },
         "policy": {
           "timeout": "0.12:00:00",
@@ -17,42 +17,15 @@
           "secureInput": false,
           "secureOutput": false
         },
-        "name": "Copy job",
+        "name": "Copy job - Bronze transformation",
         "dependsOn": []
       },
-      // {
-      //   "type": "InvokeDataBuildToolJob",
-      //   "typeProperties": {
-      //     "dataBuildToolJobId": "38f0d579-3f58-4230-933d-372e634f964e",
-      //     "workspaceId": "00000000-0000-0000-0000-000000000000",
-      //     "threads": 4
-      //   },
-      //   "externalReferences": {
-      //     "connection": "9a93eada-f8f3-4bd7-9cdf-95f10e7fef71"
-      //   },
-      //   "policy": {
-      //     "timeout": "0.12:00:00",
-      //     "retry": 0,
-      //     "retryIntervalInSeconds": 30,
-      //     "secureInput": false,
-      //     "secureOutput": false
-      //   },
-      //   "name": "dbt job",
-      //   "dependsOn": [
-      //     {
-      //       "activity": "Copy job",
-      //       "dependencyConditions": [
-      //         "Succeeded"
-      //       ]
-      //     }
-      //   ]
-      // },
       {
         "type": "PBISemanticModelRefresh",
         "typeProperties": {
           "method": "POST",
-          "groupId": "d78b3d1f-b3fd-42be-b77d-b6380a1c7c6b",
-          "datasetId": "9464ee5c-11a8-46a5-b4bb-28e051b1315d",
+          "groupId": "e99b874d-2ce5-470f-8b98-8ed8a6d74f93",
+          "datasetId": "2680c40b-1f88-4750-ab12-b064a31d7547",
           "commitMode": "Transactional",
           "objects": [
             {
@@ -93,7 +66,7 @@
         "name": "Semantic model - Direct Lake on OneLake",
         "dependsOn": [
           {
-            "activity": "dbt job",
+            "activity": "dbt job - Silver and gold transformation",
             "dependencyConditions": [
               "Succeeded"
             ]
@@ -104,8 +77,8 @@
         "type": "PBISemanticModelRefresh",
         "typeProperties": {
           "method": "POST",
-          "groupId": "d78b3d1f-b3fd-42be-b77d-b6380a1c7c6b",
-          "datasetId": "4a2593b7-350e-4a39-bab8-ef1fefd0e92d",
+          "groupId": "e99b874d-2ce5-470f-8b98-8ed8a6d74f93",
+          "datasetId": "2bf6590b-d187-4a12-ac2f-f3f15a5944c0",
           "commitMode": "Transactional",
           "objects": [
             {
@@ -146,12 +119,177 @@
         "name": "Semantic model - Direct Lake on SQL",
         "dependsOn": [
           {
-            "activity": "dbt job",
+            "activity": "dbt job - Silver and gold transformation",
             "dependencyConditions": [
               "Succeeded"
             ]
           }
         ]
+      },
+      {
+        "type": "InvokeDataBuildToolJob",
+        "typeProperties": {
+          "dataBuildToolJobId": "634f964e-372e-933d-4230-3f5838f0d579",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "threads": 4
+        },
+        "externalReferences": {
+          "connection": "de39a384-74b5-4029-b1f2-816a1d7d6a23"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "dbt job - Silver and gold transformation",
+        "dependsOn": [
+          {
+            "activity": "Copy job - Bronze transformation",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "Copy",
+        "typeProperties": {
+          "source": {
+            "type": "DelimitedTextSource",
+            "formatSettings": {
+              "type": "DelimitedTextReadSettings"
+            },
+            "storeSettings": {
+              "type": "AzureBlobStorageReadSettings",
+              "recursive": true,
+              "wildcardFolderPath": "user_department_mapping",
+              "wildcardFileName": "*.csv",
+              "enablePartitionDiscovery": false
+            },
+            "datasetSettings": {
+              "type": "DelimitedText",
+              "typeProperties": {
+                "location": {
+                  "type": "LakehouseLocation"
+                },
+                "columnDelimiter": ",",
+                "quoteChar": "\"",
+                "escapeChar": "\\",
+                "firstRowAsHeader": true
+              },
+              "schema": [],
+              "linkedService": {
+                "name": "LH_HREmployees",
+                "properties": {
+                  "type": "Lakehouse",
+                  "typeProperties": {
+                    "artifactId": "047d6229-a412-46ce-a499-fa10dcd4eedb",
+                    "workspaceId": "e99b874d-2ce5-470f-8b98-8ed8a6d74f93",
+                    "rootFolder": "Files"
+                  },
+                  "annotations": []
+                }
+              },
+              "annotations": []
+            }
+          },
+          "sink": {
+            "type": "DataWarehouseSink",
+            "tableOption": "autoCreate",
+            "allowCopyCommand": true,
+            "copyCommandSettings": {},
+            "writeBehavior": "Upsert",
+            "upsertSettings": {
+              "keys": [
+                "userPrincipalName"
+              ]
+            },
+            "datasetSettings": {
+              "type": "DataWarehouseTable",
+              "typeProperties": {
+                "schema": "Security",
+                "table": "user_department_mapping"
+              },
+              "schema": [],
+              "connectionSettings": {
+                "name": "WH_HREmployees",
+                "properties": {
+                  "type": "DataWarehouse",
+                  "typeProperties": {
+                    "artifactId": "b37593fa-52eb-429f-9876-bf58b393e926",
+                    "endpoint": "3nlrmuh7afoetckofuhrz4tpzq-jwdzx2pffqhupc4yr3mknv2psm.datawarehouse.fabric.microsoft.com",
+                    "workspaceId": "e99b874d-2ce5-470f-8b98-8ed8a6d74f93"
+                  },
+                  "externalReferences": {
+                    "connection": "dffde39a-8ac2-4ef5-92e3-dda886e80508"
+                  },
+                  "annotations": []
+                }
+              },
+              "annotations": []
+            }
+          },
+          "translator": {
+            "type": "TabularTranslator",
+            "mappings": [
+              {
+                "source": {
+                  "name": "displayName",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "displayName",
+                  "physicalType": "varchar",
+                  "length": "8000"
+                }
+              },
+              {
+                "source": {
+                  "name": "userPrincipalName",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "userPrincipalName",
+                  "physicalType": "varchar",
+                  "length": "8000"
+                }
+              },
+              {
+                "source": {
+                  "name": "groupName",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "groupName",
+                  "physicalType": "varchar",
+                  "length": "8000"
+                }
+              }
+            ],
+            "typeConversion": true,
+            "typeConversionSettings": {
+              "allowDataTruncation": true,
+              "treatBooleanAsNumber": false
+            }
+          },
+          "enableStaging": true
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Copy data - User department mapping extraction",
+        "state": "Inactive",
+        "onInactiveMarkAs": "Succeeded",
+        "dependsOn": []
       }
     ]
   }

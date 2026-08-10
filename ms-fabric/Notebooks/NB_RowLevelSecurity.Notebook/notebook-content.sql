@@ -8,10 +8,10 @@
 -- META   },
 -- META   "dependencies": {
 -- META     "warehouse": {
--- META       "default_warehouse": "71670425-e026-9a9a-4414-847af0e6e62e",
+-- META       "default_warehouse": "b393e926-bf58-9876-429f-52ebb37593fa",
 -- META       "known_warehouses": [
 -- META         {
--- META           "id": "71670425-e026-9a9a-4414-847af0e6e62e",
+-- META           "id": "b393e926-bf58-9876-429f-52ebb37593fa",
 -- META           "type": "Datawarehouse"
 -- META         }
 -- META       ]
@@ -19,73 +19,14 @@
 -- META   }
 -- META }
 
--- CELL ********************
+-- MARKDOWN ********************
 
-DROP SCHEMA Security;
-GO
-
-CREATE SCHEMA Security;
-GO
-
-CREATE TABLE [Security].[group_membership] (
-    "Group Name" VARCHAR(100),
-    "Member User Principal Name" VARCHAR(200)
-);
-GO
-
-INSERT INTO [Security].[group_membership] ("Group Name", "Member User Principal Name")
-VALUES 
-    ('Sales', 'dasimhn@zohomail.eu'),
-    ('Technology', 'kaosmhn@zohomail.eu');
-
--- METADATA ********************
-
--- META {
--- META   "language": "sql",
--- META   "language_group": "sqldatawarehouse"
--- META }
+-- ## 00 GRANT & DENY objects
 
 -- CELL ********************
 
-CREATE FUNCTION Security.tvf_securitypredicate(@GroupName AS VARCHAR(100))
-    RETURNS TABLE
-WITH SCHEMABINDING
-AS
-    RETURN SELECT 1 AS tvf_securitypredicate_result
-    WHERE EXISTS (
-        SELECT 1 FROM [Security].[group_membership]
-        WHERE "Group Name" = @GroupName
-        AND "Member User Principal Name" = USER_NAME()
-    )
-    OR USER_NAME() IN ('zynerta@zohomail.eu', 'topimhn@zohomail.eu', 'jasmhn@zohomail.eu')
-
--- METADATA ********************
-
--- META {
--- META   "language": "sql",
--- META   "language_group": "sqldatawarehouse"
--- META }
-
--- CELL ********************
-
-CREATE SECURITY POLICY YourSecurityPolicy
-ADD FILTER PREDICATE Security.tvf_securitypredicate(Department)
-ON [gold].[dim_employees_snapshot]
-WITH (STATE = ON)
-
--- METADATA ********************
-
--- META {
--- META   "language": "sql",
--- META   "language_group": "sqldatawarehouse"
--- META }
-
--- CELL ********************
-
-GRANT SELECT ON SCHEMA :: gold TO Sales
-GRANT SELECT ON SCHEMA :: gold TO Technology
-DENY SELECT ON OBJECT :: gold.dim_employees TO Sales
-DENY SELECT ON OBJECT :: gold.dim_employees TO Technology
+GRANT SELECT ON SCHEMA :: gold TO Sales, Technology
+DENY SELECT ON WH_HREmployees.gold.dim_employees TO Sales, Technology
 
 -- METADATA ********************
 
@@ -127,6 +68,50 @@ FROM sys.database_permissions perm
 JOIN sys.database_principals pr 
     ON perm.grantee_principal_id = pr.principal_id
 WHERE pr.name != 'public';
+
+-- METADATA ********************
+
+-- META {
+-- META   "language": "sql",
+-- META   "language_group": "sqldatawarehouse"
+-- META }
+
+-- MARKDOWN ********************
+
+-- ## 01 Row-level security
+
+-- CELL ********************
+
+DROP SECURITY POLICY IF EXISTS YourSecurityPolicy;
+DROP FUNCTION IF EXISTS Security.tvf_securitypredicate;
+GO
+
+-- METADATA ********************
+
+-- META {
+-- META   "language": "sql",
+-- META   "language_group": "sqldatawarehouse"
+-- META }
+
+-- CELL ********************
+
+CREATE FUNCTION Security.tvf_securitypredicate(@GroupName AS VARCHAR(100))
+    RETURNS TABLE
+WITH SCHEMABINDING
+AS
+    RETURN SELECT 1 AS tvf_securitypredicate_result
+    WHERE EXISTS (
+        SELECT 1 FROM Security.user_department_mapping
+        WHERE groupName = @groupName
+        AND userPrincipalName = USER_NAME()
+    )
+    OR USER_NAME() IN ('zynerta@zohomail.eu', 'topimhn@zohomail.eu')
+GO
+
+CREATE SECURITY POLICY YourSecurityPolicy
+ADD FILTER PREDICATE Security.tvf_securitypredicate(Department)
+ON gold.dim_employees_snapshot
+WITH (STATE = ON)
 
 -- METADATA ********************
 

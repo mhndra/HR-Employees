@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataBuildToolJob",
+    "displayName": "DBT_HREmployees"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "634f964e-372e-933d-4230-3f5838f0d579"
+  }
+}
