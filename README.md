@@ -247,23 +247,13 @@ Berdasarkan metrik penilaian performa dan kepuasan karyawan, menunjukkan bahwa p
 
 ![alt text](images/attrition_tenure.png)
 
-Analisis persentase attrition rate berdasarkan lama karyawan bekerja menunjukkan bahwa persentase attrition rate mengalami kenaikan hingga tahun pertama karyawan bekerja di perusahaan, yaitu sebesar 31% hingga 34%. Hal ini menunjukkan bahwa karyawan mengalami kesulitan dalam penyesuaian diri dengan pekerjaannya hingga tahun pertama bekerja di perusahaan.
+Analisis persentase attrition rate berdasarkan lama karyawan bekerja menunjukkan bahwa persentase attrition rate sudah mengalami kenaikan sejak karyawan telah bekerja di perusahaan ini pada tahun pertama, yaitu sebesar 34%. Hal ini menunjukkan bahwa karyawan mengalami kesulitan dalam penyesuaian diri dengan pekerjaan pada tahun pertamanya bekerja di perusahaan.
 
-![alt text](images/attrition_department_and_job_role.png)
+![alt text](images/attrition_root_cause.png)
 
-Apabila analisis lebih lanjut, pekerjaan yang berpotensi menyebabkan karyawan mengalami kesulitan di tahun pertamanya hingga keluar dari perusahaan adalah pekerjaan pada posisi Sales Representative di departemen Sales diikuti dengan pekerjaan pada posisi Recruiter di departemen Human Resources.
-
-Hasil dahsboard melakukan filtering pada Sales Representative Job Role →
-![alt text](images/attrition_sales_representative.png)
-
-Hasil dahsboard melakukan filtering pada Recruiter Job Role →
-![alt text](images/attrition_recruiter.png)
-
-Berdasarkan posisi pekerjaan sebagai Sales Representative, menunjukkan bahwa kesulitan yang dialami karyawan terutama sebagai sebagai Sales Representative adalah karyawan harus mengalami perjalanan dinas dengan frekuensi Frequent Traveller (selalu) dan Some Travel (sering), serta seringkali membutuhkan overtime ketika bekerja. Hal ini juga dialami oleh karyawan sebagai Recruiter yang mana mereka harus melakukan perjalanan dinas dengan frekuensi selalu dan sering, serta terkadang membutuhkan overtime dalam bekerja.
-
-Frekuensi perjalanan dinas dan kebutuhan overtime ketika bekerja inilah menjadi faktor yang mempengaruhi tingginya attrition rate perusahaan sampai 60% selama tahun 2012 hingga 2022. Dengan demikian, departemen Human Resources bisa meninjau ulang kebijakan mengenai waktu kerja ketika berada di luar kantor dan frekuensi perjalanan dinas agar pekerjaan dilakukan tepat waktu dan tidak menyita waktu diluar jam kerja. Selain itu, menerima tanggapan dari karyawan juga menjadi pertimbangan untuk evaluasi tindakan yang telah dilakukan apakah meningkatkan kepuasan dan produktivitas karyawan atau tidak. Hal ini bertujuan untuk menurunkan besar attrition rate sepanjang waktu berikutnya.
+Apabila analisis lebih lanjut, kejadian banyaknya karyawan yang meninggalkan perusahaan setelah tahun pertamanya bekerja, telah menurun 93,55% menjadi 6,45% pada tahun 2021. Hal ini menunjukkan bahwa akar permasalahan telah ditemukan dan diatasi dengan sangat baik, yaitu terkait banyaknya karyaman yang bekerja sebagai Sales Representative memilih meninggalkan perusahaan daripada meneruskannya setelah tahun pertama bekerja. Pekerjaan sbeagai Sales Representative menjadi persentase bagian paling besar dari keseluruhan karyawan yang meninggalkan perusahaan selama ini, yaitu sebesar 75%. 
 
 ## 05 Central Message
 Atlas Labs, perusahaan teknologi telah memiliki karyawan dengan total 1470 karyawan selama tahun 2012 hingga 2022. Namun, tidak sedikit karyawan yang sudah tidak aktif di perusahaan. Hal ini menyebabkan persentase attrition rate perusahaan sebesar 16,1%. Persentase attrition rate ini menjadi pertimbangan pembuatan dashboard agar perusahaan bisa memantau performa karyawan dan mencari penyebab besarnya attrition rate tersebut.
 
-Dengan melakukan analisis penyebab besarnya attrition rate, ditemukan bahwa frekuensi perjalanan dinas dan kebutuhan overtime ketika bekerja mempengaruhi tingginya attrition rate sampai 60% selama tahun 2012 hingga 2022. Oleh sebab itu, departemen Human Resources bisa memulai dengan meninjau kembali kebijakan terkait waktu kerja ketika berada di luar kantor dan frekuensi perjalanan dinas. Tindakan evaluasi diperlukan juga dengan menerima tanggapan dari karyawan agar pekerjaan karyawan bisa dilakukan tepat waktu dan tidak menyita waktu diluar jam kerja. Dengan demikian, peningkatan nilai performa dan kepuasan karyawan dapat terjadi dan attrition rate perusahaan semakin menurun pada tahun-tahun berikutnya.
+Dengan melakukan analisis penyebab utama besarnya attrition rate, ditemukan bahwa bekerja setelah tahun pertama sebagai seorang Sales Representative, menjadi persentase bagian yang paling besar dari keseluruhan karyawan yang meninggalkan perusahaan selama ini, yaitu sebesar 75%. Penyebab utama ini bisa dikarenakan adanya beban kerja yang menguras tenaga karyawan, seperti tingkat mobilitas atau perjalanan dinas yang tinggi, waktu kerja tidak tentu, dan seringnya waktu lembur ditetapkan. Namun, penyebab utama ini telah diatasi dengan sangat baik dan pada tahun 2021 menghasilkan penurunan atrition rate yang signifikan sebesar 93,55%, sehingga pada tahun tersebut attrition rate akibat bekerja setelah tahun pertama menjadi sebesar 6,45%.      
