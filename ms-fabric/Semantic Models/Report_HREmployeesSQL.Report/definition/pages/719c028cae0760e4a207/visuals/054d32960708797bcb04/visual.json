@@ -4,10 +4,10 @@
   "position": {
     "x": 890,
     "y": 175,
-    "z": 5002,
+    "z": 5000,
     "height": 85,
     "width": 360,
-    "tabOrder": 5002
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "slicer",
@@ -114,7 +114,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "2021L"
+                                "Value": "2022L"
                               }
                             }
                           ]
@@ -192,20 +192,6 @@
   },
   "filterConfig": {
     "filters": [
-      {
-        "name": "31245833d4d3a963e627",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "dim_date"
-              }
-            },
-            "Property": "Year"
-          }
-        },
-        "type": "Advanced"
-      },
       {
         "name": "4123008278978e039700",
         "field": {

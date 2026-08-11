@@ -4,10 +4,10 @@
   "position": {
     "x": 890.13100436681225,
     "y": 70,
-    "z": 5001,
+    "z": 4000,
     "height": 85,
     "width": 360,
-    "tabOrder": 5001
+    "tabOrder": 4000
   },
   "visual": {
     "visualType": "slicer",
@@ -247,23 +247,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "c3c0dfb1930680254753",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "dim_employees_snapshot"
-              }
-            },
-            "Property": "Full Name"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }
