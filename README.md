@@ -251,7 +251,7 @@ Analisis persentase attrition rate berdasarkan lama karyawan bekerja menunjukkan
 
 ![alt text](images/attrition_root_cause.png)
 
-Apabila analisis lebih lanjut, kejadian banyaknya karyawan yang meninggalkan perusahaan setelah tahun pertamanya bekerja, telah menurun 93,55% menjadi 6,45% pada tahun 2021. Hal ini menunjukkan bahwa akar permasalahan telah ditemukan dan diatasi dengan sangat baik, yaitu terkait banyaknya karyaman yang bekerja sebagai Sales Representative memilih meninggalkan perusahaan daripada meneruskannya setelah tahun pertama bekerja. Pekerjaan sebagai Sales Representative menjadi persentase bagian paling besar dari keseluruhan karyawan yang meninggalkan perusahaan selama ini, yaitu sebesar 75%. 
+Apabila analisis lebih lanjut, kejadian banyaknya karyawan yang meninggalkan perusahaan setelah tahun pertamanya bekerja, telah menurun 93,55% menjadi 6,45% pada tahun 2021. Hal ini menunjukkan bahwa akar permasalahan telah ditemukan dan diatasi dengan sangat baik, yaitu terkait banyaknya karyawan yang bekerja sebagai Sales Representative memilih meninggalkan perusahaan daripada meneruskannya setelah tahun pertama bekerja. Pekerjaan sebagai Sales Representative menjadi persentase bagian paling besar dari keseluruhan karyawan yang meninggalkan perusahaan selama ini, yaitu sebesar 75%. 
 
 ## 05 Central Message
 Atlas Labs, perusahaan teknologi telah memiliki karyawan dengan total 1470 karyawan selama tahun 2012 hingga 2022. Namun, tidak sedikit karyawan yang sudah tidak aktif di perusahaan. Hal ini menyebabkan persentase attrition rate perusahaan sebesar 16,1%. Persentase attrition rate ini menjadi pertimbangan pembuatan dashboard agar perusahaan bisa memantau performa karyawan dan mencari penyebab besarnya attrition rate tersebut.
