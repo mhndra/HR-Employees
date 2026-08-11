@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
-  "name": "d1f4746c7bb099508057",
+  "name": "09aae40a9accb99e203d",
   "position": {
-    "x": 890.25641025641028,
-    "y": 175,
-    "z": 4000,
+    "x": 890.13100436681225,
+    "y": 70,
+    "z": 5001,
     "height": 85,
     "width": 360,
-    "tabOrder": 4000
+    "tabOrder": 5001
   },
   "visual": {
     "visualType": "slicer",
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_date"
+                      "Entity": "dim_employees_snapshot"
                     }
                   },
-                  "Property": "Year"
+                  "Property": "Full Name"
                 }
               },
-              "queryRef": "dim_date.Year",
-              "nativeQueryRef": "Year",
+              "queryRef": "dim_employees_snapshot.Full Name",
+              "nativeQueryRef": "Full Name",
               "active": true
             }
           ]
@@ -38,13 +38,6 @@
       "data": [
         {
           "properties": {
-            "numericStart": {
-              "expr": {
-                "Literal": {
-                  "Value": "2022D"
-                }
-              }
-            },
             "mode": {
               "expr": {
                 "Literal": {
@@ -58,10 +51,10 @@
       "general": [
         {
           "properties": {
-            "orientation": {
+            "selfFilterEnabled": {
               "expr": {
                 "Literal": {
-                  "Value": "1D"
+                  "Value": "true"
                 }
               }
             },
@@ -71,7 +64,7 @@
                 "From": [
                   {
                     "Name": "d",
-                    "Entity": "dim_date",
+                    "Entity": "dim_employees_snapshot",
                     "Type": 0
                   }
                 ],
@@ -87,7 +80,7 @@
                                   "Source": "d"
                                 }
                               },
-                              "Property": "Year"
+                              "Property": "Full Name"
                             }
                           }
                         ],
@@ -95,7 +88,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "2015L"
+                                "Value": "'Estelle Chung'"
                               }
                             }
                           ]
@@ -105,16 +98,85 @@
                   }
                 ]
               }
+            },
+            "selfFilter": {
+              "filter": {
+                "Version": 2,
+                "From": [
+                  {
+                    "Name": "d",
+                    "Entity": "dim_employees_snapshot",
+                    "Type": 0
+                  }
+                ],
+                "Where": [
+                  {
+                    "Condition": {
+                      "Contains": {
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "d"
+                              }
+                            },
+                            "Property": "Full Name"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'Este'"
+                          }
+                        }
+                      }
+                    },
+                    "Annotations": {
+                      "PowerBI.MParameterBehavior": 1
+                    }
+                  }
+                ]
+              }
             }
           }
         }
-      ]
-    },
-    "visualContainerObjects": {
-      "background": [
+      ],
+      "header": [
         {
           "properties": {
-            "show": {
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'''Segoe UI Semibold'', wf_segoe-ui_semibold, helvetica, arial, sans-serif'"
+                }
+              }
+            },
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "items": [
+        {
+          "properties": {
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "selection": [
+        {
+          "properties": {
+            "strictSingleSelect": {
               "expr": {
                 "Literal": {
                   "Value": "true"
@@ -123,7 +185,9 @@
             }
           }
         }
-      ],
+      ]
+    },
+    "visualContainerObjects": {
       "border": [
         {
           "properties": {
@@ -180,21 +244,26 @@
             }
           }
         }
-      ],
-      "padding": [
-        {
-          "properties": {
-            "left": {
-              "expr": {
-                "Literal": {
-                  "Value": "15D"
-                }
-              }
-            }
-          }
-        }
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "c3c0dfb1930680254753",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_employees_snapshot"
+              }
+            },
+            "Property": "Full Name"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
   }
 }

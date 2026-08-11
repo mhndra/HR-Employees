@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
-  "name": "e6a2a6c626a894ec0a3d",
+  "name": "054d32960708797bcb04",
   "position": {
-    "x": 890.33210332103317,
-    "y": 70,
-    "z": 5000,
+    "x": 890,
+    "y": 175,
+    "z": 5002,
     "height": 85,
     "width": 360,
-    "tabOrder": 5000
+    "tabOrder": 5002
   },
   "visual": {
     "visualType": "slicer",
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_employees_snapshot"
+                      "Entity": "dim_date"
                     }
                   },
-                  "Property": "Full Name"
+                  "Property": "Year"
                 }
               },
-              "queryRef": "dim_employees_snapshot.Full Name",
-              "nativeQueryRef": "Full Name",
+              "queryRef": "dim_date.Year",
+              "nativeQueryRef": "Year",
               "active": true
             }
           ]
@@ -48,6 +48,39 @@
           }
         }
       ],
+      "header": [
+        {
+          "properties": {
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'''Segoe UI Semibold'', wf_segoe-ui_semibold, helvetica, arial, sans-serif'"
+                }
+              }
+            },
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "items": [
+        {
+          "properties": {
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            }
+          }
+        }
+      ],
       "general": [
         {
           "properties": {
@@ -57,7 +90,7 @@
                 "From": [
                   {
                     "Name": "d",
-                    "Entity": "dim_employees_snapshot",
+                    "Entity": "dim_date",
                     "Type": 0
                   }
                 ],
@@ -73,7 +106,7 @@
                                   "Source": "d"
                                 }
                               },
-                              "Property": "Full Name"
+                              "Property": "Year"
                             }
                           }
                         ],
@@ -81,7 +114,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'Abra MacGray'"
+                                "Value": "2021L"
                               }
                             }
                           ]
@@ -93,16 +126,6 @@
               }
             }
           }
-        }
-      ],
-      "items": [
-        {
-          "properties": {}
-        }
-      ],
-      "header": [
-        {
-          "properties": {}
         }
       ]
     },
@@ -163,42 +186,75 @@
             }
           }
         }
-      ],
-      "padding": [
-        {
-          "properties": {
-            "top": {
-              "expr": {
-                "Literal": {
-                  "Value": "5D"
-                }
-              }
-            },
-            "left": {
-              "expr": {
-                "Literal": {
-                  "Value": "15D"
-                }
-              }
-            },
-            "right": {
-              "expr": {
-                "Literal": {
-                  "Value": "5D"
-                }
-              }
-            },
-            "bottom": {
-              "expr": {
-                "Literal": {
-                  "Value": "5D"
-                }
-              }
-            }
-          }
-        }
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "31245833d4d3a963e627",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_date"
+              }
+            },
+            "Property": "Year"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "4123008278978e039700",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_measures"
+              }
+            },
+            "Property": "Review Date Slicer"
+          }
+        },
+        "type": "Advanced",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "_",
+              "Entity": "_measures",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Comparison": {
+                  "ComparisonKind": 0,
+                  "Left": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Source": "_"
+                        }
+                      },
+                      "Property": "Review Date Slicer"
+                    }
+                  },
+                  "Right": {
+                    "Literal": {
+                      "Value": "1L"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      }
+    ]
   }
 }

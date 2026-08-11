@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
   "name": "55a1ddc1051e61e7d99e",
   "position": {
-    "x": 20.073800738007378,
-    "y": 70,
+    "x": 20,
+    "y": 70.010319917440654,
     "z": 3000,
-    "height": 190,
-    "width": 850.18450184501842,
+    "height": 190.21671826625385,
+    "width": 850,
     "tabOrder": 3000
   },
   "visual": {
@@ -700,6 +700,32 @@
                   "Value": "12L"
                 }
               }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "backgroundFillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": -0.1
+                    }
+                  }
+                }
+              }
+            },
+            "backgroundTransparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "80D"
+                }
+              }
             }
           },
           "selector": {
@@ -851,5 +877,28 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "24606f2259d20a76da11",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "dim_employees_snapshot"
+                  }
+                },
+                "Property": "Full Name"
+              }
+            },
+            "Function": 3
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

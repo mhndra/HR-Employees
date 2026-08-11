@@ -34,24 +34,14 @@
   },
   "visualInteractions": [
     {
-      "source": "d1f4746c7bb099508057",
+      "source": "054d32960708797bcb04",
       "target": "55a1ddc1051e61e7d99e",
       "type": "NoFilter"
     },
     {
-      "source": "e6a2a6c626a894ec0a3d",
-      "target": "23be6017a73aa416e646",
+      "source": "054d32960708797bcb04",
+      "target": "09aae40a9accb99e203d",
       "type": "NoFilter"
-    },
-    {
-      "source": "d1f4746c7bb099508057",
-      "target": "e6a2a6c626a894ec0a3d",
-      "type": "NoFilter"
-    },
-    {
-      "source": "e6a2a6c626a894ec0a3d",
-      "target": "d1f4746c7bb099508057",
-      "type": "DataFilter"
     }
   ]
 }

@@ -379,6 +379,11 @@ table _measures
 		displayFolder: rating_level_manager
 		lineageTag: 70ec0c91-ad3c-4b6d-92a2-fd4c9d349bdf
 
+	measure 'Review Date Slicer' = CALCULATE(INT(NOT ISEMPTY(fact_employee_ratings)), USERELATIONSHIP(dim_date[Date], fact_employee_ratings[Review Date]))
+		formatString: 0
+		displayFolder: review_date
+		lineageTag: 7de79df9-09fe-4446-ad9f-da8d3a2b9bc0
+
 	column Column
 		formatString: 0
 		lineageTag: df077d09-edb1-433c-b970-57897f23edc6
