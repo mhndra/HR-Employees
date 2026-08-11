@@ -61,12 +61,12 @@
     {
       "source": "2e84b968cb6a30242560",
       "target": "e87bed6b03acd37b7227",
-      "type": "NoFilter"
+      "type": "DataFilter"
     },
     {
       "source": "2e84b968cb6a30242560",
       "target": "69085e1c5c02edb9490e",
-      "type": "NoFilter"
+      "type": "DataFilter"
     },
     {
       "source": "2e84b968cb6a30242560",
@@ -76,7 +76,7 @@
     {
       "source": "2e84b968cb6a30242560",
       "target": "f82d4835aa6c9498a9a0",
-      "type": "NoFilter"
+      "type": "DataFilter"
     },
     {
       "source": "f82d4835aa6c9498a9a0",

@@ -88,50 +88,12 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'Estelle Chung'"
+                                "Value": "'Abra MacGray'"
                               }
                             }
                           ]
                         ]
                       }
-                    }
-                  }
-                ]
-              }
-            },
-            "selfFilter": {
-              "filter": {
-                "Version": 2,
-                "From": [
-                  {
-                    "Name": "d",
-                    "Entity": "dim_employees_snapshot",
-                    "Type": 0
-                  }
-                ],
-                "Where": [
-                  {
-                    "Condition": {
-                      "Contains": {
-                        "Left": {
-                          "Column": {
-                            "Expression": {
-                              "SourceRef": {
-                                "Source": "d"
-                              }
-                            },
-                            "Property": "Full Name"
-                          }
-                        },
-                        "Right": {
-                          "Literal": {
-                            "Value": "'Este'"
-                          }
-                        }
-                      }
-                    },
-                    "Annotations": {
-                      "PowerBI.MParameterBehavior": 1
                     }
                   }
                 ]

@@ -126,7 +126,7 @@ table _measures
 			VAR attritionRatePrevYear = CALCULATE([Attrition Rate], PREVIOUSYEAR(dim_date[Date]))
 			RETURN
 			IF(
-			    ([Attrition Rate] - attritionRatePrevYear) > 0,
+			    ([Attrition Rate] - attritionRatePrevYear) >= 0,
 			    "Red",
 			    "Green"
 			)

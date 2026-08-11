@@ -2,8 +2,8 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
   "name": "2e84b968cb6a30242560",
   "position": {
-    "x": 755,
-    "y": 70,
+    "x": 20,
+    "y": 70.010319917440654,
     "z": 3000,
     "height": 315.27675276752768,
     "width": 505.38745387453872,
@@ -242,6 +242,13 @@
                   "Value": "false"
                 }
               }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
             }
           }
         },
@@ -256,6 +263,20 @@
               }
             ],
             "highlightMatching": 1
+          }
+        },
+        {
+          "properties": {
+            "enableValueDataLabel": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_measures.Attrition Rate"
           }
         }
       ],
