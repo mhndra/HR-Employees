@@ -234,7 +234,7 @@ Apabila dilihat lebih dalam, baik dari departemen Sales maupun Human Resources, 
 
 ![alt text](images/demographics_card_and_chart.png)
 
-Berdasarkan demografi karyawan, distribusi jumlah karyawan berdasarkan umur dan jenis kelamin telah menerapkan equality gender dan berada dalam rentang usia yang produktif. Sedangkan, rata-rata gaji karyawan lebih dari seratus ribu dollar dan kebanyakan karyawan berasal dari etnis White. Analisis berdasarkan demografi karyawan ini menandakan perusahaan cenderung merekrut warga lokal. Namun, tidak menutup kemungkinan merekrut karyawan dari keturunan lain dengan gaji yang tidak terdiskriminasi.
+Berdasarkan demografi karyawan, distribusi jumlah karyawan berdasarkan umur dan jenis kelamin telah menerapkan equality gender dan berada dalam rentang usia yang produktif. Sedangkan, rata-rata gaji karyawan lebih dari seratus ribu dollar berasal dari etnis White. Analisis berdasarkan demografi karyawan ini menandakan perusahaan cenderung merekrut warga lokal. Namun, tidak menutup kemungkinan merekrut karyawan dari keturunan lain dengan gaji yang tidak terdiskriminasi.
 
 ![alt text](images/performance_tracker_estelle_chung.png)
 
@@ -247,11 +247,11 @@ Berdasarkan metrik penilaian performa dan kepuasan karyawan, menunjukkan bahwa p
 
 ![alt text](images/attrition_tenure.png)
 
-Analisis persentase attrition rate berdasarkan lama karyawan bekerja menunjukkan bahwa persentase attrition rate sudah mengalami kenaikan sejak karyawan telah bekerja di perusahaan ini pada tahun pertama, yaitu sebesar 34%. Hal ini menunjukkan bahwa karyawan mengalami kesulitan dalam penyesuaian diri dengan pekerjaan pada tahun pertamanya bekerja di perusahaan.
+Analisis persentase attrition rate berdasarkan lama karyawan bekerja menunjukkan bahwa persentase attrition rate sudah mengalami kenaikan sejak karyawan telah bekerja di perusahaan ini pada tahun pertama, yaitu sebesar 34,46%. Hal ini menunjukkan bahwa karyawan mengalami kesulitan dalam penyesuaian diri dengan pekerjaan pada tahun pertamanya bekerja di perusahaan.
 
 ![alt text](images/attrition_root_cause.png)
 
-Apabila analisis lebih lanjut, kejadian banyaknya karyawan yang meninggalkan perusahaan setelah tahun pertamanya bekerja, telah menurun 93,55% menjadi 6,45% pada tahun 2021. Hal ini menunjukkan bahwa telah ditemukan dan diatasi dengan sangat baik akar permasalahannya, yaitu terkait banyaknya karyawan yang bekerja sebagai Sales Representative lebih memilih meninggalkan perusahaan daripada meneruskannya setelah tahun pertama bekerja. Pekerjaan sebagai Sales Representative menjadi persentase bagian paling besar, yaitu sebesar 75%. 
+Apabila analisis lebih lanjut, kejadian banyaknya karyawan yang meninggalkan perusahaan setelah tahun pertamanya bekerja, telah menurun 93,55% menjadi 6,45% pada tahun 2021. Hal ini menunjukkan bahwa telah ditemukan dan diatasi dengan sangat baik akar permasalahannya, yaitu terkait banyaknya karyawan yang bekerja sebagai Sales Representative lebih memilih meninggalkan perusahaan daripada meneruskannya setelah tahun pertama bekerja. Pekerjaan sebagai Sales Representative menjadi persentase bagian paling besar, yang berarti 75% dari keseluruhan attrition rate perusahaan merupakan karyawan yang bekerja sebagai Sales Representative. 
 
 ## 05 Central Message
 Atlas Labs, perusahaan teknologi telah memiliki karyawan dengan total 1470 karyawan selama tahun 2012 hingga 2022. Namun, tidak sedikit karyawan yang sudah tidak aktif di perusahaan. Hal ini menyebabkan persentase attrition rate perusahaan sebesar 16,1%. Persentase attrition rate ini menjadi pertimbangan pembuatan dashboard agar perusahaan bisa memantau performa karyawan dan mencari penyebab besarnya attrition rate tersebut.
